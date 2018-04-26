@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.joe.qiao.drreports.section.CoverPageSectional;
 import com.joe.qiao.drreports.section.GlobalStyleSectional;
-import com.joe.qiao.drreports.section.TOCSectional;
+import com.joe.qiao.drreports.section.ContentSectional;
 
 /**
  * @author Joe Qiao
@@ -20,7 +20,7 @@ import com.joe.qiao.drreports.section.TOCSectional;
 )
 @JsonSubTypes({
         @JsonSubTypes.Type(value = CoverPageSectional.class, name = "CoverPage"),
-        @JsonSubTypes.Type(value = TOCSectional.class, name = "TOC"),
+        @JsonSubTypes.Type(value = ContentSectional.class, name = "ContentSection"),
         @JsonSubTypes.Type(value = GlobalStyleSectional.class, name = "Global")
 })
 //@JsonIgnoreProperties(ignoreUnknown = true)

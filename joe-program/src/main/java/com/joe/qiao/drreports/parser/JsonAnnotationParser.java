@@ -1,4 +1,4 @@
-package com.joe.qiao.drreports.impl;
+package com.joe.qiao.drreports.parser;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -15,7 +15,7 @@ import java.util.List;
  * @author Joe Qiao
  * @Date 28/01/2018.
  */
-public class JsonAnnotationParser implements Parser {
+public class JsonAnnotationParser implements Parser<List<Sectional>> {
     private List<Sectional> sectionalList;
     private String json;
     public JsonAnnotationParser(String json){
@@ -48,7 +48,7 @@ public class JsonAnnotationParser implements Parser {
     }
 
     @Override
-    public Object getResult(Object o) {
+    public List<Sectional> getResult() {
         return sectionalList;
     }
 }

@@ -27,6 +27,7 @@ import net.sf.dynamicreports.report.builder.component.ComponentBuilder;
         @JsonSubTypes.Type(value = FSTableElement.class, name = "FSTable"),
         @JsonSubTypes.Type(value = FSChartElement.class, name = "FSChart"),
         @JsonSubTypes.Type(value = VerticalElement.class, name = "Vertical"),
+        @JsonSubTypes.Type(value = HtmlElement.class, name = "Html"),
         @JsonSubTypes.Type(value = HorizontalElement.class, name = "Horizontal")
 })public interface Element {
        ComponentBuilder build();

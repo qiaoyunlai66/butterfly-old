@@ -1,10 +1,10 @@
-package com.joe.qiao.drreports.impl;
+package com.joe.qiao.drreports.parser;
 
 import com.joe.qiao.drreports.core.Element;
 import com.joe.qiao.drreports.core.Parser;
 import com.joe.qiao.drreports.core.Sectional;
 import com.joe.qiao.drreports.section.CoverPageSectional;
-import com.joe.qiao.drreports.section.TOCSectional;
+import com.joe.qiao.drreports.section.ContentSectional;
 import com.joe.qiao.domain.json.JSONHelper;
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONArray;
@@ -95,7 +95,7 @@ public class JsonParser implements Parser {
         if(StringUtils.isEmpty(clazz)){
             System.out.println("Error read class from section : " + jsonObject.toString());
         }
-        TOCSectional sectional = (TOCSectional) Class.forName(clazz).newInstance();
+        ContentSectional sectional = (ContentSectional) Class.forName(clazz).newInstance();
         sectional.setName(jsonObject.getString("name"));
         sectional.setHeading(getElement(jsonObject.getJSONObject("heading")));
         sectional.setElements(getElements(jsonObject.getJSONArray("elements")));
@@ -146,9 +146,9 @@ public class JsonParser implements Parser {
             return null;
         }
     }
-    
+
     @Override
-    public Object getResult(Object o) {
+    public List<Sectional> getResult() {
         return sectionalList;
     }
     

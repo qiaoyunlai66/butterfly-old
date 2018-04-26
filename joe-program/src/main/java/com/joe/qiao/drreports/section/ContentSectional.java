@@ -15,7 +15,7 @@ import static net.sf.dynamicreports.report.builder.DynamicReports.*;
  * @author Joe Qiao
  * @Date 21/01/2018.
  */
-public class TOCSectional extends ComponentSectional {
+public class ContentSectional extends ComponentSectional {
     private String name;
     private Element heading;
     private List<Element> elements;

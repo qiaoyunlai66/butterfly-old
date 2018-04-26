@@ -137,6 +137,8 @@
         "class": "Png",
         "path": "cover.png",
         "height": 400,
+        "width":100,
+        "fixedSize": true,
         "imageScale":"FILL_FRAME"
       },
       {
@@ -145,7 +147,7 @@
       },
       {
         "class": "Text",
-        "text": "Monthly Report October 2017",
+        "text": "Monthly Report October 2017 test",
         "bold": true,
         "italic": false,
         "size": 16,
@@ -280,7 +282,7 @@
         "elements":[
           {
             "class": "Text",
-            "text": "Below is CMDB reports from id 1684200",
+            "text": "Below is CMDB reports from id 1685678",
             "style":{
               "horizontalText":"CENTER",
               "size":18,

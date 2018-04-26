@@ -3,8 +3,9 @@ package com.joe.qiao.drreports.impl;
 import com.joe.qiao.drreports.core.Parser;
 import com.joe.qiao.drreports.core.Manufacture;
 import com.joe.qiao.drreports.core.Sectional;
+import com.joe.qiao.drreports.parser.JsonParser;
 import com.joe.qiao.drreports.section.CoverPageSectional;
-import com.joe.qiao.drreports.section.TOCSectional;
+import com.joe.qiao.drreports.section.ContentSectional;
 import com.joe.qiao.domain.fileparser.FileReaderHelper;
 import net.sf.dynamicreports.jasper.builder.JasperReportBuilder;
 import net.sf.dynamicreports.jasper.builder.export.JasperPdfExporterBuilder;
@@ -49,8 +50,8 @@ public class JsonParserManuFacture implements Manufacture {
            Sectional sectional = sectionalList.get(i);
            sectional.integrate();
            ComponentBuilder componentBuilder = null;
-           if(sectional instanceof TOCSectional) {
-               componentBuilder = ((TOCSectional) sectional).getComponentBuilder();
+           if(sectional instanceof ContentSectional) {
+               componentBuilder = ((ContentSectional) sectional).getComponentBuilder();
            }
            if(componentBuilder!=null) {
                if (i != 0) {

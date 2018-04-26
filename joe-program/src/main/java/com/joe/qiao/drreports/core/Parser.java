@@ -8,7 +8,7 @@ import java.util.List;
  * @author Joe Qiao
  * @Date 22/01/2018.
  */
-public interface Parser {
+public interface Parser<T> {
     boolean parse();
-    Object getResult(Object o);
+    T getResult();
 }

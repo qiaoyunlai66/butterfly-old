@@ -3,8 +3,9 @@ package com.joe.qiao.drreports.impl;
 import com.joe.qiao.drreports.core.Manufacture;
 import com.joe.qiao.drreports.core.Parser;
 import com.joe.qiao.drreports.core.Sectional;
+import com.joe.qiao.drreports.parser.JsonAnnotationParser;
 import com.joe.qiao.drreports.section.CoverPageSectional;
-import com.joe.qiao.drreports.section.TOCSectional;
+import com.joe.qiao.drreports.section.ContentSectional;
 import com.joe.qiao.domain.fileparser.FileReaderHelper;
 import net.sf.dynamicreports.jasper.builder.JasperReportBuilder;
 import net.sf.dynamicreports.jasper.builder.export.JasperPdfExporterBuilder;
@@ -46,8 +47,8 @@ public class JsonAnnotationManuFacture implements Manufacture {
                 if(sectional instanceof CoverPageSectional){
                     coverPageReport = report().title(((CoverPageSectional) sectional).getComponentBuilder()).setTitleSplitType(SplitType.IMMEDIATE)
                     .setPageMargin(margin(5));
-                }else if(sectional instanceof TOCSectional){
-                    ComponentBuilder componentBuilder = ((TOCSectional) sectional).getComponentBuilder();
+                }else if(sectional instanceof ContentSectional){
+                    ComponentBuilder componentBuilder = ((ContentSectional) sectional).getComponentBuilder();
                     if(componentBuilder!=null) {
                         if (tocIndex != 0) {
                             tocBuilders.add(cmp.pageBreak());

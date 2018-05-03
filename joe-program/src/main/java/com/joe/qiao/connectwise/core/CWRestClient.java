@@ -1,6 +1,7 @@
 package com.joe.qiao.connectwise.core;
 
-import com.joe.qiao.connectwise.global.RestParmeter;
+import com.joe.qiao.connectwise.bean.CWBean;
+import com.joe.qiao.connectwise.global.UrlParameter;
 import com.joe.qiao.domain.http.HttpBean;
 import com.joe.qiao.domain.http.HttpClientUtil;
 import com.joe.qiao.domain.http.JQHttpClient;
@@ -32,7 +33,6 @@ public class CWRestClient {
     protected String user = "";
     protected String password = "";
     protected String domain = "";
-    protected String restResultMessage = "";
     protected Integer restStatusCode = 0;
     protected String ticketJson = "";
     public final static int NO_WEB_SERVER=404;
@@ -64,7 +64,7 @@ public class CWRestClient {
     }
 
     public String getRestResultMessage() {
-        return restResultMessage;
+        return jqHttpClient==null?"":jqHttpClient.getResultMessage();
     }
 
     public String getDomain() {
@@ -78,11 +78,7 @@ public class CWRestClient {
     public void setRestStatusCode(Integer restStatusCode) {
         this.restStatusCode = restStatusCode;
     }
-
-    public void setRestResultMessage(String restResultMessage) {
-        this.restResultMessage = restResultMessage;
-    }
-
+    
     public String getTicketJson() {
         return ticketJson;
     }
@@ -117,10 +113,10 @@ public class CWRestClient {
             HttpResponse httpResponse = httpClient.execute(httpGet);
             restStatusCode = httpResponse.getStatusLine().getStatusCode();
             HttpEntity httpEntity = httpResponse.getEntity();
-            restResultMessage = EntityUtils.toString(httpEntity);
+          //  restResultMessage = EntityUtils.toString(httpEntity);
             return restStatusCode;
         } catch(Exception e){
-            restResultMessage = e.toString();
+           // restResultMessage = e.toString();
             return NO_WEB_SERVER;
         }finally {
             if (httpClient != null) {
@@ -140,10 +136,10 @@ public class CWRestClient {
             HttpResponse httpResponse = httpClient.execute(httpPost);
             restStatusCode = httpResponse.getStatusLine().getStatusCode();
             HttpEntity httpEntity = httpResponse.getEntity();
-            restResultMessage = EntityUtils.toString(httpEntity);
+           // restResultMessage = EntityUtils.toString(httpEntity);
             return restStatusCode;
         } catch(Exception e){
-            restResultMessage = e.toString();
+           // restResultMessage = e.toString();
             return NO_WEB_SERVER;
         }finally {
             if (httpClient != null) {
@@ -164,10 +160,10 @@ public class CWRestClient {
             HttpResponse httpResponse = httpClient.execute(httpPut);
             restStatusCode = httpResponse.getStatusLine().getStatusCode();
             HttpEntity httpEntity = httpResponse.getEntity();
-            restResultMessage = EntityUtils.toString(httpEntity);
+         //   restResultMessage = EntityUtils.toString(httpEntity);
             return restStatusCode;
         } catch(Exception e){
-            restResultMessage = e.toString();
+          //  restResultMessage = e.toString();
             return NO_WEB_SERVER;
         }finally {
             if (httpClient != null) {
@@ -197,7 +193,7 @@ public class CWRestClient {
         HttpBean httpBean = null;
         try {
             URIBuilder uriBuilder = new URIBuilder();
-            RestParmeter restParmeter = cwBean.getRestParmeter();
+            UrlParameter restParmeter = cwBean.getRestParmeter();
             uriBuilder.setScheme(cwBean.getScheme());
             uriBuilder.setHost(cwBean.getHost());
             uriBuilder.setPath(cwBean.getPath());

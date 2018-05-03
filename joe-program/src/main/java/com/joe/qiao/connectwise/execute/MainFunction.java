@@ -14,7 +14,7 @@ public class MainFunction {
 //    public int removeAll(String path, String key, String value, boolean isTextValue, CWRestOperator operator){
 //       try {
 //           RestParmeter restParmeter = new RestParmeter();
-//           restParmeter.addConditionsParm(key, value, isTextValue, operator);
+//           restParmeter.addParamInConditions(key, value, isTextValue, operator);
 //           HttpGen getHttpGen = new HttpGen();
 //        //   int status = getHttpGen.execute(path,restParmeter);
 //      //     List<Configuration> configurations = JSONHelper.fromJsonForObjList(getHttpGen.getResult(),Configuration.class);

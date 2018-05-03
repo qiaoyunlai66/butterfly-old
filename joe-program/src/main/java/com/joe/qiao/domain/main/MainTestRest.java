@@ -1,7 +1,7 @@
 package com.joe.qiao.domain.main;
 
 import com.joe.qiao.connectwise.bean.CWRestOperator;
-import com.joe.qiao.connectwise.global.RestParmeter;
+import com.joe.qiao.connectwise.global.UrlParameter;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -42,9 +42,9 @@ public class MainTestRest {
     }
     
     private void executeRestGetFilter() {
-        RestParmeter restParmeter = new RestParmeter();
-        restParmeter.addConditionsParm("ipAddress","10.30.30.143",true, CWRestOperator.AND);
-        restParmeter.addConditionsParm("company/identifier","YourCompany",true,CWRestOperator.AND);
+        UrlParameter restParmeter = new UrlParameter();
+        restParmeter.addParamInConditions("ipAddress","10.30.30.143",true, CWRestOperator.AND);
+        restParmeter.addParamInConditions("company/identifier","YourCompany",true,CWRestOperator.AND);
 //        JQHttpClient restClient = new JQHttpClient();
 //        restClient.setRestHost("http://staging.connectwisedev.com");
 //        restClient.setUser("8osRhQPXt6dI1ykl");

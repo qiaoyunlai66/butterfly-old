@@ -1,5 +1,7 @@
 package com.joe.qiao.domain.http;
 
+import com.joe.qiao.domain.logging.ButterflyLogger;
+import com.joe.qiao.domain.logging.LogMessage;
 import org.apache.http.*;
 import org.apache.http.auth.AuthenticationException;
 import org.apache.http.auth.UsernamePasswordCredentials;
@@ -17,6 +19,7 @@ import java.nio.charset.StandardCharsets;
  * Created by Joe Qiao on 2017/4/24.
  */
 public class JQHttpClient {
+    private static final ButterflyLogger logger = ButterflyLogger.getLogger(JQHttpClient.class);
     private HttpBean httpBean;
     private CloseableHttpClient httpClient;
     protected String resultMessage;
@@ -110,8 +113,8 @@ public class JQHttpClient {
     public Header getAuthenticate(HttpRequestBase httpRequestBase) throws AuthenticationException {
         BasicScheme basicScheme = new BasicScheme(StandardCharsets.UTF_8);
         UsernamePasswordCredentials creds=new UsernamePasswordCredentials(httpBean.getUser(),httpBean.getPassword());
-        basicScheme.authenticate(creds,httpRequestBase,null);
-        return BasicScheme.authenticate(new UsernamePasswordCredentials("fortinet_f+8osRhQPXt6dI1ykl", "esjEnde9VTanEeo2"), "UTF-8", false);
+        return basicScheme.authenticate(creds,httpRequestBase,null);
+//        return BasicScheme.authenticate(new UsernamePasswordCredentials("fortinet_f+8osRhQPXt6dI1ykl", "esjEnde9VTanEeo2"), "UTF-8", false);
     }
 
     private int execute(HttpRequestBase httpRequestBase) throws IOException, AuthenticationException {
@@ -127,11 +130,12 @@ public class JQHttpClient {
             return false;
         }
         try {
-            System.out.println("URL : "+ URLDecoder.decode(httpBean.getUri().toString(),"UTF-8"));
+            logger.info("Reading URL : "+ URLDecoder.decode(httpBean.getUri().toString(),"UTF-8"));
         } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();
+            logger.error(LogMessage.PH_APPSERVER_JOE_PROGRAM_GENERIC_ERROR,e);
         }
-        if(httpClient==null)httpClient = HttpClientUtil.getHttpClient(httpBean.getUser(),httpBean.getPassword());
+       // if(httpClient==null)httpClient = HttpClientUtil.getHttpClient(httpBean.getUser(),httpBean.getPassword());
+        if(httpClient==null)httpClient = HttpClientUtil.getHttpClient();
         return true;
     }
 }

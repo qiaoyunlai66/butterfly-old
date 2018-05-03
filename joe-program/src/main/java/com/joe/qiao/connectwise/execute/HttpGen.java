@@ -1,9 +1,11 @@
 package com.joe.qiao.connectwise.execute;
 
-import com.joe.qiao.connectwise.core.*;
+import com.joe.qiao.connectwise.bean.CWBean;
 import com.joe.qiao.connectwise.bean.CWRestOperator;
 import com.joe.qiao.connectwise.bean.Method;
-import com.joe.qiao.connectwise.global.RestParmeter;
+import com.joe.qiao.connectwise.dataintegrate.RestDataIntegratorManagement;
+import com.joe.qiao.connectwise.global.CWRestHelper;
+import com.joe.qiao.connectwise.global.UrlParameter;
 
 import java.net.URISyntaxException;
 
@@ -19,11 +21,11 @@ public class HttpGen {
     public void get(){
         try {
             CWBean cwBean = CWRestHelper.getCWBean("/company/configurations");
-            RestParmeter restParmeter = new RestParmeter();
-            restParmeter.addConditionsParm("board/name", "joe_test1", true, CWRestOperator.AND );
+            UrlParameter restParmeter = new UrlParameter();
+            restParmeter.addParamInConditions("board/name", "joe_test1", true, CWRestOperator.AND );
             cwBean.setRestParmeter(restParmeter);
-            RestHttpExecute restHttpExecute = new RestHttpExecute(cwBean, Method.GET);
-            restHttpExecute.execute();
+            RestDataIntegratorManagement restHttpExecute = new RestDataIntegratorManagement(cwBean, Method.GET);
+            restHttpExecute.sendRequest();
             System.out.println("status="+restHttpExecute.getStatus()+"\n"+"result: "+restHttpExecute.getResult());
         } catch (URISyntaxException e) {
             e.printStackTrace();
@@ -33,8 +35,8 @@ public class HttpGen {
         try {
             CWBean cwBean = CWRestHelper.getCWBean("/service/tickets/552");
            
-            RestHttpExecute restHttpExecute = new RestHttpExecute(cwBean, Method.GET);
-            restHttpExecute.execute();
+            RestDataIntegratorManagement restHttpExecute = new RestDataIntegratorManagement(cwBean, Method.GET);
+            restHttpExecute.sendRequest();
             System.out.println("status="+restHttpExecute.getStatus()+"\n"+"result: "+restHttpExecute.getResult());
         } catch (URISyntaxException e) {
             e.printStackTrace();

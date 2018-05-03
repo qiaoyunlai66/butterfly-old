@@ -1,6 +1,6 @@
-package com.joe.qiao.connectwise.core;
+package com.joe.qiao.connectwise.bean;
 
-import com.joe.qiao.connectwise.global.RestParmeter;
+import com.joe.qiao.connectwise.global.UrlParameter;
 
 /**
  * @author Joe Qiao
@@ -13,11 +13,11 @@ public class CWBean{
     private String domain;
     private String publicKey;
     private String privateKey;
-    private RestParmeter restParmeter;
+    private UrlParameter restParmeter;
 
     public CWBean(){}
 
-    public CWBean(String scheme, String host, String path, String domain, String publicKey, String privateKey, RestParmeter restParmeter) {
+    public CWBean(String scheme, String host, String path, String domain, String publicKey, String privateKey, UrlParameter restParmeter) {
         this.scheme = scheme;
         this.host = host;
         this.path = path;
@@ -75,11 +75,11 @@ public class CWBean{
         this.privateKey = privateKey;
     }
 
-    public RestParmeter getRestParmeter() {
+    public UrlParameter getRestParmeter() {
         return restParmeter;
     }
 
-    public void setRestParmeter(RestParmeter restParmeter) {
+    public void setRestParmeter(UrlParameter restParmeter) {
         this.restParmeter = restParmeter;
     }
 }

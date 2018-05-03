@@ -62,6 +62,19 @@ public class JSONHelper {
     /**
      * API JACKSON
      * @param json
+     * @return
+     * @throws IOException
+     */
+    public static String toJsonJackSonWithPrettyPrint(String json) throws Exception{
+        if(StringUtils.isEmpty(json)){
+            return null;
+        }
+       return toJsonJackSonWithPrettyPrint(fromJsonJackSon(json,Object.class));
+    }
+
+    /**
+     * API JACKSON
+     * @param json
      * @param clazz
      * @param <T>
      * @return

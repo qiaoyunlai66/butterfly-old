@@ -1,7 +1,6 @@
-package com.joe.qiao.connectwise.execute;
+package com.joe.qiao.connectwise.global;
 
-import com.joe.qiao.connectwise.core.CWBean;
-import com.joe.qiao.connectwise.global.RestParmeter;
+import com.joe.qiao.connectwise.bean.CWBean;
 
 import java.net.URISyntaxException;
 
@@ -12,6 +11,7 @@ import java.net.URISyntaxException;
 public class CWRestHelper {
     public final static String SCHEME="https";
     public final static String HOST="staging.connectwisedev.com";
+//    public final static String HOST="api-staging.connectwisedev.com";
     public final static String BASE_URL ="/v4_6_release/apis/3.0";
     public final static String DOMAIN="fortinet_f";
     public final static String PUBLIC_KEY="8osRhQPXt6dI1ykl";
@@ -34,7 +34,7 @@ public class CWRestHelper {
         return cwBean;
     }
 
-    public static CWBean getCWBean(String path,RestParmeter restParmeter) throws URISyntaxException {
+    public static CWBean getCWBean(String path,UrlParameter restParmeter) throws URISyntaxException {
         CWBean cwBean= new CWBean();
         cwBean.setScheme(SCHEME);
         cwBean.setDomain(DOMAIN);

@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Created by Joe Qiao on 03/01/2018.
  */
-public class RestParmeter {
+public class UrlParameter {
     private List<NameValuePair> parms;
     private String condition;
     public final static String CONDITIONS = "conditions";
@@ -22,8 +22,16 @@ public class RestParmeter {
         }
         parms.add(basicNameValuePair);
     }
-    
-    public void addConditionsParm(String key,String value,boolean isTextValue,CWRestOperator operator){
+
+    /**
+     * 
+     * @param key
+     * @param value
+     * @param isTextValue
+     * @param operator
+     * Sample: conditions=iPAddress='10.30.30.143'+and+company/identifier='YourCompany'
+     */
+    public void addParamInConditions(String key, String value, boolean isTextValue, CWRestOperator operator){
         if(parms == null){
             parms = new ArrayList<>();
         }

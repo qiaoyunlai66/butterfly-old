@@ -1,5 +1,7 @@
 package com.joe.qiao.drreports.impl;
 
+import com.joe.qiao.domain.logging.ButterflyLogger;
+import com.joe.qiao.domain.logging.LogMessage;
 import com.joe.qiao.drreports.core.Manufacture;
 import com.joe.qiao.drreports.core.Parser;
 import com.joe.qiao.drreports.core.Sectional;
@@ -27,6 +29,7 @@ import static net.sf.dynamicreports.report.builder.DynamicReports.*;
 public class JsonAnnotationManuFacture implements Manufacture {
     Parser parser;
     JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/Users/qiaoyunlai/opt/test/test.pdf");
+    private final static ButterflyLogger logger = ButterflyLogger.getLogger(JsonAnnotationManuFacture.class);
     public JsonAnnotationManuFacture(Parser parser){
         this.parser = parser;
     }
@@ -37,7 +40,7 @@ public class JsonAnnotationManuFacture implements Manufacture {
            return;
        }
         JasperReportBuilder jasperReportBuilder = null;
-        List<Sectional> sectionals = (List<Sectional>) parser.getResult(null);
+        List<Sectional> sectionals = (List<Sectional>) parser.getResult();
         JasperReportBuilder coverPageReport = null;
         JasperReportBuilder tocReport = null;
         int tocIndex = 0;
@@ -98,6 +101,10 @@ public class JsonAnnotationManuFacture implements Manufacture {
             e.printStackTrace();
         }
         Manufacture c= new JsonAnnotationManuFacture(parser);
-        c.manufacture();
+        try {
+            c.manufacture();
+        } catch (DRException e) {
+            logger.error(LogMessage.PH_APPSERVER_JOE_PROGRAM_GENERIC_ERROR,e);
+        }
     }
 }

@@ -5,6 +5,7 @@
  */
 package com.joe.qiao.domain.http;
 
+import com.joe.qiao.domain.logging.ButterflyLogger;
 import org.apache.commons.lang.StringUtils;
 import org.apache.http.HttpHost;
 import org.apache.http.auth.AuthScope;
@@ -21,6 +22,8 @@ import org.apache.http.impl.client.HttpClientBuilder;
  * @author Joe Qiao
  */
 public class HttpClientUtil {
+    
+    private static final ButterflyLogger logger = ButterflyLogger.getLogger(HttpClientUtil.class);
 
     public static CloseableHttpClient getHttpClient(String username, String password) {
 
@@ -53,7 +56,7 @@ public class HttpClientUtil {
             }
         }
 
-        System.out.println("ProxyHost =" + (proxyHost != null ? proxyHost : ""));
+        logger.info("ProxyHost =" + (proxyHost != null ? proxyHost : ""));
         
         // Create an Apache HttpClientBuilder.
         HttpClientBuilder cb = HttpClientBuilder.create();
@@ -127,7 +130,7 @@ public class HttpClientUtil {
         RequestConfig config;
         
         if (hasProxy) {
-            System.out.println("There is a Proxy Server defined in the System: ProxyHost =" + proxyHost);
+            logger.info("There is a Proxy Server defined in the System: ProxyHost =" + proxyHost);
             HttpHost proxy = new HttpHost(proxyHost, Integer.valueOf(proxyPort));
             config = RequestConfig.custom().setProxy(proxy).build();
             if (StringUtils.isNotBlank(proxyUser)) {

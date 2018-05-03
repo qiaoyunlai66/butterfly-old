@@ -1,6 +1,9 @@
-package com.joe.qiao.connectwise.core;
+package com.joe.qiao.connectwise.dataintegrate;
 
 import com.joe.qiao.connectwise.bean.Method;
+import com.joe.qiao.connectwise.bean.CWBean;
+import com.joe.qiao.connectwise.core.CWRestClient;
+import com.joe.qiao.connectwise.core.DataIntegratorManagement;
 import org.apache.http.auth.AuthenticationException;
 
 import java.io.IOException;
@@ -10,20 +13,19 @@ import java.net.URISyntaxException;
  * @author Joe Qiao
  * @Date 15/01/2018.
  */
-public class RestHttpExecute implements Execute {
+public class RestDataIntegratorManagement implements DataIntegratorManagement {
     protected CWBean cwBean;
     protected Method method;
     private int status;
-    private String result;
     CWRestClient client;
 
-    public RestHttpExecute(CWBean cwBean, Method method) {
+    public RestDataIntegratorManagement(CWBean cwBean, Method method) {
         this.cwBean = cwBean;
         this.method = method;
     }
 
     @Override
-    public void execute(){
+    public void sendRequest(){
         if(method==null){
             System.out.println("Error : please set Http method..");
         }else if(method==Method.GET){
@@ -60,6 +62,6 @@ public class RestHttpExecute implements Execute {
     }
 
     public String getResult() {
-        return result;
+        return client==null?"":client.getRestResultMessage();
     }
 }

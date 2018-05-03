@@ -43,7 +43,7 @@ public class JsonParserManuFacture implements Manufacture {
                         .setTitleSplitType(SplitType.IMMEDIATE);
             }
         }
-        List<Sectional> sectionalList = (List<Sectional>) parser.getResult(null);
+        List<Sectional> sectionalList = (List<Sectional>) parser.getResult();
         JasperReportBuilder sectionreport = report();
         List<ComponentBuilder> builders = new ArrayList<>();
        for(int i = 0;i<sectionalList.size();i++){
@@ -70,7 +70,7 @@ public class JsonParserManuFacture implements Manufacture {
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws DRException {
         Parser parser = null;
         try {
             parser = new JsonParser(FileReaderHelper.getFromCurrentClassPath("jsonParser.json",JsonParser.class));

@@ -1,7 +1,7 @@
-package com.joe.qiao.connectwise.devbean;
+package com.joe.qiao.connectwise.bean.devbean;
 
 
-import com.joe.qiao.connectwise.incbean.Company;
+import com.joe.qiao.connectwise.bean.incbean.Company;
 
 /**
  * Created by Joe Qiao on 2017/5/10.

@@ -1,7 +1,7 @@
 package com.joe.qiao.connectwise.execute;
 
 import com.joe.qiao.connectwise.core.CWBean;
-import com.joe.qiao.connectwise.core.assist.RestParmeter;
+import com.joe.qiao.connectwise.global.RestParmeter;
 
 import java.net.URISyntaxException;
 

@@ -1,4 +1,4 @@
-package com.joe.qiao.connectwise.incbean;
+package com.joe.qiao.connectwise.bean.incbean;
 
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;

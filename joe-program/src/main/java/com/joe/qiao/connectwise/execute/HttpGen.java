@@ -1,9 +1,9 @@
 package com.joe.qiao.connectwise.execute;
 
 import com.joe.qiao.connectwise.core.*;
-import com.joe.qiao.connectwise.core.assist.CWRestOperator;
-import com.joe.qiao.connectwise.core.assist.Method;
-import com.joe.qiao.connectwise.core.assist.RestParmeter;
+import com.joe.qiao.connectwise.bean.CWRestOperator;
+import com.joe.qiao.connectwise.bean.Method;
+import com.joe.qiao.connectwise.global.RestParmeter;
 
 import java.net.URISyntaxException;
 

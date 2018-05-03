@@ -1,5 +1,6 @@
-package com.joe.qiao.connectwise.core.assist;
+package com.joe.qiao.connectwise.global;
 
+import com.joe.qiao.connectwise.bean.CWRestOperator;
 import org.apache.http.NameValuePair;
 import org.apache.http.message.BasicNameValuePair;
 

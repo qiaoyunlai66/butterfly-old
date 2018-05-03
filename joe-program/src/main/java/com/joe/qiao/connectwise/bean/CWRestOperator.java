@@ -1,4 +1,4 @@
-package com.joe.qiao.connectwise.core.assist;
+package com.joe.qiao.connectwise.bean;
 
 /**
  * Created by Joe Qiao on 02/01/2018.

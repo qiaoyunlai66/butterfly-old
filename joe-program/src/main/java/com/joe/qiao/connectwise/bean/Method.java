@@ -1,4 +1,4 @@
-package com.joe.qiao.connectwise.core.assist;
+package com.joe.qiao.connectwise.bean;
 
 /**
  * @author Joe Qiao

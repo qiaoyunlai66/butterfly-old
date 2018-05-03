@@ -1,4 +1,4 @@
-package com.joe.qiao.connectwise.incbean;
+package com.joe.qiao.connectwise.bean.incbean;
 
 /**
  * Created by Joe Qiao on 2017/5/3.

@@ -1,6 +1,6 @@
 package com.joe.qiao.connectwise.core;
 
-import com.joe.qiao.connectwise.core.assist.Method;
+import com.joe.qiao.connectwise.bean.Method;
 import org.apache.http.auth.AuthenticationException;
 
 import java.io.IOException;

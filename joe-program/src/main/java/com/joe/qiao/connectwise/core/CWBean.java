@@ -1,6 +1,6 @@
 package com.joe.qiao.connectwise.core;
 
-import com.joe.qiao.connectwise.core.assist.RestParmeter;
+import com.joe.qiao.connectwise.global.RestParmeter;
 
 /**
  * @author Joe Qiao

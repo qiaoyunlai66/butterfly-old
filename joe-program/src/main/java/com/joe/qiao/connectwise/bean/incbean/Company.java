@@ -1,12 +1,12 @@
-package com.joe.qiao.connectwise.devbean;
+package com.joe.qiao.connectwise.bean.incbean;
 
 /**
- * Created by Joe Qiao on 24/10/2017.
- * - This class is used to generate Contact Json.
+ * Created by Joe Qiao on 2017/4/27.
  */
-public class Vendor {
+public class Company {
     private Integer id;
     private String identifier;
+    private String name;
 
     public Integer getId() {
         return id;
@@ -22,5 +22,13 @@ public class Vendor {
 
     public void setIdentifier(String identifier) {
         this.identifier = identifier;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 }

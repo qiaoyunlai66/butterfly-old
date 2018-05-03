@@ -1,4 +1,4 @@
-package com.joe.qiao.connectwise.incbean;
+package com.joe.qiao.connectwise.bean.incbean;
 
 
 import javax.xml.bind.annotation.XmlAttribute;

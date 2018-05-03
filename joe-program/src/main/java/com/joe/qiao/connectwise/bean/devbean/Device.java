@@ -1,4 +1,4 @@
-package com.joe.qiao.connectwise.devbean;
+package com.joe.qiao.connectwise.bean.devbean;
 
 import javax.xml.bind.annotation.XmlAttribute;
 import javax.xml.bind.annotation.XmlRootElement;

@@ -1,4 +1,4 @@
-package com.joe.qiao.connectwise.devbean;
+package com.joe.qiao.connectwise.bean.devbean;
 
 /**
  * Created by Joe Qiao on 2017/5/10.

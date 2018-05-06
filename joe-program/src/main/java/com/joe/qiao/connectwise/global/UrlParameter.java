@@ -14,13 +14,18 @@ public class UrlParameter {
     private List<NameValuePair> parms;
     private String condition;
     public final static String CONDITIONS = "conditions";
-    
+    public final static String ORDER_BY = "orderBy";
+
     public void addParm(String key, String value){
         BasicNameValuePair basicNameValuePair = new BasicNameValuePair(key,value);
         if(parms == null){
             parms = new ArrayList<>();
         }
         parms.add(basicNameValuePair);
+    }
+
+    public void setOrderBy(String key){
+        addParm(ORDER_BY,key);
     }
 
     /**

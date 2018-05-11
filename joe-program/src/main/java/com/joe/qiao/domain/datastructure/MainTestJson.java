@@ -1,4 +1,4 @@
-package com.joe.qiao.domain.main;
+package com.joe.qiao.domain.datastructure;
 
 import com.joe.qiao.drreports.element.image.PngElement;
 import com.joe.qiao.domain.fileparser.FileReaderHelper;

@@ -1,0 +1,11 @@
+localFolder="/stackoverflow/log"
+remoteFolder="/opt/glassfish/domains/domain1/logs"
+#如果目录不存在
+if [ ! -d $localFolder/$1_log ]; then
+mkdir $localFolder/$1_log
+else
+echo "$localFolder/$1_log exist"
+fi
+scp root@$1:$remoteFolder/server.log $localFolder/$1_log/server.log
+scp root@$1:$remoteFolder/phoenix.log $localFolder/$1_log/phoenix.log
+echo "scp log successful"

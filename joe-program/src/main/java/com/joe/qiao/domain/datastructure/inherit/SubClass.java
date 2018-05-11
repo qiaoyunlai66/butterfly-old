@@ -1,4 +1,4 @@
-package com.joe.qiao.domain.inherit;
+package com.joe.qiao.domain.datastructure.inherit;
 
 /**
  * @author Joe Qiao

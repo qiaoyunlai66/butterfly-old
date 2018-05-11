@@ -1,7 +1,7 @@
-package com.joe.qiao.domain.main.FileParser;
+package com.joe.qiao.domain.datastructure.FileParser;
 
-import com.joe.qiao.domain.main.FileParser.bean.Animal;
-import com.joe.qiao.domain.main.FileParser.bean.House;
+import com.joe.qiao.domain.datastructure.FileParser.bean.Animal;
+import com.joe.qiao.domain.datastructure.FileParser.bean.House;
 import com.joe.qiao.domain.fileparser.FileReaderHelper;
 import com.joe.qiao.domain.fileparser.FileWriterHelper;
 

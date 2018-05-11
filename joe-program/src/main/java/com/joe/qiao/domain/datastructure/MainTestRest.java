@@ -1,4 +1,4 @@
-package com.joe.qiao.domain.main;
+package com.joe.qiao.domain.datastructure;
 
 import com.joe.qiao.connectwise.bean.CWRestOperator;
 import com.joe.qiao.connectwise.global.UrlParameter;

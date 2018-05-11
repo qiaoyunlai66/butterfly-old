@@ -1,4 +1,4 @@
-package com.joe.qiao.domain.main;
+package com.joe.qiao.domain.datastructure;
 
 /**
  * Created by qiaoyunlai on 04/01/2018.

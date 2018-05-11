@@ -1,4 +1,4 @@
-package com.joe.qiao.domain.thread;
+package com.joe.qiao.domain.concurrent.thread;
 
 /**
  * @author Joe Qiao

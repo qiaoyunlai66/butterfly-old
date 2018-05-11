@@ -1,4 +1,4 @@
-package com.joe.qiao.domain.main;
+package com.joe.qiao.domain.datastructure;
 
 import java.util.ArrayList;
 import java.util.List;

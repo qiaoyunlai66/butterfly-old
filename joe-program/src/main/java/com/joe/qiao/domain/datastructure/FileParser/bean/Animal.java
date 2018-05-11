@@ -1,4 +1,4 @@
-package com.joe.qiao.domain.main.FileParser.bean;
+package com.joe.qiao.domain.datastructure.FileParser.bean;
 
 import java.io.Serializable;
 

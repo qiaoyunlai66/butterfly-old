@@ -1,4 +1,4 @@
-package com.joe.qiao.domain.main.enumbasic;
+package com.joe.qiao.domain.datastructure.enumbasic;
 
 
 /**

@@ -1,4 +1,4 @@
-package com.joe.qiao.domain.main.operator;
+package com.joe.qiao.domain.datastructure.operator;
 
 /**
  * Created by Joe Qiao on 06/01/2018.

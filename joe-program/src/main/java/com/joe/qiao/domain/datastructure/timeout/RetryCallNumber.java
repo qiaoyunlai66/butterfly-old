@@ -1,4 +1,4 @@
-package com.joe.qiao.domain.main.timeout;
+package com.joe.qiao.domain.datastructure.timeout;
 
 import com.github.rholder.retry.Retryer;
 import com.github.rholder.retry.RetryerBuilder;
@@ -16,49 +16,45 @@ import java.util.concurrent.TimeUnit;
  * @author Joe Qiao
  * @Date 05/03/2018.
  */
-public class RetryCall {
+public class RetryCallNumber {
     private static SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss,SSS");
 
     public static void main(String[] args) throws Exception {
 
-        Retryer<Boolean> retryer = RetryerBuilder.<Boolean>newBuilder()
+        Retryer<Integer> retryer = RetryerBuilder.<Integer>newBuilder()
                 .retryIfExceptionOfType(IOException.class) //重试 when exception
-                .retryIfResult(Predicates.equalTo(false)) //结果是false的时候重试
-                .withWaitStrategy(WaitStrategies.fixedWait(1, TimeUnit.SECONDS))  //间隔一秒
+                .retryIfResult(Predicates.not(Predicates.equalTo(8))) //结果是false的时候重试
+                .withWaitStrategy(WaitStrategies.fixedWait(500, TimeUnit.MILLISECONDS))  //间隔0.5秒
                 .withStopStrategy(StopStrategies.stopAfterAttempt(5))  //尝试5次后结束
                 .build();
 
         System.out.println("begin..." + df.format(new Date()));
 
         try {
-            retryer.call(buildTask());
+           int retry =  retryer.call(buildTask());
+           System.out.println("retry:"+retry);
         } catch (Exception e) {
             e.printStackTrace();
         }
 
         System.out.println("end..." + df.format(new Date()));
-
+        
     }
 
-    private static Callable<Boolean> buildTask() {
-        return new Callable<Boolean>() {
+    private static Callable<Integer> buildTask() {
+        return new Callable<Integer>() {
             private int i = 0;
 
             @Override
-            public Boolean call() throws Exception {
+            public Integer call() throws Exception {
                 i++;
                 System.out.println("called: "+i);
                 if (i == 1) {
                     throw new IOException();
-                } else if(i==2){
-                    return false;
-                } else{
-                    throw new NullPointerException();
+                }else{
+                    return i;
                 }
             }
         };
     }
 }
-
-
-

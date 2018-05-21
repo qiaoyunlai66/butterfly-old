@@ -1,0 +1,38 @@
+<svg height="200" version="1.1" width="600" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <rect height="10" style="fill: #4976e6;" width="10" x="5" y="25"/>
+    <rect height="10" style="fill: #cec933;" width="10" x="190" y="25"/>
+    <rect height="10" style="fill: #c25243;" width="10" x="375" y="25"/>
+    <rect height="10" style="fill: #921fef;" width="10" x="5" y="50"/>
+    <rect height="10" style="fill: #965d09;" width="10" x="190" y="50"/>
+    <rect height="10" style="fill: #f77a33;" width="10" x="375" y="50"/>
+    <rect height="10" style="fill: #6ec478;" width="10" x="5" y="75"/>
+    <rect height="10" style="fill: #268783;" width="10" x="190" y="75"/>
+    <rect height="10" style="fill: #59c2e8;" width="10" x="375" y="75"/>
+    <rect height="10" style="fill: #3e42a4;" width="10" x="5" y="100"/>
+    <rect height="10" style="fill: #408c2d;" width="10" x="190" y="100"/>
+    <rect height="10" style="fill: #d48f1b;" width="10" x="375" y="100"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="17" y="28"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="202" y="28"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="387" y="28"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="17" y="53"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="202" y="53"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="387" y="53"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="17" y="78"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="202" y="78"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="387" y="78"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="17" y="103"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="202" y="103"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 6px;" x="387" y="103"/>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="17" y="35">linuxdba.org</text>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="202" y="35">SH_3560_new.accelops.com</text>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="387" y="35">SH-Quidway-SW1</text>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="17" y="60">SH-Quidway-SH190</text>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="202" y="60">SH-WIN08R2-JMX</text>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="387" y="60">VA161</text>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="17" y="85">249.fortinet.com</text>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="202" y="85">bogon</text>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="387" y="85">WIN-ABVC9JSNF11</text>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="17" y="110">WIN-HTK89HGI3F0</text>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="202" y="110">SP91</text>
+    <text style="font-family: Sans-serif; font-weight: normal; font-style: normal; font-size: 5.7px;" x="387" y="110">ACCELOPS-E9F061</text>
+</svg>

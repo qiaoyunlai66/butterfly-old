@@ -38,12 +38,12 @@ public class PlaceHolder {
     }
 
     public static void main(String[] args) {
-        PlaceHolder placeHolderConverter = new PlaceHolder("\\$hello\\$");
+        PlaceHolder placeHolderConverter = new PlaceHolder("\\$_hello_\\$");
         placeHolderConverter.test();
     }
     
     private void test(){
-        String s = format("$hello$hahahha_$hello$_","Hi");
+        String s = format("$_hello_$hahahha_$_hello_$_","Hi");
         logger.info(s);
     }
     

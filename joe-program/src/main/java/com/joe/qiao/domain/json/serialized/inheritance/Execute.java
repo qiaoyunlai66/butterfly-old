@@ -21,7 +21,19 @@ public class Execute {
 
     public static void main(String[] args) {
         Execute testExecute = new Execute();
-        testExecute.PropertyNamingStrategy();
+        //testExecute.PropertyNamingStrategy();
+        testExecute.testNull();
+    }
+
+    private void testNull() {
+        String s =null;
+        try {
+            String ff= JSONHelper.toJsonJackSon(s);
+            System.out.println(ff);
+            logger.info(JSONHelper.toJsonJackSon(s));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     /**

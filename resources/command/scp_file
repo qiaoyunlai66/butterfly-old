@@ -1,0 +1,1 @@
+scp /Users/qiaoyunlai/stackoverflow/project/butterfly/joe-program/src/main/resources/com/joe/qiao/drreports/impl/reports-copy.json root@10.30.20.226:/opt/phoenix/config/dynamicreports/template_file/reports.json

@@ -1,0 +1,270 @@
+[
+  {
+    "class": "Global",
+    "tocFirstLevelStyle": {
+      "bold": true,
+      "size": 20,
+      "colorHex": "#0e5891",
+      "topPadding": 10,
+      "bottomPadding": 10
+    },
+    "tocSecondLevelStyle": {
+      "bold": true,
+      "size": 18,
+      "colorHex": "#0e5891",
+      "topPadding": 20,
+      "bottomPadding": 20
+    },
+    "documentTextStyle": {
+      "size": 10
+    },
+    "pngStyle": {
+      "horizontalImage": "CENTER"
+    },
+    "tocCustomize": {
+      "title": "Contents",
+      "titleStyle": {
+        "size": 18,
+        "bold": true,
+        "topPadding": 20,
+        "leftPadding": 40,
+        "rightPadding": 40,
+        "colorHex": "#0e5891",
+        "horizontal": "LEFT"
+      },
+      "tocHeadingStyle": {
+        "size": 9,
+        "bottomPadding": 6
+      }
+    },
+    "pageMargin": {
+      "left": 40,
+      "right": 40,
+      "top": 5,
+      "bottom": 5
+    },
+    "tableTemplate": {
+      "columnTitleStyle": {
+        "bold": true,
+        "bgColorHex": "#c0c0c0",
+        "fgColorHex": "#000000",
+        "size": 7,
+        "horizontalText": "LEFT",
+        "verticalText": "MIDDLE",
+        "padding": 5
+      },
+      "columnStyle": {
+        "size": 7,
+        "horizontalText": "LEFT",
+        "verticalText": "MIDDLE",
+        "padding": 5
+      },
+      "detailStyle": {
+        "bgColorHex": "#f8f8ff",
+        "fgColorHex": "#000000"
+      },
+      "detailEvenRowStyle": {
+        "bgColorHex": "#f8f8ff",
+        "fgColorHex": "#000000"
+      },
+      "detailOddRowStyle": {
+        "bgColorHex": "#e7e7e7",
+        "fgColorHex": "#000000"
+      }
+    },
+    "customizeElements": {
+      "observations": {
+        "class": "Horizontal",
+        "elements": [
+          {
+            "class": "Gap",
+            "horizontalGap": 100
+          },
+          {
+            "class": "Vertical",
+            "elements": [
+              {
+                "class": "Text",
+                "text": "Observations",
+                "bold": true,
+                "topPadding": 3,
+                "bottomPadding": 10,
+                "leftPadding": 4
+              },
+              {
+                "class": "Text",
+                "path": "sec_2_1_observation.txt",
+                "leftPadding": 4
+              }
+            ],
+            "style": {
+              "showBorder": true,
+              "bgColorHex": "#b3d6f2"
+            }
+          }
+        ]
+      }
+    },
+    "globalPath": "/opt/phoenix/config/dynamicreports/globalpath"
+  },
+  {
+    "class": "CoverPage",
+    "elements": [
+      {
+        "class": "Gap",
+        "verticalGap": 80
+      },
+      {
+        "class": "Horizontal",
+        "elements": [
+          {
+            "class": "Gap",
+            "horizontalGap": 60
+          },
+          {
+            "class": "Png",
+            "path": "fortinet.png",
+            "width": 160,
+            "height": 32,
+            "fixedSize": true,
+            "horizontal": "LEFT"
+          }
+        ]
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 15
+      },
+      {
+        "class": "Png",
+        "path": "cover.png",
+        "height": 400,
+        "imageScale": "FILL_FRAME"
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 70
+      },
+      {
+        "class": "Text",
+        "text": "Monthly Report October 2017",
+        "bold": true,
+        "italic": false,
+        "size": 16,
+        "colorHex": "#8d9161",
+        "leftPadding": 40
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 40
+      },
+      {
+        "class": "Text",
+        "text": "Prepared for",
+        "bold": false,
+        "italic": false,
+        "size": 10,
+        "leftPadding": 40
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Text",
+        "text": "Fourteen Foods, United States of America",
+        "bold": true,
+        "italic": false,
+        "size": 10,
+        "colorHex": "#8d9161",
+        "leftPadding": 40
+      }
+    ]
+  },
+  {
+    "class": "ContentSection",
+    "name": "Section_3",
+    "heading": {
+      "class": "Text",
+      "text": "3  Device Utilization",
+      "tocLevel": "FIRST"
+    },
+    "elements": [],
+    "subSections": [
+      {
+        "name": "Section_3_1",
+        "heading": {
+          "class": "Text",
+          "text": "3.1  Device Uptime",
+          "tocLevel": "SECOND"
+        },
+        "class": "ContentSection",
+        "elements": [
+          {
+            "class": "Text",
+            "text": "The table below illustrates the last reported uptime of each Fortinet device"
+          },
+          {
+            "name": "top devices",
+            "class": "Report",
+            "request": {
+              "top device RTT":1681650112011502,
+              "reportId":1680322,
+              "maxRows": 4,
+              "printFormat": "PDF",
+              "infoText": "",
+              "customerName": "Super",
+              "customerId": 1,
+              "agentId": null,
+              "isRemoveChart": false,
+              "isShowRawEvent": false,
+              "triggerEventCountLimit": 12,
+              "refCache": true
+            },
+            "adapter": {
+              "class": "queryReportAdapter"
+            },
+            "elements": [
+              {
+                "class": "Text",
+                "text": "Below is 4 records table from all incidents report",
+                "style": {
+                  "horizontalText": "CENTER",
+                  "size": 18,
+                  "fgColorHex": "#41536d"
+                }
+              },
+              {
+                "class": "Gap",
+                "verticalGap": 15
+              },
+              {
+                "class":"HtmlChart",
+                "columnIndex":0,
+                "type":"TREND_LINE"
+              },
+              {
+                "class":"HtmlChart",
+                "columnIndex":1,
+                "type":"DONUT"
+              },
+              {
+                "class": "Table",
+                "size": 5
+              },
+              {
+                "class":"HtmlChart",
+                "columnIndex":0,
+                "type":"TREND_AREA"
+              }
+            ]
+          },
+          {
+            "class": "Gap",
+            "verticalGap": 15
+          }
+        ]
+      }
+    ]
+  }
+]

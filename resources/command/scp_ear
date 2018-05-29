@@ -1,1 +1,1 @@
-scp phoenix-ear/target/phoenix-mgmt-1.0.ear root@10.30.20.225:/opt/phoenix/deployment
+scp phoenix-ear/target/phoenix-mgmt-1.0.ear root@10.30.20.226:/opt/phoenix/deployment

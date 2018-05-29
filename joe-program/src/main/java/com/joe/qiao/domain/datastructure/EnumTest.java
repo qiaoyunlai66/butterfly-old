@@ -18,8 +18,20 @@ public class EnumTest {
     void test() {
         ItemType itemType = ItemType.GROUP;
         logger.info(Boolean.toString(ItemType.GROUP.equals(itemType)));
+        logger.info(ItemType.GROUP.toString());
+        logger.info(ItemType.GROUP.name());
+        logger.info(ItemType.GROUP.getName());
     }
 }
 enum ItemType{
-    REPORT,GROUP
+    REPORT("rep"),GROUP("gro");
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+
+    ItemType(String name){
+        this.name = name;
+    }
 }

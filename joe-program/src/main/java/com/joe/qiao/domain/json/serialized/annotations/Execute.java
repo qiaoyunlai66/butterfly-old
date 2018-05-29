@@ -21,13 +21,26 @@ import java.util.List;
 public class Execute {
     public static void main(String[] args) {
         Execute e = new Execute();
-      //  e.testAnnotation();
+        e.testNumber();
+//        e.testAnnotation();
        // e.testAnnotationWithPrettyJson();
       //  e.testMixin();
        // e.testAnnotationIntrospector();
        // e.noArgConstructorTest();
-        e.testList();
+        //e.testList();
     }
+    private void testNumber(){
+        Car car = new Car();
+        car.setSeatingCapacity(10);
+        try {
+            Vehicle c1 = JSONHelper.fromJsonJackSon("{\"class\":\"Car\",\"ignoreV2\":\"V2\",\"seatingCapacity\":\"10\",\"topSpeed\":0.0}",Car.class);
+            System.out.println(c1.getIgnoreV2());
+            System.out.println(JSONHelper.toJsonJackSon(car));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    
     private void testAnnotation(){
         Car car = new Car("Mercedes-Benz", "S500", 5, 250.0);
         Truck truck = new Truck("Isuzu", "NQR", 7500.0);

@@ -2,6 +2,7 @@ package com.joe.qiao.domain.json.serialized.annotations;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMember;
 import com.fasterxml.jackson.databind.introspect.JacksonAnnotationIntrospector;
@@ -22,7 +23,8 @@ public class Execute {
     public static void main(String[] args) {
         Execute e = new Execute();
         e.testNumber();
-//        e.testAnnotation();
+        e.testDeserializeIgnorepro();
+       // e.testAnnotation();
        // e.testAnnotationWithPrettyJson();
       //  e.testMixin();
        // e.testAnnotationIntrospector();
@@ -34,6 +36,22 @@ public class Execute {
         car.setSeatingCapacity(10);
         try {
             Vehicle c1 = JSONHelper.fromJsonJackSon("{\"class\":\"Car\",\"ignoreV2\":\"V2\",\"seatingCapacity\":\"10\",\"topSpeed\":0.0}",Car.class);
+            System.out.println(c1.getIgnoreV2());
+            System.out.println(JSONHelper.toJsonJackSon(car));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Ignore unknow properties when deserialize json to object
+     */
+    private void testDeserializeIgnorepro(){
+        Car car = new Car();
+        car.setSeatingCapacity(10);
+        try {
+            //test no exist
+            Vehicle c1 = JSONHelper.fromJsonJackSon("{\"class\":\"Car\",\"test\":\"test\",\"ignoreV2\":\"V2\",\"seatingCapacity\":\"10\",\"topSpeed\":0.0}",Car.class);
             System.out.println(c1.getIgnoreV2());
             System.out.println(JSONHelper.toJsonJackSon(car));
         } catch (Exception e) {

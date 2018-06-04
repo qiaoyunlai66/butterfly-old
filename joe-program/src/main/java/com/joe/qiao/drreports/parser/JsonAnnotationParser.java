@@ -1,10 +1,8 @@
 package com.joe.qiao.drreports.parser;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.type.CollectionLikeType;
-import com.joe.qiao.drreports.core.Element;
 import com.joe.qiao.drreports.core.Parser;
 import com.joe.qiao.drreports.core.Sectional;
 import org.apache.commons.lang.StringUtils;

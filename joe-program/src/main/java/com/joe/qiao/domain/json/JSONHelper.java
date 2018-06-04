@@ -1,6 +1,7 @@
 package com.joe.qiao.domain.json;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.google.gson.Gson;
@@ -82,6 +83,10 @@ public class JSONHelper {
      */
     public static <T> T fromJsonJackSon(String json, Class<T> clazz) throws IOException {
         ObjectMapper mapper=new ObjectMapper();
+        /**
+         * Ignore unknow properties when deserialize json to object
+         */
+        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
         return mapper.readValue(json,clazz);
     }
 

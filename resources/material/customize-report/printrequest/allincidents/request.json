@@ -1,0 +1,16 @@
+{
+  "maxRows": 12,
+  "printFormat": "PDF",
+  "infoText": "",
+  "customerName": "Super",
+  "customerId": 1,
+  "agentId": null,
+  "isRemoveChart": false,
+  "incidentReport": null,
+  "incidentIds": [],
+  "isShowRawEvent": false,
+  "triggerEventCountLimit": 12,
+  "timeZone": "Asia/Shanghai",
+  "isDayLightTime": true,
+  "class": "queryPrintRequest"
+}

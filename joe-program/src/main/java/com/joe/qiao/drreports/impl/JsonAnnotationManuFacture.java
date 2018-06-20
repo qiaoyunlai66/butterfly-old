@@ -26,76 +26,27 @@ import static net.sf.dynamicreports.report.builder.DynamicReports.*;
  * @author Joe Qiao
  * @Date 19/01/2018.
  */
-public class JsonAnnotationManuFacture implements Manufacture {
-    Parser parser;
-    JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/Users/qiaoyunlai/opt/test/test.pdf");
+public class JsonAnnotationManuFacture extends AbstractManufacture {
+    JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/Users/qiaoyunlai/stackoverflow/material/customize/gen.pdf");
     private final static ButterflyLogger logger = ButterflyLogger.getLogger(JsonAnnotationManuFacture.class);
     public JsonAnnotationManuFacture(Parser parser){
         this.parser = parser;
     }
     @Override
     public void manufacture() {
-       if(parser ==null||!parser.parse()){
-           System.out.println("parse wrong...");
-           return;
-       }
-        JasperReportBuilder jasperReportBuilder = null;
-        List<Sectional> sectionals = (List<Sectional>) parser.getResult();
-        JasperReportBuilder coverPageReport = null;
-        JasperReportBuilder tocReport = null;
-        int tocIndex = 0;
-        List<ComponentBuilder> tocBuilders = new ArrayList<>();
-        if(sectionals!=null &&sectionals.size()>0){
-            for(Sectional sectional:sectionals){
-                if(sectional instanceof CoverPageSectional){
-                    coverPageReport = report().title(((CoverPageSectional) sectional).getComponentBuilder()).setTitleSplitType(SplitType.IMMEDIATE)
-                    .setPageMargin(margin(5));
-                }else if(sectional instanceof ContentSectional){
-                    ComponentBuilder componentBuilder = ((ContentSectional) sectional).getComponentBuilder();
-                    if(componentBuilder!=null) {
-                        if (tocIndex != 0) {
-                            tocBuilders.add(cmp.pageBreak());
-                        }
-                        tocBuilders.add(componentBuilder);
-                        tocIndex++;
-                    }
-                }
-            }
-        }
-        tocReport=report().title(
-                         tocBuilders.toArray(new ComponentBuilder[tocBuilders.size()])
-                            ).setTitleSplitType(SplitType.IMMEDIATE);//.tableOfContents().setTitleSplitType(SplitType.IMMEDIATE);
-//        if(GlobalContext.getGlobalContext().getTocCustomize()!=null){
-//            tocReport.setTableOfContents(GlobalContext.getGlobalContext().getTocCustomize());
-//        }
-//        if(GlobalContext.getGlobalContext().getPageMarginBuilder()!=null){
-//            tocReport.setPageMargin(GlobalContext.getGlobalContext().getPageMarginBuilder());
-//        }
-    //     .pageFooter(cmp.horizontalList(cmp.horizontalGap(40),
-//                        cmp.image(PATH+"fortinet.png").setHorizontalImageAlignment(HorizontalImageAlignment.LEFT)
-//                                .setFixedDimension(80,16)));
-        tocReport.pageHeader(cmp.horizontalList()
-                        .add(cmp.text("FORTICARE 360 MONTHLY REPORT").setStyle(stl.style().setFontSize(10).setForegroundColor(Color.decode("#ecede1")).bold()))
-                        .add(cmp.line()
-                                .setPen(stl.pen1Point().setLineWidth(1.0f)
-                                .setLineStyle(LineStyle.SOLID)
-                                .setLineColor(Color.decode("#ecede1")))
-                             )
-                );
         try {
-//            concatenatedReport().concatenate(
-//                    coverPageReport,tocReport
-//            ).toPdf(pdfExporter);
-            tocReport.toPdf(pdfExporter);
+            this.genReport().toPdf(pdfExporter);
         } catch (DRException e) {
-            e.printStackTrace();
+            logger.error(LogMessage.PH_APPSERVER_JOE_PROGRAM_GENERIC_ERROR,e);
         }
     }
 
+    
     public static void main(String[] args) {
         Parser parser = null;
         try {
-            parser = new JsonAnnotationParser(FileReaderHelper.getFromCurrentClassPath("jsonAnnotationParser.json",JsonAnnotationParser.class));
+            String path = "/Users/qiaoyunlai/stackoverflow/project/butterfly/joe-program/src/main/resources/com/joe/qiao/drreports/impl/jsonAnnotationParser.json";
+            parser = new JsonAnnotationParser(FileReaderHelper.parseFile(path));
         } catch (Exception e) {
             System.out.println("read json file error: ");
             e.printStackTrace();

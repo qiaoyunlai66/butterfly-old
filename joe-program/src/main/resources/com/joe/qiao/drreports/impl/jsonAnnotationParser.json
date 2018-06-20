@@ -119,13 +119,13 @@
   },
   {
     "name":"Section_1",
-    "class":"TOC",
+    "class":"ContentSection",
     "heading":{
       "class":"Text",
       "text":"1  FortiCare 360 Monthly report",
       "tocLevel":"FIRST"
     },
-    "class":"TOC",
+    "class":"ContentSection",
     "elements":[
 
     ],
@@ -137,7 +137,7 @@
           "text":"1.1  Purpose",
           "tocLevel":"SECOND"
         },
-        "class":"TOC",
+        "class":"ContentSection",
         "elements":[
           {
             "class": "Text",
@@ -162,13 +162,13 @@
   },
   {
     "name": "Section_2",
-    "class":"TOC",
+    "class":"ContentSection",
     "heading":{
       "class":"Text",
       "text":"2  Analysis Details",
       "tocLevel":"FIRST"
     },
-    "class": "TOC",
+    "class": "ContentSection",
     "elements":[
       {
         "class":"Gap",
@@ -208,7 +208,7 @@
            "text":"2.1  Device Inventory Hardware Details",
            "tocLevel":"SECOND"
          },
-        "class":"TOC",
+        "class":"ContentSection",
         "elements":[
           {
             "class": "Gap",
@@ -296,7 +296,7 @@
           "text":"2.2  Device Inventory Software Details",
           "tocLevel":"SECOND"
         },
-        "class":"TOC",
+        "class":"ContentSection",
         "elements":[
           {
             "class":"Text",
@@ -364,7 +364,7 @@
     ]
   },
   {
-    "class":"TOC",
+    "class":"ContentSection",
     "name": "Section_3",
     "heading":{
       "class":"Text",
@@ -381,7 +381,7 @@
           "text":"3.1  Device Uptime",
           "tocLevel":"SECOND"
         },
-        "class":"TOC",
+        "class":"ContentSection",
         "elements":[
           {
             "class":"Text",
@@ -418,7 +418,7 @@
           "text":"3.2  CPU Utilization",
           "tocLevel":"SECOND"
         },
-        "class":"TOC",
+        "class":"ContentSection",
         "elements":[
           {
             "class":"Text",
@@ -466,7 +466,7 @@
           "text":"3.3  Memory Utilization",
           "tocLevel":"SECOND"
         },
-        "class":"TOC",
+        "class":"ContentSection",
         "elements":[
           {
             "class":"Text",
@@ -512,7 +512,7 @@
           "text":"3.4  Disk Utilization",
           "tocLevel":"SECOND"
         },
-        "class":"TOC",
+        "class":"ContentSection",
         "elements":[
           {
             "class":"Text",
@@ -554,7 +554,7 @@
       "text":"4  Interface Performance",
       "tocLevel":"FIRST"
     },
-    "class": "TOC",
+    "class": "ContentSection",
     "elements":[
       {
         "class":"Text",
@@ -569,7 +569,7 @@
           "text":"4.1  Interface Down Alerts",
           "tocLevel":"SECOND"
         },
-        "class":"TOC",
+        "class":"ContentSection",
         "elements":[
           {
             "class":"Text",
@@ -602,7 +602,7 @@
           "text":"4.2  Interface Utilization",
           "tocLevel":"SECOND"
         },
-        "class":"TOC",
+        "class":"ContentSection",
         "elements":[
           {
             "class":"Text",
@@ -673,7 +673,7 @@
       "text":"5  Firewall Session Counts",
       "tocLevel":"FIRST"
     },
-    "class": "TOC",
+    "class": "ContentSection",
     "elements":[
       {
         "class":"Text",
@@ -715,7 +715,7 @@
       "text":"6  High Availability Performance",
       "tocLevel":"FIRST"
     },
-    "class": "TOC",
+    "class": "ContentSection",
     "elements":[
       {
         "class":"Text",
@@ -754,7 +754,7 @@
       "text":"7  Other Device Environmental Warnings",
       "tocLevel":"FIRST"
     },
-    "class": "TOC",
+    "class": "ContentSection",
     "elements":[
       {
         "class":"Text",
@@ -771,7 +771,7 @@
       "text":"8  Country Current Threat Intelligence",
       "tocLevel":"FIRST"
     },
-    "class": "TOC",
+    "class": "ContentSection",
     "elements":[
       {
        "class":"Text",
@@ -795,7 +795,7 @@
       "text":"9  Security Observations",
       "tocLevel":"FIRST"
     },
-    "class": "TOC",
+    "class": "ContentSection",
     "elements":[
       {
         "class":"Text",
@@ -810,7 +810,7 @@
           "text":"9.1  Top 10 Malware Detected",
           "tocLevel":"SECOND"
         },
-        "class":"TOC",
+        "class":"ContentSection",
         "elements":[
           {
             "class":"Text",
@@ -825,7 +825,7 @@
           "text":"9.2  Top Devices by Malware Events",
           "tocLevel":"SECOND"
         },
-        "class":"TOC",
+        "class":"ContentSection",
         "elements":[
           {
             "class":"Text",

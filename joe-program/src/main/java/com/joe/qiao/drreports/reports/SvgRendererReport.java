@@ -22,6 +22,8 @@
 
 package com.joe.qiao.drreports.reports;
 
+import com.joe.qiao.domain.fileparser.FileReaderHelper;
+import net.sf.dynamicreports.report.constant.HorizontalImageAlignment;
 import net.sf.dynamicreports.report.constant.ImageScale;
 import net.sf.dynamicreports.report.constant.PageOrientation;
 import net.sf.dynamicreports.report.constant.PageType;
@@ -31,12 +33,16 @@ import net.sf.jasperreports.engine.util.JRLoader;
 import net.sf.jasperreports.renderers.Renderable;
 import net.sf.jasperreports.renderers.SimpleDataRenderer;
 
+import java.io.File;
+
 import static net.sf.dynamicreports.report.builder.DynamicReports.*;
 
 /**
  * @author Ricardo Mariaca (r.mariaca@dynamicreports.org)
  */
 public class SvgRendererReport {
+    
+    String path = "/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/customize-report/svgjson/template-file/svg.xml";
 
 	public SvgRendererReport() {
 		build();
@@ -44,17 +50,19 @@ public class SvgRendererReport {
 
 	private void build() {
 		try {
-			Renderable image = new SimpleDataRenderer(JRLoader.loadBytes(Templates.class.getResource("images/map.svg")), null);
+			//Renderable image = new SimpleDataRenderer(JRLoader.loadBytes(Templates.class.getResource("images/map.svg")), null);
+            Renderable image = new SimpleDataRenderer(JRLoader.loadBytes(new File(path)), null);
 
 			report()
 			  .setTemplate(Templates.reportTemplate)
 			  .setPageFormat(PageType.A4, PageOrientation.LANDSCAPE)
 			  .title(
 			  	Templates.createTitleComponent("SvgRenderer"),
-                      cmp.image(image).setImageScale(ImageScale.FILL).setStyle(stl.style(stl.pen1Point())),
-                      cmp.image(image).setImageScale(ImageScale.RETAIN_SHAPE).setStyle(stl.style(stl.pen1Point())),
-                      cmp.image(image).setImageScale(ImageScale.REAL_SIZE).setStyle(stl.style(stl.pen1Point())),
-                      cmp.image(image).setImageScale(ImageScale.REAL_HEIGHT).setStyle(stl.style(stl.pen1Point()))
+                      cmp.image(image).setWidth(500).setHeight(300).setStyle(stl.style(stl.pen1Point()))
+//                      cmp.image(image).setImageScale(ImageScale.FILL).setStyle(stl.style(stl.pen1Point())),
+//                      cmp.image(image).setImageScale(ImageScale.RETAIN_SHAPE).setStyle(stl.style(stl.pen1Point())),
+//                      cmp.image(image).setImageScale(ImageScale.REAL_SIZE).setStyle(stl.style(stl.pen1Point())),
+//                      cmp.image(image).setImageScale(ImageScale.REAL_HEIGHT).setStyle(stl.style(stl.pen1Point()))
               )
 			  .show();
 		} catch (DRException e) {

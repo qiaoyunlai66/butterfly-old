@@ -21,6 +21,11 @@
     "pngStyle":{
       "horizontalImage":"CENTER"
     },
+    "pageFooter":{
+        "footerLogoPath":"/opt/phoenix/config/companylogo.svg",
+        "footerHeight":30,
+        "class":"PageFooter"
+    },
     "tocCustomize":{
       "title":"Contents",
       "titleStyle":{

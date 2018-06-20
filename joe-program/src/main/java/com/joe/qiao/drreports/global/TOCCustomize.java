@@ -43,6 +43,7 @@ public class TOCCustomize extends TableOfContentsCustomizer {
     @Override
     public void customize() {
         if(bean!=null&&bean.getTocHeadingStyle()!=null)headingStyle = bean.getTocHeadingStyle().getStyle();
+        //super.customize();
         this.init();
         this.report.title(
                 new ComponentBuilder[]{this.title(), DynamicReports.cmp.filler().setFixedHeight(Integer.valueOf(20))}

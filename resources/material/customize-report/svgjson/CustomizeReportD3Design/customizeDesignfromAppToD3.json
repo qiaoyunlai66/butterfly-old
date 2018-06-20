@@ -1557,6 +1557,7 @@
       "id": 60003,
       "d3TemplateToUse": "StackAreaChart",
       "measureName": "AVG(Packet Loss Pct)",
+      "formatType":"",
       "format": "N/A",
       "generatedSVG": "gen"
       

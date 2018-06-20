@@ -1,6 +1,10 @@
 package com.joe.qiao.domain.datastructure;
 
-import org.apache.commons.lang3.StringUtils;
+
+import com.joe.qiao.domain.fileparser.FileWriterHelper;
+
+import java.io.IOException;
+import java.net.URISyntaxException;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>
@@ -8,11 +12,13 @@ import org.apache.commons.lang3.StringUtils;
  */
 public class StringTest {
     public static void main(String[] args) {
-        int i = 0; 
-        String colName = "test";
-        String name = "test";
-        if (1 == i || ((StringUtils.isNotEmpty(colName) && StringUtils.isNotEmpty(name)) ? colName.indexOf(name) >= 0 : false)) {
-            System.out.println("true");
+        String s = "<svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"  width=\"500\" height=\"200\" class=\"bar-chart\"><g transform=\"translate(149, 5 )\" class=\"axis\" fill=\"none\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"end\"><path class=\"domain\" stroke=\"#333\" d=\"M-6,0.5H0.5V175.5H-6\"></path><g class=\"tick\" opacity=\"1\" transform=\"translate(0,0.5)\"><line stroke=\"#333\" x2=\"-6\"></line><text fill=\"#333\" x=\"-9\" dy=\"0.32em\" font-size=\"9px\"></text></g><g class=\"tick\" opacity=\"1\" transform=\"translate(0,175.5)\"><line stroke=\"#333\" x2=\"-6\"></line><text fill=\"#333\" x=\"-9\" dy=\"0.32em\" font-size=\"9px\"></text></g></g><g transform=\"translate(149,180)\" class=\"axis\" fill=\"none\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\"><path class=\"domain\" stroke=\"#333\" d=\"M0.5,6V0.5H331.5V6\"></path><g class=\"tick\" opacity=\"1\" transform=\"translate(0.5,0)\"><line stroke=\"#333\" y2=\"6\"></line><text fill=\"#333\" y=\"9\" dy=\"0.71em\" font-size=\"9px\">0%</text></g><g class=\"tick\" opacity=\"1\" transform=\"translate(66.7,0)\"><line stroke=\"#333\" y2=\"6\"></line><text fill=\"#333\" y=\"9\" dy=\"0.71em\" font-size=\"9px\">20%</text></g><g class=\"tick\" opacity=\"1\" transform=\"translate(132.9,0)\"><line stroke=\"#333\" y2=\"6\"></line><text fill=\"#333\" y=\"9\" dy=\"0.71em\" font-size=\"9px\">40%</text></g><g class=\"tick\" opacity=\"1\" transform=\"translate(199.1,0)\"><line stroke=\"#333\" y2=\"6\"></line><text fill=\"#333\" y=\"9\" dy=\"0.71em\" font-size=\"9px\">60%</text></g><g class=\"tick\" opacity=\"1\" transform=\"translate(265.3,0)\"><line stroke=\"#333\" y2=\"6\"></line><text fill=\"#333\" y=\"9\" dy=\"0.71em\" font-size=\"9px\">80%</text></g><g class=\"tick\" opacity=\"1\" transform=\"translate(331.5,0)\"><line stroke=\"#333\" y2=\"6\"></line><text fill=\"#333\" y=\"9\" dy=\"0.71em\" font-size=\"9px\">100%</text></g></g><g class=\"bar-container category_0\"><rect x=\"150\" height=\"40.75\" y=\"5\" width=\"95\" fill=\"#6eafd4\"></rect><text class=\"bar-chart-label\" x=\"160\" y=\"30.375\">29%</text></g><g class=\"bar-container category_1\"><rect x=\"150\" height=\"40.75\" y=\"49\" width=\"46\" fill=\"#fb8d46\"></rect><text class=\"bar-chart-label\" x=\"160\" y=\"74.375\">14%</text></g><g class=\"bar-container category_2\"><rect x=\"150\" height=\"40.75\" y=\"93\" width=\"5\" fill=\"#77c379\"></rect><text class=\"bar-chart-label\" x=\"160\" y=\"118.375\">1%</text></g><g class=\"bar-container category_3\"><rect x=\"150\" height=\"40.75\" y=\"136\" width=\"4\" fill=\"#bc9d42\"></rect><text class=\"bar-chart-label\" x=\"160\" y=\"161.375\">1%</text></g><g class=\"name-container\"><text class=\"name-label ao-noselect\" x=\"126\" y=\"30.375\">NFS</text></g><g class=\"name-container\"><text class=\"name-label ao-noselect\" x=\"0\" y=\"74.125\">sjc-r1-fw01.accelops.net</text></g><g class=\"name-container\"><text class=\"name-label ao-noselect\" x=\"42\" y=\"117.875\">HOST-172.30.56.77</text></g><g class=\"name-container\"><text class=\"name-label ao-noselect\" x=\"54\" y=\"161.625\">FAP320C-default</text></g></svg>";
+        try {
+            FileWriterHelper.writeToPath("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/customize-report/svgjson/template-file/svg.xml",s);
+        } catch (URISyntaxException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 }

@@ -23,10 +23,8 @@
 package com.joe.qiao.drreports.reports;
 
 import com.joe.qiao.domain.fileparser.FileReaderHelper;
-import net.sf.dynamicreports.report.constant.HorizontalImageAlignment;
-import net.sf.dynamicreports.report.constant.ImageScale;
-import net.sf.dynamicreports.report.constant.PageOrientation;
-import net.sf.dynamicreports.report.constant.PageType;
+import net.sf.dynamicreports.jasper.builder.export.JasperPdfExporterBuilder;
+import net.sf.dynamicreports.report.constant.*;
 import net.sf.dynamicreports.report.exception.DRException;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.util.JRLoader;
@@ -36,12 +34,14 @@ import net.sf.jasperreports.renderers.SimpleDataRenderer;
 import java.io.File;
 
 import static net.sf.dynamicreports.report.builder.DynamicReports.*;
+import static net.sf.dynamicreports.report.constant.ComponentPositionType.FIX_RELATIVE_TO_TOP;
 
 /**
  * @author Ricardo Mariaca (r.mariaca@dynamicreports.org)
  */
 public class SvgRendererReport {
-    
+    JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/stackoverflow/material/customize/test.pdf");
+
     String path = "/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/customize-report/svgjson/template-file/svg.xml";
 
 	public SvgRendererReport() {
@@ -55,16 +55,24 @@ public class SvgRendererReport {
 
 			report()
 			  .setTemplate(Templates.reportTemplate)
-			  .setPageFormat(PageType.A4, PageOrientation.LANDSCAPE)
+			  .setPageFormat(PageType.A4, PageOrientation.PORTRAIT)
 			  .title(
 			  	Templates.createTitleComponent("SvgRenderer"),
-                      cmp.image(image).setWidth(500).setHeight(300).setStyle(stl.style(stl.pen1Point()))
+                      cmp.verticalGap(520),
+                      cmp.horizontalList().add(cmp.filler()).add(
+                      cmp.verticalList().
+                              add(cmp.text("xzxc").setHorizontalTextAlignment(HorizontalTextAlignment.CENTER))
+                              .add(cmp.verticalGap(20))
+                              .add(cmp.image(image).addProperty("text","testsdd").setWidth(200).setHeight(200).setStyle(stl.style(stl.pen1Point()))
+                              )
+                      )
 //                      cmp.image(image).setImageScale(ImageScale.FILL).setStyle(stl.style(stl.pen1Point())),
 //                      cmp.image(image).setImageScale(ImageScale.RETAIN_SHAPE).setStyle(stl.style(stl.pen1Point())),
 //                      cmp.image(image).setImageScale(ImageScale.REAL_SIZE).setStyle(stl.style(stl.pen1Point())),
 //                      cmp.image(image).setImageScale(ImageScale.REAL_HEIGHT).setStyle(stl.style(stl.pen1Point()))
-              )
-			  .show();
+              ).setTitleSplitType(SplitType.IMMEDIATE)
+			  //.show();
+            .toPdf(pdfExporter);
 		} catch (DRException e) {
 			e.printStackTrace();
 		} catch (JRException e) {

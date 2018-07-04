@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<fontFamilies>
+
+	<fontFamily name="FreeUniversal">
+		<normal>com/joe/qiao/drreports/fonts/FreeUniversal-Regular.ttf</normal>
+		<bold>com/joe/qiao/drreports/fonts/FreeUniversal-Bold.ttf</bold>
+		<italic>com/joe/qiao/drreports/fonts/FreeUniversal-Italic.ttf</italic>
+		<boldItalic>com/joe/qiao/drreports/fonts/FreeUniversal-BoldItalic.ttf</boldItalic>
+		<pdfEncoding>Cp1252</pdfEncoding>
+		<pdfEmbedded>true</pdfEmbedded>
+	</fontFamily>
+<fontFamily name="chinese">
+		<normal>com/joe/qiao/drreports/fonts/simhei.ttf</normal>
+		<bold>com/joe/qiao/drreports/fonts/simhei.ttf</bold>
+		<italic>com/joe/qiao/drreports/fonts/simhei.ttf</italic>
+		<boldItalic>com/joe/qiao/drreports/fonts/simhei.ttf</boldItalic>
+		<pdfEncoding>Identity-H</pdfEncoding>
+		<pdfEmbedded>true</pdfEmbedded>
+	</fontFamily>
+
+    <fontFamily name="sbd">
+        <normal>com/joe/qiao/drreports/fonts/sbd.ttf</normal>
+        <bold>com/joe/qiao/drreports/fonts/sbd.ttf</bold>
+        <italic>com/joe/qiao/drreports/fonts/sbd.ttf</italic>
+        <boldItalic>com/joe/qiao/drreports/fonts/sbd.ttf</boldItalic>
+        <pdfEncoding>Identity-H</pdfEncoding>
+        <pdfEmbedded>true</pdfEmbedded>
+    </fontFamily>
+    
+    <fontFamily name="krt">
+        <normal>com/joe/qiao/drreports/fonts/kr.ttf</normal>
+        <bold>com/joe/qiao/drreports/fonts/kr.ttf</bold>
+        <italic>com/joe/qiao/drreports/fonts/kr.ttf</italic>
+        <boldItalic>com/joe/qiao/drreports/fonts/kr.ttf</boldItalic>
+        <pdfEncoding>Identity-H</pdfEncoding>
+        <pdfEmbedded>true</pdfEmbedded>
+    </fontFamily>
+
+
+    <fontFamily name="malgun">
+    		<normal>com/joe/qiao/drreports/fonts/malgun.ttf</normal>
+    		<bold>com/joe/qiao/drreports/fonts/malgun.ttf</bold>
+    		<italic>com/joe/qiao/drreports/fonts/malgun.ttf</italic>
+    		<boldItalic>com/joe/qiao/drreports/fonts/malgun.ttf</boldItalic>
+    		<pdfEncoding>Identity-H</pdfEncoding>
+    		<pdfEmbedded>true</pdfEmbedded>
+    	</fontFamily>
+	
+
+<fontFamily name="Koreanmalgun">
+        <normal>com/joe/qiao/drreports/fonts/malgunbd.ttf</normal>
+        <bold>com/joe/qiao/drreports/fonts/malgunbd.ttf</bold>
+        <italic>com/joe/qiao/drreports/fonts/malgunbd.ttf</italic>
+        <boldItalic>com/joe/qiao/drreports/fonts/malgunbd.ttf</boldItalic>
+        <pdfEncoding>Identity-H</pdfEncoding>
+        <!--Cp1252-->
+        <pdfEmbedded>true</pdfEmbedded>
+    </fontFamily>
+
+    <fontFamily name="unifont">
+        <normal>com/joe/qiao/drreports/fonts/unifont-11.0.01.ttf</normal>
+        <bold>com/joe/qiao/drreports/fonts/unifont-11.0.01.ttf</bold>
+        <italic>com/joe/qiao/drreports/fonts/unifont-11.0.01.ttf</italic>
+        <boldItalic>com/joe/qiao/drreports/fonts/unifont-11.0.01.ttf</boldItalic>
+        <pdfEncoding>Identity-H</pdfEncoding>
+        <!--Cp1252-->
+        <pdfEmbedded>true</pdfEmbedded>
+    </fontFamily>
+
+</fontFamilies>

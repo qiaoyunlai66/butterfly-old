@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:con="http://connectwise.com" xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <con:FindCompanies>
+            <con:credentials>
+                <con:CompanyId>training</con:CompanyId>
+                <con:IntegratorLoginId>accelops</con:IntegratorLoginId>
+                <con:IntegratorPassword>Q5RD93Gx%nK7</con:IntegratorPassword>
+            </con:credentials>
+            <con:conditions/>
+        </con:FindCompanies>
+    </soapenv:Body>
+</soapenv:Envelope>

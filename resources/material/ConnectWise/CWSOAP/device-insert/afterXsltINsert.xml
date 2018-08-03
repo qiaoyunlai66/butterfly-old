@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:con="http://connectwise.com">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <con:AddConfiguration>
+            <con:credentials>
+                <con:CompanyId>training</con:CompanyId>
+                <con:IntegratorLoginId>accelops</con:IntegratorLoginId>
+                <con:IntegratorPassword>Q5RD93Gx%nK7</con:IntegratorPassword>
+            </con:credentials>
+            <con:configuration>
+                <con:CompanyId>6</con:CompanyId>
+                <con:ConfigurationName>SH-QA-70</con:ConfigurationName>
+                <con:ConfigurationTypeId>22</con:ConfigurationTypeId>
+                <con:ContactName/>
+                <con:Notes>HostAgent 5.5, VMware ESXi 5.5.0 build-1331820, vmnix-x86, embeddedEsx</con:Notes>
+                <con:ModelNumber>Z9PE-D16 Series</con:ModelNumber>
+                <con:SerialNumber/>
+                <con:VendorNotes>ASUSTeK COMPUTER INC.</con:VendorNotes>
+                <con:IPAddress>10.30.2.70</con:IPAddress>
+                <con:OSType/>
+                <con:OSInfo/>
+                <con:TagNumber>5.5.0</con:TagNumber>
+                <con:LastLoginName>VM SDK, PING</con:LastLoginName>
+                <con:Country/>
+                <con:ConfigurationQuestions>
+                    <con:ConfigurationQuestion>
+                        <con:QuestionId>50</con:QuestionId>
+                        <con:Answer/>
+                    </con:ConfigurationQuestion>
+                </con:ConfigurationQuestions>
+            </con:configuration>
+        </con:AddConfiguration>
+    </soapenv:Body>
+</soapenv:Envelope>

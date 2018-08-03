@@ -5,7 +5,7 @@
   "customerName": "Super",
   "customerId": 1,
   "agentId": null,
-  "isRemoveChart": false,
+  "isRemoveChart": false,scp
   "incidentReport": null,
   "incidentIds": [],
   "isShowRawEvent": false,

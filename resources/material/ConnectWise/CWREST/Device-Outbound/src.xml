@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<configs>
+    <config id="1900795" exOrg="BlueLightCo">
+        <fields>
+            <field name="ConfigurationName" value="SH-QA-70"/>
+            <field name="ConfigurationTypeId" value="22"/>
+            <field name="ContactName" value=""/>
+            <field name="Notes" value="HostAgent 5.5, VMware ESXi 5.5.0 build-1331820, vmnix-x86, embeddedEsx"/>
+            <field name="ModelNumber" value="Z9PE-D16 Series"/>
+            <field name="SerialNumber" value=""/>
+            <field name="VendorNotes" value="ASUSTeK COMPUTER INC."/>
+            <field name="IPAddress" value="10.30.2.70"/>
+            <field name="OSType" value=""/>
+            <field name="OSInfo" value=""/>
+            <field name="VendorCompany" value="VMware"/>
+            <field name="TagNumber" value="5.5.0"/>
+            <field name="LastLoginName" value="VM SDK, PING"/>
+            <field name="Country" value=""/>
+        </fields>
+        <questions>
+            <question id="50" value=""/>
+        </questions>
+    </config>
+    <config id="1691457" exOrg="BlueLightCo">
+        <fields>
+            <field name="ConfigurationName" value="devRuogu"/>
+            <field name="ConfigurationTypeId" value="22"/>
+            <field name="ContactName" value="Root &lt;root@localhost&gt; (configure /etc/snmp/snmp.local.conf)"/>
+            <field name="Notes" value="Linux devRuogu 2.6.32-358.el6.x86_64 #1 SMP Fri Feb 22 00:31:26 UTC 2013 x86_64"/>
+            <field name="ModelNumber" value=""/>
+            <field name="SerialNumber" value=""/>
+            <field name="VendorNotes" value=""/>
+            <field name="IPAddress" value="172.30.57.33"/>
+            <field name="OSType" value=""/>
+            <field name="OSInfo" value=""/>
+            <field name="VendorCompany" value="3Com"/>
+            <field name="TagNumber" value="2.6.32-358.el6.x86_64"/>
+            <field name="LastLoginName" value="SNMP, PING"/>
+            <field name="Country" value=""/>
+        </fields>
+        <questions>
+            <question id="50" value=""/>
+        </questions>
+    </config>
+</configs>

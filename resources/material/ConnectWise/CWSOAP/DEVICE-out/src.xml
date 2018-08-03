@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<configs>
+    <config id="2446854">
+        <fields>
+            <field name="ConfigurationName" value="111gtestdevice1012"/>
+            <field name="ConfigurationTypeId" value="22"/>
+            <field name="ContactName" value=""/>
+            <field name="Notes" value=""/>
+            <field name="ModelNumber" value=""/>
+            <field name="SerialNumber" value=""/>
+            <field name="VendorNotes" value=""/>
+            <field name="IPAddress" value="1.2.3.4"/>
+            <field name="OSType" value=""/>
+            <field name="OSInfo" value=""/>
+            <field name="VendorCompany" value="3Com"/>
+            <field name="TagNumber" value=""/>
+            <field name="LastLoginName" value=""/>
+            <field name="Country" value=""/>
+        </fields>
+        <questions>
+            <question id="50" value=""/>
+        </questions>
+    </config>
+    <config id="2181605" exOrg="BlueLightCo">
+        <fields>
+            <field name="ConfigurationName" value="rvl2"/>
+            <field name="ConfigurationTypeId" value="22"/>
+            <field name="ContactName" value=""/>
+            <field name="Notes" value=""/>
+            <field name="ModelNumber" value=""/>
+            <field name="SerialNumber" value=""/>
+            <field name="VendorNotes" value=""/>
+            <field name="IPAddress" value="1.2.3.44"/>
+            <field name="OSType" value=""/>
+            <field name="OSInfo" value=""/>
+            <field name="VendorCompany" value="Generic"/>
+            <field name="TagNumber" value=""/>
+            <field name="LastLoginName" value=""/>
+            <field name="Country" value=""/>
+        </fields>
+        <questions>
+            <question id="50" value=""/>
+        </questions>
+    </config>
+</configs>

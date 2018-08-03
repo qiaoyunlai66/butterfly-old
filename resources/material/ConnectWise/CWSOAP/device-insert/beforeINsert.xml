@@ -1,0 +1,27 @@
+<config exOrg="BlueLightCo" id="1900795">
+    <fields>
+        <field name="ConfigurationName" value="SH-QA-70"/>
+        <field name="ConfigurationTypeId" value="22"/>
+        <field name="ContactName" value=""/>
+        <field name="Notes" value="HostAgent 5.5, VMware ESXi 5.5.0 build-1331820, vmnix-x86, embeddedEsx"/>
+        <field name="ModelNumber" value="Z9PE-D16 Series"/>
+        <field name="SerialNumber" value=""/>
+        <field name="VendorNotes" value="ASUSTeK COMPUTER INC."/>
+        <field name="IPAddress" value="10.30.2.70"/>
+        <field name="OSType" value=""/>
+        <field name="OSInfo" value=""/>
+
+        <field name="TagNumber" value="5.5.0"/>
+        <field name="LastLoginName" value="VM SDK, PING"/>
+        <field name="Country" value=""/>
+    </fields>
+    <questions>
+        <question id="50" value=""/>
+    </questions>
+    <userForCw>accelops</userForCw>
+    <domainForCw>training</domainForCw>
+    <boardForCw/>
+    <passwordForCw>Q5RD93Gx%nK7</passwordForCw>
+    <coIdForCw>6</coIdForCw>
+    <src>172.30.57.33</src>
+</config>

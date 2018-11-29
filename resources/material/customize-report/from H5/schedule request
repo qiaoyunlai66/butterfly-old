@@ -1,0 +1,7 @@
+hint:prntFmt=PDF;hint:utcOffset=Local;startFrom=1538020758456;endTo=1538049558456;notifyOpt=0;nopt=0;hint:timeZone=Asia/Shanghai;reportIsTimeRangeRelative=false;hint:groupId=-202;retention=1;hint:noChart=false
+hint:prntFmt=PDF;hint:utcOffset=Local;last=5h;notifyOpt=0;nopt=0;hint:timeZone=Asia/Shanghai;reportIsTimeRangeRelative=true;hint:groupId=-202;retention=1;hint:noChart=false
+hint:prntFmt=PDF;hint:utcOffset=Local;last=15d;notifyOpt=0;nopt=0;hint:timeZone=Asia/Shanghai;reportIsTimeRangeRelative=true;hint:groupId=-202;retention=1;hint:noChart=false
+hint:prntFmt=PDF;hint:utcOffset=Local;last=15m;notifyOpt=0;nopt=0;hint:timeZone=Asia/Shanghai;reportIsTimeRangeRelative=true;hint:groupId=-202;retention=1;hint:noChart=false
+
+
+infoText=;hint:utcOffset=Local;last=2h;reportTimeFrom=1538007521179;schedForCustIDs=3;groupId=500513;reportWindow=2;printFormat=PDF;runForCustIDs=1,2000;impactedCustIDs=;notif=1891400;reportTimeTo=1538011121179;inline=false;forCustIDs=1,2000;timeWindows=;isRemoveChart=false;nopt=2;reportWindowUnit=Hourly;hint:timeZone=Asia/Shanghai;reportIsTimeRangeRelative=true;conditions=

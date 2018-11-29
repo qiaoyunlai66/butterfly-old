@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <CompanyId>6</CompanyId>
+    <ConfigurationName>SH-QA-70</ConfigurationName>
+    <ConfigurationTypeId>22</ConfigurationTypeId>
+    <ContactName/>
+    <Notes>HostAgent 5.5, VMware ESXi 5.5.0 build-1331820, vmnix-x86, embeddedEsx</Notes>
+    <ModelNumber>Z9PE-D16 Series</ModelNumber>
+    <SerialNumber/>
+    <VendorNotes>ASUSTeK COMPUTER INC.</VendorNotes>
+    <IPAddress>10.30.2.70</IPAddress>
+    <OSType/>
+    <OSInfo/>
+    <TagNumber>5.5.0</TagNumber>
+    <LastLoginName>VM SDK, PING</LastLoginName>
+    <Country/>
+    <ConfigurationQuestions>
+        <ConfigurationQuestion>
+            <QuestionId>50</QuestionId>
+            <Answer/>
+        </ConfigurationQuestion>
+    </ConfigurationQuestions>
+</configuration>

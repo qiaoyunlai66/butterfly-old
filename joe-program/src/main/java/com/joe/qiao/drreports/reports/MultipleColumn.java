@@ -37,6 +37,7 @@ import net.sf.jasperreports.engine.JRDataSource;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.data.JRMapCollectionDataSource;
 
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 import static net.sf.dynamicreports.report.builder.DynamicReports.*;
@@ -46,6 +47,7 @@ import static net.sf.dynamicreports.report.builder.DynamicReports.*;
  */
 public class MultipleColumn {
     JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/stackoverflow/material/customize/test.pdf");
+    SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd yyyy, hh:mm:ss a z");
 
 
     public MultipleColumn() {
@@ -60,7 +62,10 @@ public class MultipleColumn {
 			  //.setTemplate(Templates.reportTemplate)
                     .setTemplate(StyleFontTemplate.DEFAULTTABLEREPORTTEMPLATE)
                     .setPageFormat(PageType.A4, PageOrientation.LANDSCAPE)
-			  .fields(field("comments", List.class))
+			  .fields(
+			          field("comments", List.class),
+                      field("instDate",type.longType())
+              )
 			  .columns(
 			          col.reportRowNumberColumn("Rank"),
                       col.column("Field1", "field1", type.stringType()),
@@ -68,22 +73,46 @@ public class MultipleColumn {
                       col.column("Field3", "field3", type.stringType()),
                       col.column("Field4", "field4", type.stringType()),
                       col.column("Field5", "field5", type.stringType()),
-                      col.column("Field6", "field6", type.stringType()),
+                      col.column("Field6", "field6",Date.class),
+                      col.column("InstDate",new SimpleExpression("instDate")),
 
                       col.column("Item", "item", type.stringType()),
 			  	col.column("Quantity", "quantity", type.integerType()),
-			  //	col.componentColumn("Comments", subreport),
+			  	col.componentColumn("Comments", subreport),
                       col.column("Name", "name", type.stringType()),
                       col.column("Value", "value", type.stringType()))
 			  .title(Templates.createTitleComponent("ColumnSubreportData"))
 			  .pageFooter(Templates.footerComponent)
 			  .setDataSource(createDataSource())
-                    .toPdf(pdfExporter);
-			  //.show();
+                    //.toPdf(pdfExporter);
+			  .show();
 		} catch (DRException e) {
 			e.printStackTrace();
 		}
 	}
+
+    private class SimpleExpression extends AbstractSimpleExpression<String> {
+        private static final long serialVersionUID = 1L;
+        private String req;
+        public SimpleExpression(String req){
+            this.req=req;
+        }
+        @Override
+        public String evaluate(ReportParameters reportParameters) {
+            if(req!=null) {
+                Long time = reportParameters.getValue(req);
+                if (time != null) {
+                    try {
+                        return dateFormat.format(new Date(time));
+                    } catch (Exception e) {
+                       // logger.error(LogMessage.PH_APPSERVER_DEVICE_CONFIG_ERROR, e);
+                        return "";
+                    }
+                }
+            }
+            return "";
+        }
+    }
 
 	private class SubreportDesign extends AbstractSimpleExpression<JasperReportBuilder> {
 		private static final long serialVersionUID = 1L;
@@ -122,15 +151,15 @@ public class MultipleColumn {
             comments.add(values);
             data.setItem("Book");
             data.setQuantity(new Integer(10));
-            // data.setComments(comments);
+             data.setComments(comments);
              data.setName("HOST-2002:ac14:1414:0:20c:29ff:fe4f:5a4c");
              data.setField1("HOST-2002:ac14:1414:0:20c:29ff:fe4f:5a4c");
             data.setField2("HOST-2002:ac14:1414:0:20c:29ff:fe4f:5a4c");
             data.setField3("HOST-2002:ac14:1414:0:20c:29ff:fe4f:5a4c");
             data.setField4("HOST-2002:ac14:1414:0:20c:29ff:fe4f:5a4c");
             data.setField5("HOST-2002:ac14:1414:0:20c:29ff:fe4f:5a4c");
-            data.setField6("HOST-2002:ac14:1414:0:20c:29ff:fe4f:5a4c");
-
+            data.setField6(new Date());
+            data.setInstDate(new Date().getTime());
             datasource.add(data);
         
 //            data = new ReportData();
@@ -161,8 +190,16 @@ public class MultipleColumn {
         private String field3;
         private String field4;
         private String field5;
-        private String field6;
+        private Date field6;
+        private long instDate;
 
+        public long getInstDate() {
+            return instDate;
+        }
+
+        public void setInstDate(long instDate) {
+            this.instDate = instDate;
+        }
 
         public String getItem() {
 			return item;
@@ -244,11 +281,11 @@ public class MultipleColumn {
             this.field5 = field5;
         }
 
-        public String getField6() {
+        public Date getField6() {
             return field6;
         }
 
-        public void setField6(String field6) {
+        public void setField6(Date field6) {
             this.field6 = field6;
         }
     }

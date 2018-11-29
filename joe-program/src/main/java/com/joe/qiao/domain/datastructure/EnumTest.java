@@ -1,6 +1,7 @@
 package com.joe.qiao.domain.datastructure;
 
 import com.joe.qiao.domain.logging.ButterflyLogger;
+import com.joe.qiao.domain.logging.LogMessage;
 
 
 /**
@@ -12,7 +13,18 @@ public class EnumTest {
 
     public static void main(String[] args) {
         EnumTest testEnumTest = new EnumTest();
-        testEnumTest.test();
+        //testEnumTest.test();
+        testEnumTest.testUnexistValue();
+    }
+
+    private void testUnexistValue() {
+        for(int i =0;i<5;i++) {
+            try {
+                ItemType itemType = ItemType.valueOf("test");
+            } catch (IllegalArgumentException e) {
+                System.out.println("eee");
+            }
+        }
     }
 
     void test() {

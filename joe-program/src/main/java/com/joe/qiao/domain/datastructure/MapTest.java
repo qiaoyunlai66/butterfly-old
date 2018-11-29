@@ -16,14 +16,17 @@ public class MapTest {
     }
     
     private void testSameKey(){
-        Map<String,String> map = new HashMap();
+        Map<Long,String> map = new HashMap();
         map.put(null,null);
-        map.put("qiao","qiao");
-        map.put("qiao","yun");
-        map.put(null,"yun");
-        map.remove(null);
-        map.remove("qiao");
-        System.out.println(map.get(null)+map.get("qiao"));
+        map.put(0l,"qiao");
+        map.put(1l,"yun");
+        map.put(2l,"yun");
+        map.put(3l,"333");
+        map.remove(2l);
+        map.put(1l,"test1");
+        for(Long l:map.keySet()){
+            System.out.println(l+": "+map.get(l));
+        }
     }
     static final int hash(Object key) {
         int h;

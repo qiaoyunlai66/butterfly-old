@@ -1,0 +1,41 @@
+<incident creationTime="1533776708429" custId="1" id="1708511" lastModified="1533777069254" ownerId="0" xmlId="Incident@1708511">
+    <cacheIndex>&lt;phCustId&gt;1&lt;/phCustId&gt;&lt;incidentSrc&gt;&lt;/incidentSrc&gt;&lt;incidentTarget&gt;hostIpAddr:10.30.2.66, hostName:linuxdba.org, &lt;/incidentTarget&gt;&lt;triggeringAttrList&gt;cpuUtil&lt;/triggeringAttrList&gt;&lt;hostIpAddr&gt;10.30.2.66&lt;/hostIpAddr&gt;&lt;hostName&gt;linuxdba.org&lt;/hostName&gt;</cacheIndex>
+    <clearedTime>0</clearedTime>
+    <devImportance>5</devImportance>
+    <deviceType>CentOS Linux</deviceType>
+    <externalOrg>BlueLightCo</externalOrg>
+    <firstSeenTime>1533776700000</firstSeenTime>
+    <formatedFirstSeenTime>08/09/2018 09:05:00 CST</formatedFirstSeenTime>
+    <formatedLastSeenTime>08/09/2018 09:11:00 CST</formatedLastSeenTime>
+    <hostIpAddr>10.30.2.66</hostIpAddr>
+    <hostName>linuxdba.org</hostName>
+    <incidentCategory>Performance/CPU</incidentCategory>
+    <incidentCount>2</incidentCount>
+    <incidentDetail>cpuUtil:100.00,</incidentDetail>
+    <incidentEt>PH_RULE_SERVER_CPU_CRIT</incidentEt>
+    <incidentId>12</incidentId>
+    <incidentSrc/>
+    <incidentStatus>0</incidentStatus>
+    <incidentTarget>hostIpAddr:10.30.2.66, hostName:linuxdba.org,</incidentTarget>
+    <intergrationComments/>
+    <lastSeenTime>1533777060000</lastSeenTime>
+    <notificationReceipt/>
+    <origDevIp>10.30.2.66</origDevIp>
+    <origDevName>linuxdba.org</origDevName>
+    <phIncidentCategory>Server</phIncidentCategory>
+    <resolution>Open</resolution>
+    <ruleDesc>Detects that server CPU has reached a critical level (greater than 85% based on 2 successive readings in a 10 minute interval</ruleDesc>
+    <ruleId>1696298</ruleId>
+    <ruleName>Server CPU Critical</ruleName>
+    <severity>9</severity>
+    <severityCat>HIGH</severityCat>
+    <ticketStatus>None</ticketStatus>
+    <triggeringAttr>cpuUtil</triggeringAttr>
+    <viewStatus>1</viewStatus>
+    <userForCw>accelops</userForCw>
+    <domainForCw>training</domainForCw>
+    <boardForCw/>
+    <passwordForCw>Q5RD93Gx%nK7</passwordForCw>
+    <sumForCw>Server CPU Critical - hostIpAddr:10.30.2.66, hostName:linuxdba.org - BlueLightCo</sumForCw>
+    <src>10.30.20.226</src>
+</incident>

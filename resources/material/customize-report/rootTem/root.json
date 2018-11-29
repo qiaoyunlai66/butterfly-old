@@ -1,0 +1,482 @@
+[
+  {
+    "class": "Global",
+    "tocFirstLevelStyle": {
+      "bold": true,
+      "size": 20,
+      "colorHex": "#0e5891",
+      "topPadding": 10,
+      "bottomPadding": 10
+    },
+    "tocSecondLevelStyle": {
+      "bold": true,
+      "size": 18,
+      "colorHex": "#0e5891",
+      "topPadding": 20,
+      "bottomPadding": 20
+    },
+    "documentTextStyle": {
+      "size": 10
+    },
+    "pngStyle": {
+      "horizontalImage": "CENTER"
+    },
+    "tocCustomize": {
+      "title": "Contents",
+      "titleStyle": {
+        "size": 18,
+        "bold": true,
+        "topPadding": 20,
+        "leftPadding": 40,
+        "rightPadding": 40,
+        "colorHex": "#0e5891",
+        "horizontal": "LEFT"
+      },
+      "tocHeadingStyle": {
+        "size": 9,
+        "bottomPadding": 6
+      },
+      "pageIndexFixedWidth":20
+    },
+    "pageMargin": {
+      "left": 40,
+      "right": 40,
+      "top": 5,
+      "bottom": 5
+    },
+    "pageFooter": {
+      "footerLogoPath": "/opt/phoenix/config/companylogo.svg",
+      "footerHeight": 20,
+      "class": "PageFooter"
+    },
+    "tableTemplate": {
+      "columnTitleStyle": {
+        "bold": true,
+        "bgColorHex": "#c0c0c0",
+        "fgColorHex": "#000000",
+        "size": 7,
+        "horizontalText": "LEFT",
+        "verticalText": "MIDDLE",
+        "padding": 5
+      },
+      "columnStyle": {
+        "size": 7,
+        "horizontalText": "LEFT",
+        "verticalText": "MIDDLE",
+        "padding": 5
+      },
+      "detailStyle": {
+        "bgColorHex": "#f8f8ff",
+        "fgColorHex": "#000000"
+      },
+      "detailEvenRowStyle": {
+        "bgColorHex": "#f8f8ff",
+        "fgColorHex": "#000000"
+      },
+      "detailOddRowStyle": {
+        "bgColorHex": "#e7e7e7",
+        "fgColorHex": "#000000"
+      }
+    },
+    "customizeElements": {
+      "recommendations": {
+        "class": "Vertical",
+        "elements": [
+          {
+            "class": "Text",
+            "text": "Recommendations",
+            "bold": true,
+            "topPadding": 3,
+            "bottomPadding": 10,
+            "style": {
+              "fgColorHex": "#f7f7f7"
+            }
+          },
+          {
+            "class": "Text",
+            "text": "{PLACEHOLDER}",
+            "Padding": 4,
+            "style": {
+              "fgColorHex": "#f7f7f7"
+            }
+          }
+        ],
+        "style": {
+          "showBorder": true,
+          "bgColorHex": "#576579",
+          "fgColorHex": "#f7f7f7",
+          "padding": 6
+        }
+      }
+    },
+    "timeFormat":"MMM dd yyyy, hh:mm:ss a z",
+    "showTableOfContent":false,
+    "globalPath": "/opt/phoenix/config/dynamicreports/customize_report_extensions/GROUP_-202"
+  },
+  {
+    "class": "CoverPage",
+    "name": "Root CoverPage",
+    "elements": [
+      {
+        "class": "Gap",
+        "verticalGap": 25
+      },
+      {
+        "class": "Png",
+        "path": "$_CURRENT_TEMPLATE_PATH_$/fortinet.png",
+        "width": 160,
+        "height": 32,
+        "fixedSize": true,
+        "horizontal": "LEFT"
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Png",
+        "path": "$_CURRENT_TEMPLATE_PATH_$/cover.png",
+        "height": 400,
+        "imageScale": "FILL_FRAME"
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 25
+      },
+      {
+        "class": "Text",
+        "placeHolder": {
+          "class": "ReportDataPlaceHolder",
+          "dataType":"reportName"
+        },
+        "bold": true,
+        "italic": false,
+        "size": 16,
+        "colorHex": "#8d9161",
+        "leftPadding": 40
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 20
+      },
+      {
+        "class": "Horizontal",
+        "elements":[
+          {
+            "class": "Text",
+            "text": "Organization :",
+            "italic": false,
+            "size": 10,
+            "bold":true,
+            "width": 150,
+            "fixedSize":true,
+            "style":{
+              "horizontalText":"RIGHT",
+              "bold":true,
+              "colorHex": "#8d9161"
+            }
+          },
+          {
+            "class": "Text",
+            "placeHolder": {
+              "class": "CustNamePlaceHolder"
+            },
+            "bold": true,
+            "italic": false,
+            "size": 10,
+            "leftPadding": 5,
+            "colorHex": "#8d9161",
+            "style":{
+              "horizontalText":"LEFT"
+            }
+          }
+        ]
+      },
+      {
+        "name":"reportStartTime",
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "name":"reportStartTime",
+        "class":"Horizontal",
+        "elements":[
+          {
+            "class": "Text",
+            "text": "Report Start Time :",
+            "italic": false,
+            "size": 10,
+            "width": 150,
+            "fixedSize":true,
+            "style":{
+              "horizontalText":"RIGHT",
+              "bold":true,
+              "colorHex": "#8d9161"
+            }
+          },
+          {
+            "class": "Text",
+            "placeHolder": {
+              "class": "ReportDataPlaceHolder",
+              "dataType":"startTime"
+            },
+            "bold": true,
+            "italic": false,
+            "size": 10,
+            "colorHex": "#8d9161",
+            "leftPadding": 5,
+            "style":{
+              "horizontalText":"LEFT"
+            }
+          }         
+        ]
+      },
+      {
+        "name":"reportEndTime",
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "name":"reportEndTime",
+        "class":"Horizontal",
+        "elements":[
+          {
+            "class": "Text",
+            "text": "Report End Time: ",
+            "italic": false,
+            "size": 10,
+            "width": 150,
+            "fixedSize":true,
+            "style":{
+              "horizontalText":"RIGHT",
+              "bold":true,
+              "colorHex": "#8d9161"
+            }
+          },
+          {
+            "class": "Text",
+            "placeHolder": {
+              "class": "ReportDataPlaceHolder",
+              "dataType":"endTime"
+            },
+            "bold": true,
+            "italic": false,
+            "size": 10,
+            "colorHex": "#8d9161",
+            "leftPadding": 5,
+            "style":{
+              "horizontalText":"LEFT"
+            }
+          }
+        ]
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Horizontal",
+        "elements": [
+          {
+            "class": "Text",
+            "text": "Generated On: ",
+            "bold": true,
+            "size": 10,
+            "colorHex": "#8d9161",
+            "width": 150,
+            "fixedSize":true,
+            "style":{
+              "horizontalText":"RIGHT",
+              "bold":true
+            }
+          },
+          {
+            "class": "Text",
+            "placeHolder": {
+              "class": "TimeStampPlaceHolder"
+            },
+            "bold": true,
+            "italic": false,
+            "size": 10,
+            "colorHex": "#8d9161",
+            "leftPadding": 5,
+            "style":{
+              "horizontalText":"LEFT"
+            }
+          }
+        ]
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Horizontal",
+        "elements": [
+          {
+            "class": "Text",
+            "text": "Device Time Zone: ",
+            "bold": true,
+            "size": 10,
+            "colorHex": "#8d9161",
+            "width": 150,
+            "fixedSize":true,
+            "style":{
+              "horizontalText":"RIGHT",
+              "bold":true
+            }
+          },
+          {
+            "class": "Text",
+            "placeHolder": {
+              "class": "ReportDataPlaceHolder",
+              "dataType":"timeZone"
+            },
+            "bold": true,
+            "italic": false,
+            "size": 10,
+            "colorHex": "#8d9161",
+            "leftPadding": 5,
+            "style":{
+              "horizontalText":"LEFT"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Section_1",
+    "class": "ContentSection",
+    "heading": {
+      "class": "Text",
+      "placeHolder": {
+        "class": "ReportDataPlaceHolder",
+        "dataType":"reportName"
+      },
+      "tocLevel": "FIRST"
+    },
+    "subSections": [],
+    "index": "1",
+    "elements": [
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Report",
+        "request": {
+          "maxRows": 200,
+          "printFormat": "PDF",
+          "infoText": "",
+          "customerName": "Super",
+          "customerId": 1,
+          "agentId": null,
+          "isRemoveChart": false,
+          "incidentReport": null,
+          "incidentIds": [],
+          "isShowRawEvent": false,
+          "triggerEventCountLimit": 10,
+          "showEventType":false,
+          "reportId": "$_REPORT_ID_$",
+          "refCache": true,
+          "chartRequestList": [
+            {
+              "type": "TREND_BAR",
+              "columnIndex": 0,
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 240
+              }
+            },
+            {
+              "type": "TREND_AREA",
+              "columnIndex": 0,
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 240
+              }
+            },
+            {
+              "type": "LEGEND",
+              "columnIndex": 0,
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 140
+              }
+            }
+          ]
+        },
+        "adapter": {
+          "class": "queryReportAdapter"
+        },
+        "elements": [
+          {
+            "class": "HtmlChart",
+            "type": "TREND_BAR",
+            "gapBetweenTitleChart":5,
+            "columnIndex": 0,
+            "chartPrintCondition":"COUNT"
+          },
+          {
+            "class": "HtmlChart",
+            "type": "TREND_AREA",
+            "gapBetweenTitleChart":5,
+            "columnIndex": 0,
+            "chartPrintCondition":"AGGREGATION"
+          },
+          {
+            "class": "Gap",
+            "verticalGap": 20
+          },
+          {
+            "class": "HtmlChart",
+            "type": "LEGEND",
+            "columnIndex": 0
+          },
+          {
+            "class": "Table",
+            "size": 200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Section_Last",
+    "class": "ContentSection",
+    "heading": {
+      "class": "Text",
+      "text": "User Notes",
+      "style":{
+        "bold": true,
+        "size": 20,
+        "colorHex": "#0e5891",
+        "topPadding": 10,
+        "bottomPadding": 10
+      }
+    },
+    "subSections": [],
+    "index": "1",
+    "elements": [
+      {
+        "class": "Text",
+        "placeHolder": {
+          "class": "ReportDataPlaceHolder",
+          "dataType":"userNotes"
+        },
+        "bold": true,
+        "italic": false,
+        "size": 10,
+        "colorHex": "#8d9161",
+        "leftPadding": 5,
+        "style":{
+          "horizontalText":"LEFT"
+        }
+      }
+    ]
+  }
+]

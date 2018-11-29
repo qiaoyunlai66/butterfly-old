@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ticket>
+    <companyId>BlueLightCo</companyId>
+    <Board/>
+    <Source>Alarm</Source>
+    <Summary>[FortiSIEM] Server CPU Critical - hostIpAddr:10.30.2.66, hostName:linuxdba.org - BlueLightCo</Summary>
+    <DetailNotes>
+        <TicketNote>
+            <NoteText>Server CPU Critical on hostIpAddr:10.30.2.66, hostName:linuxdba.org, Additional details: cpuUtil:100.00,, Incident ID: 12, Upload from: 10.30.20.226, First Seen Time on upload server: 08/09/2018 09:05:00 CST</NoteText>
+            <IsPartOfDetailDescription>true</IsPartOfDetailDescription>
+            <IsPartOfInternalAnalysis>false</IsPartOfInternalAnalysis>
+            <IsPartOfResolution>false</IsPartOfResolution>
+        </TicketNote>
+    </DetailNotes>
+    <InternalAnalysisNotes>
+        <TicketNote>
+            <NoteText>Detects that server CPU has reached a critical level (greater than 85% based on 2 successive readings in a 10 minute interval</NoteText>
+            <IsPartOfDetailDescription>false</IsPartOfDetailDescription>
+            <IsPartOfInternalAnalysis>true</IsPartOfInternalAnalysis>
+            <IsPartOfResolution>false</IsPartOfResolution>
+        </TicketNote>
+    </InternalAnalysisNotes>
+    <Severity>High</Severity>
+    <Impact>High</Impact>
+</Ticket>

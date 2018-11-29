@@ -20,26 +20,34 @@ import java.io.*;
  * @author Joe Qiao<qiaoyunlai66@gmail.com>
  * @Date 02/08/2018.
  */
-public class XsltTransfer {
-    ButterflyLogger logger = ButterflyLogger.getLogger(XsltTransfer.class);
+public class XsltTransferTicket {
+    ButterflyLogger logger = ButterflyLogger.getLogger(XsltTransferTicket.class);
 
     public static void main(String[] args) {
-        XsltTransfer testXsltTransfer = new XsltTransfer();
+        XsltTransferTicket testXsltTransfer = new XsltTransferTicket();
         try {
-            testXsltTransfer.test();
+           // testXsltTransfer.testSoapTransfer();
+            testXsltTransfer.testRestTicket();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    void test() throws Exception {
-        String xml = FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/device-insert/beforeINsert.xml");
+    void testSoapTransfer() throws Exception {
+        String xml = FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/Incident-Outbound/beforeinsert.xml");
         Document document = createDocument(new StringReader(xml), false);
-        String xslt = "/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/xslt/ConnectWise-Config-Insert.xsl";
+        String xslt = "/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/xslt/ConnectWise-Ticket-Insert.xsl";
         String request = transform(document,xslt);
-        logger.info(request);
+        System.out.println(request);
     }
-
+    void testRestTicket() throws Exception {
+        String xml = FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/Incident-Outbound/beforeinsert.xml");
+        Document document = createDocument(new StringReader(xml), false);
+        String xslt = "/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/xslt/rest/CW-Ticket-Insert.xsl";
+        String request = transform(document,xslt);
+        System.out.println(request);
+    }
+    
     public static String transform(Document document, String xsl) throws Exception {
 
         //source

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:con="http://connectwise.com" xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <con:AddServiceTicketViaCompanyId>
+            <con:credentials>
+                <con:CompanyId>training</con:CompanyId>
+                <con:IntegratorLoginId>accelops</con:IntegratorLoginId>
+                <con:IntegratorPassword>Q5RD93Gx%nK7</con:IntegratorPassword>
+            </con:credentials>
+            <con:companyId>BlueLightCo</con:companyId>
+            <con:serviceTicket>
+                <con:Board/>
+                <con:Source>Alarm</con:Source>
+                <con:Summary>[FortiSIEM] Server CPU Critical - hostIpAddr:10.30.2.66, hostName:linuxdba.org - BlueLightCo</con:Summary>
+                <con:DetailNotes>
+                    <con:TicketNote>
+                        <con:NoteText>Server CPU Critical on hostIpAddr:10.30.2.66, hostName:linuxdba.org, Additional details: cpuUtil:100.00,, Incident ID: 12, Upload from: 10.30.20.226, First Seen Time on upload server: 08/09/2018 09:05:00 CST</con:NoteText>
+                        <con:IsPartOfDetailDescription>true</con:IsPartOfDetailDescription>
+                        <con:IsPartOfInternalAnalysis>false</con:IsPartOfInternalAnalysis>
+                        <con:IsPartOfResolution>false</con:IsPartOfResolution>
+                    </con:TicketNote>
+                </con:DetailNotes>
+                <con:InternalAnalysisNotes>
+                    <con:TicketNote>
+                        <con:NoteText>Detects that server CPU has reached a critical level (greater than 85% based on 2 successive readings in a 10 minute interval</con:NoteText>
+                        <con:IsPartOfDetailDescription>false</con:IsPartOfDetailDescription>
+                        <con:IsPartOfInternalAnalysis>true</con:IsPartOfInternalAnalysis>
+                        <con:IsPartOfResolution>false</con:IsPartOfResolution>
+                    </con:TicketNote>
+                </con:InternalAnalysisNotes>
+                <con:Severity>High</con:Severity>
+                <con:Impact>High</con:Impact>
+            </con:serviceTicket>
+        </con:AddServiceTicketViaCompanyId>
+    </soapenv:Body>
+</soapenv:Envelope>

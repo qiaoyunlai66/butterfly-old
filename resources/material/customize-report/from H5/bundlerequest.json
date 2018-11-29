@@ -1,0 +1,111 @@
+{
+  "customizeReport": {
+    "itemType": "REPORT_BUNDLE",
+    "itemId": 1818352
+  },
+  "printRequest":
+  {
+    "maxRows": 12,
+    "printFormat": "PDF",
+    "infoText": "",
+    "customerName": "",
+    "customerId": 3,
+    "agentId": null,
+    "isRemoveChart": false,
+    "showEventType": false,
+    "incidentReport": null,
+    "incidentIds": [],
+    "isShowRawEvent": false,
+    "triggerEventCountLimit": 12,
+    "group": {
+      "id": 1818352,
+      "pid": 500435,
+      "version": null,
+      "displayName": "testBundle",
+      "description": "",
+      "groupType": {
+        "name": "Report",
+        "displayName": "Reports"
+      },
+      "naturalId": "Report_Bundles_testBundle_0",
+      "children": [],
+      "itemIds": null,
+      "systemGroup": true,
+      "custId": 0,
+      "groupConfig": "<reportBundleConfig>\n                            <defaultConfig>\n                            <showTrend>true</showTrend>\n                            <showTable>true</showTable>\n                            <linesPerTrendChart>5</linesPerTrendChart>\n                            <rowsPerTable>50</rowsPerTable>\n                            <maxTrendCharts>100</maxTrendCharts>\n                            </defaultConfig>\n                            </reportBundleConfig>",
+      "valueType": "STRING",
+      "dataCreationType": "USER",
+      "fullPathName": "testBundle",
+      "valuePattern": null,
+      "myWidgetDashboard": false,
+      "rootOfMyDashboard": false,
+      "myBizServiceDashboard": false,
+      "myDashboard": false,
+      "mySummaryDashboard": false,
+      "fullPath": [
+        "Reports",
+        "Report Bundles",
+        "testBundle"
+      ],
+      "parentNaturalId": "PH_SYS_REPORT_ReportBundle",
+      "fullPathNaturalIds": [
+        "Analytics_Report",
+        "PH_SYS_REPORT_ReportBundle",
+        "Report_Bundles_testBundle_0"
+      ]
+    },
+    "report": {
+      "isReportService": true,
+      "id": null,
+      "selectClause": "",
+      "orderByClause": "",
+      "reportWindow": 5,
+      "reportWindowUnit": "Hourly",
+      "timeFrom": 1538032951023,
+      "timeTo": 1538036551023,
+      "timeRangeRelative": true,
+      "eventFilters": null,
+      "dataCreationType": "SYSTEM",
+      "impactPos": 17,
+      "description": "",
+      "name": "report",
+      "naturalId": "",
+      "displayType": "",
+      "forCustIDs": [
+        1,
+        2000
+      ],
+      "baseline": false,
+      "getAllResult": false,
+      "rsSync": false,
+      "internalUse": false,
+      "custInclusive": true,
+      "custId": 0
+    },
+    "windows": null,
+    "conditions": [
+      {
+        "leftBrackets": "",
+        "leftExpr": "fourKGpaPages",
+        "attributeName": "fourKGpaPages",
+        "attributeDisplayName": "4k GPA Pages",
+        "aop": "=",
+        "definedValue1": "qqqqqq",
+        "rightExpr": "",
+        "definedValue1DisplayName": "qqqqqq",
+        "rightBrackets": "",
+        "sop": "AND",
+        "displayString": "fourKGpaPages=qqqqqq",
+        "forCMDBReport": false,
+        "valueRestrict": false
+      }
+    ],
+    "schedule": null,
+    "notifOption": 0,
+    "notification": null,
+    "schedForCustIDs": null,
+    "timeZone": "Asia/Shanghai",
+    "utcOffset": "Local",
+    "class": "bundlePrintRequest"
+  }
+}

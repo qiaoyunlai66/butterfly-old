@@ -1,4 +1,4 @@
-package com.joe.qiao.domain.datastructure;
+package com.joe.qiao.domain.datastructure.String;
 
 
 import com.joe.qiao.domain.fileparser.FileWriterHelper;

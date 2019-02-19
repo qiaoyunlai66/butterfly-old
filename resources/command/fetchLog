@@ -1,4 +1,4 @@
-localFolder="/stackoverflow/log"
+localFolder="/stackoverflow/doc/log"
 remoteFolder="/opt/glassfish/domains/domain1/logs"
 #如果目录不存在
 if [ ! -d $localFolder/$1_log ]; then

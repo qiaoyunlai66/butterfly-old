@@ -176,4 +176,13 @@ public class JSONHelper {
         }
         return ret;
     }
+
+    public static String getValue(String json,String... args) {
+        JSONObject jsonObject = new JSONObject(json);
+        Object obj = jsonObject;
+        for(String arg:args){
+            obj = ((JSONObject)obj).get(arg);
+        }
+        return obj==null?null:obj.toString();
+    }
 }

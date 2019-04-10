@@ -1,0 +1,15 @@
+{
+  "fields": {
+    "project": {
+      "key":"KEY123"
+    },
+    "issuetype": {
+      "name": "Task"
+    },
+    "priority": {
+      "name": "Medium"
+    },
+    "description": " on hostName:centos7-79-yu.fortinet.com,Additional details: jobName:Uptime(SNMP), Incident ID: 41, First Seen Time on upload server: 1553658870000",
+    "summary": "[FortiSIEM] - hostName:centos7-79-yu.fortinet.com,"
+  }
+}

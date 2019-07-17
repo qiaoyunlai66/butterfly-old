@@ -5,6 +5,7 @@ import com.joe.qiao.domain.json.JSONHelper;
 import com.joe.qiao.drreports.global.StyleFontTemplate;
 import com.joe.qiao.drreports.reports.MultipleColumn;
 import com.joe.qiao.drreports.reports.Templates;
+import net.sf.dynamicreports.jasper.builder.export.JasperDocxExporterBuilder;
 import net.sf.dynamicreports.jasper.builder.export.JasperPdfExporterBuilder;
 import net.sf.dynamicreports.report.constant.PageOrientation;
 import net.sf.dynamicreports.report.constant.PageType;
@@ -27,6 +28,8 @@ import static net.sf.dynamicreports.report.builder.DynamicReports.*;
 public class TransferCsv {
 
     JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/stackoverflow/doc/jira/Jira_fields.pdf");
+    JasperDocxExporterBuilder wordExporter = export.docxExporter("/stackoverflow/doc/jira/Jira_fields.docx");
+
     SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd yyyy, hh:mm:ss a z");
     public TransferCsv(){
         try {
@@ -78,7 +81,8 @@ public class TransferCsv {
                     .title(Templates.createTitleComponent("Jira Fileds"))
                     .pageFooter(Templates.footerComponent)
                     .setDataSource(createDataSource(typeFields,issueKeyMap))
-                    .toPdf(pdfExporter);
+        //            .toPdf(pdfExporter);
+        .toDocx(wordExporter);
                     //.show();
     }
 

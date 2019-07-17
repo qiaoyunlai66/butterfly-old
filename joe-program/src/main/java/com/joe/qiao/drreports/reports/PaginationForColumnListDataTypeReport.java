@@ -49,8 +49,8 @@ public class PaginationForColumnListDataTypeReport {
 			  .columns(
 			          ROWNUMBERCOLUMN,
 			  	col.column("Item",      "item",     type.stringType()),
-			  	col.column("Quantity",  "quantity", type.integerType()),
-			  	col.column("Comments",  "comments", type.listType()))
+			  	col.column("Quantity",  "quantity", type.integerType()).setPattern("########0"),
+			  	col.column("Comments",  "comments", type.listType()).setPattern("########0"))
 			  .title(Templates.createTitleComponent("ColumnListDataType"))
 			  .pageFooter(Templates.footerComponent)
 			  .setDataSource(createDataSource())
@@ -87,7 +87,7 @@ public class PaginationForColumnListDataTypeReport {
       comments.add("comment3");
       comments.add("comment4");
       data.setItem("Notebook2");
-      data.setQuantity(new Integer(30));
+      data.setQuantity(new Integer(300000000));
       data.setComments(comments);
       datasource.add(data);
 

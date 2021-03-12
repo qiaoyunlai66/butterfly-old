@@ -91,6 +91,23 @@ public class JSONHelper {
     }
 
     /**
+     * API JACKSON for m
+     * @param json
+     * @param clazz
+     * @param <T>
+     * @return
+     * @throws IOException
+     */
+    public static <T> T fromJsonJackSon2(String json, Class<T> clazz) throws IOException {
+        ObjectMapper mapper=new ObjectMapper();
+        /**
+         * Ignore unknow properties when deserialize json to object
+         */
+        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
+        return mapper.readValue(json,clazz);
+    }
+
+    /**
      * API JACKSON serialize object to json support interface
      * @param obj
      * @return

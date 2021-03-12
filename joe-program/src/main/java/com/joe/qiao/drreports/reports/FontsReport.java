@@ -41,10 +41,10 @@ public class FontsReport {
 	}
 
 	private void build() {
-        JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/stackoverflow/material/customize/test.pdf");
+        JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/stackoverflow/doc/pdf_file/test中国中文.pdf");
 
         StyleBuilder plainStyle = stl.style()
-			.setFontName("unifont");
+			.setFontName("krt");
 		StyleBuilder boldStyle = stl.style(plainStyle)
 			.bold();
 		StyleBuilder italicStyle = stl.style(plainStyle)
@@ -60,6 +60,7 @@ public class FontsReport {
 			  	cmp.text("Ich bin nicht gut FreeU Manière significativenive中为'\\'文r묘사(하다sal わすfont - plain").setStyle(plainStyle),
 			  	cmp.text("Io non sono buono, ahimè.FreeUniversal хEu não sou bomахаха, ты рывком. font - bold").setStyle(boldStyle),
 			  	cmp.text("FreeUniversal foЗначительноnt - italic").setStyle(italicStyle),
+				cmp.text("\n\nCyrillic characters:Домен учетной запис инение установлено с использованием проверки подлинно состояние \n\n ").setStyle(plainStyle),
 			  	cmp.text("FreeUnive簡體字,點下面繁體rsal font - bolditalic").setStyle(boldItalicStyle))
 			  .toPdf(pdfExporter);
                     //.show();

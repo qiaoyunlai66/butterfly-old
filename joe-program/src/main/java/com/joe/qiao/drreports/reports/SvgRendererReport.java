@@ -23,7 +23,10 @@
 package com.joe.qiao.drreports.reports;
 
 import com.joe.qiao.domain.fileparser.FileReaderHelper;
+import net.sf.dynamicreports.jasper.builder.export.JasperHtmlExporterBuilder;
 import net.sf.dynamicreports.jasper.builder.export.JasperPdfExporterBuilder;
+import net.sf.dynamicreports.jasper.builder.export.JasperRtfExporterBuilder;
+import net.sf.dynamicreports.jasper.builder.export.JasperXmlExporterBuilder;
 import net.sf.dynamicreports.report.constant.*;
 import net.sf.dynamicreports.report.exception.DRException;
 import net.sf.jasperreports.engine.JRException;
@@ -31,6 +34,7 @@ import net.sf.jasperreports.engine.util.JRLoader;
 import net.sf.jasperreports.renderers.Renderable;
 import net.sf.jasperreports.renderers.SimpleDataRenderer;
 
+import java.awt.*;
 import java.io.File;
 
 import static net.sf.dynamicreports.report.builder.DynamicReports.*;
@@ -42,7 +46,13 @@ import static net.sf.dynamicreports.report.constant.ComponentPositionType.FIX_RE
 public class SvgRendererReport {
     JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/stackoverflow/material/customize/test.pdf");
 
-    String path = "/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/customize-report/svgjson/template-file/svg.xml";
+	JasperRtfExporterBuilder rtfExport = export.rtfExporter("/stackoverflow/material/customize/test.rtf");
+
+	JasperHtmlExporterBuilder htmlExporterBuilder = export.htmlExporter("/stackoverflow/material/customize/test.html");
+
+	JasperXmlExporterBuilder xmlExporterBuilder = export.xmlExporter("/stackoverflow/material/customize/test.xml");
+
+	String path = "/Users/joeqiao/stackoverflow/projects/dynamicreports/dynamicreports-examples/src/main/resources/net/sf/dynamicreports/examples/images/map.svg";
 
 	public SvgRendererReport() {
 		build();
@@ -58,21 +68,31 @@ public class SvgRendererReport {
 			  .setPageFormat(PageType.A4, PageOrientation.PORTRAIT)
 			  .title(
 			  	Templates.createTitleComponent("SvgRenderer"),
-                      cmp.verticalGap(520),
-                      cmp.horizontalList().add(cmp.filler()).add(
-                      cmp.verticalList().
-                              add(cmp.text("xzxc").setHorizontalTextAlignment(HorizontalTextAlignment.CENTER))
-                              .add(cmp.verticalGap(20))
-                              .add(cmp.image(image).addProperty("text","testsdd").setWidth(200).setHeight(200).setStyle(stl.style(stl.pen1Point()))
-                              )
-                      )
+                      cmp.verticalGap(20),
+                      cmp.horizontalList().add(cmp.filler().setStyle(stl.style().setBorder(stl.pen1Point()))).add(
+						  cmp.verticalList().
+								  add(cmp.text("xzxc").setHorizontalTextAlignment(HorizontalTextAlignment.CENTER))
+								  .add(cmp.verticalGap(20))
+								  .add(
+										cmp.horizontalList().add(cmp.filler()).add(
+											cmp.verticalList(
+												cmp.image(image).addProperty("text","testsdd").setDimension(200,200).setStyle(stl.style(stl.pen1Point()))
+											  .setHorizontalImageAlignment(HorizontalImageAlignment.RIGHT)
+											  ).setStyle(stl.style().setBorder(stl.pen1Point())).setFixedWidth(500)
+										)
+								  )
+					  )
 //                      cmp.image(image).setImageScale(ImageScale.FILL).setStyle(stl.style(stl.pen1Point())),
 //                      cmp.image(image).setImageScale(ImageScale.RETAIN_SHAPE).setStyle(stl.style(stl.pen1Point())),
 //                      cmp.image(image).setImageScale(ImageScale.REAL_SIZE).setStyle(stl.style(stl.pen1Point())),
 //                      cmp.image(image).setImageScale(ImageScale.REAL_HEIGHT).setStyle(stl.style(stl.pen1Point()))
               ).setTitleSplitType(SplitType.IMMEDIATE)
+					.setPageFormat(PageType.A4,PageOrientation.LANDSCAPE)
 			  //.show();
-            .toPdf(pdfExporter);
+            //.toPdf(pdfExporter);
+			//.toRtf(rtfExport);
+			//.toHtml(htmlExporterBuilder);
+			.toXml(xmlExporterBuilder);
 		} catch (DRException e) {
 			e.printStackTrace();
 		} catch (JRException e) {

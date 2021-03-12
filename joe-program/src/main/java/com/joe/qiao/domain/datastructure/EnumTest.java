@@ -35,6 +35,9 @@ public class EnumTest {
         logger.info(ItemType.GROUP.getName());
     }
 }
+
+
+
 enum ItemType{
     REPORT("rep"),GROUP("gro");
     private String name;

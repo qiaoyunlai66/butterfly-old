@@ -1,1 +1,686 @@
-('PH_SYS_EVENT_RegularTraffic','PH_SYS_DEVICE_LOADBALANCER','PH_SYS_EVENT_UnapprovedFileFound','PH_SYS_APP_ACCELOPS','PH_SYS_APP_AUTH_SERVER','PH_SYS_EVENT_PermitMailTraffic','PH_SYS_EVENT_SessionHijackExploit','PH_SYS_EVENT_SuspiciousLogon','PH_SYS_EVENT_PH_RULE_AVAIL','PH_SYS_DEVICE_Server','PH_SYS_EVENT_FailoverOccur','PH_SYS_EVENT_AirlineBadDBLookup','PH_SYS_EVENT_Error','PH_SYS_EVENT_AirlineSec','PH_SYS_EVENT_InfoLeakExploit','PH_SYS_PROTOGRP_INSIDE_TO_APPDMZ','PH_SYS_EVENT_Phish_Remedy_Failed','PH_SYS_EVENT_HostLogonSuccess','PH_SYS_EVENT_DenyWebTraffic','PH_SYS_EVENT_DenyTraffic','PH_SYS_DEVICE_Storage','PH_SYS_NETWORK_DMZ_WEB','PH_SYS_EVENT_WirelessSig','PH_SYS_EVENT_DatabaseChange','PH_SYS_MAL_PROC_ADWARE','PH_SYS_EVENT_PH_RULE_PERF','PH_SYS_EMER_THREAT','PH_SYS_NETWORK_ENTERPRISE_INTERNAL_NET','PH_SYS_EVENT_NetIntfRestart','PH_SYS_THREATSTREAM_BLOCKED_IP','PH_SYS_EVENT_HostAccountLocked','PH_SYS_EVENT_MultipleVPNLogonFailure','PH_SYS_EVENT_AppUninstalled','PH_SYS_NETWORK_PUBLIC_DNS','PH_SYS_EVENT_AirlineLogonSuccess','PH_SYS_APP_SEC_MGMT','PH_SYS_EVENT_Spyware_Remedy_Failed','PH_SYS_ANON_OPEN_PROXY','PH_SYS_EVENT_LinuxFileChange','PH_SYS_EVENT_HostPrivLogonSuccess','PH_SYS_EVENT_CommandExecExploit','PH_SYS_FORTIGUARD_BLOCKED_IP','PH_SYS_EVENT_SystemUpgrade','PH_SYS_EVENT_MailMalware_Found','PH_SYS_EVENT_AAALogonFailure','PH_SYS_EVENT_AirlineDenyTraffic','PH_SYS_EVENT_DefaultPwd','PH_SYS_APP_SEC_GW','PH_SYS_TRUSTAR_BLOCKED_URL','PH_SYS_EVENT_FileAccess','PH_SYS_EVENT_HostPrivExecFailure','PH_SYS_MAL_DOMAIN_MDL','PH_SYS_EVENT_SystemShutdown','PH_SYS_EVENT_WirelessReconn','PH_SYS_EVENT_ConfigChange','PH_SYS_EVENT_AppShutdown','PH_SYS_EVENT_FileChange','PH_SYS_APP_MAIL_SERVER','PH_SYS_DEVICE_WINDOWS_SERVER','PH_SYS_APP_DOMAIN_CONTROLLER','PH_SYS_EVENT_MailMalware_Remedy_Success','PH_SYS_EVENT_DomainLogonFailure','PH_SYS_EVENT_DomainLogonSuccess','PH_SYS_EVENT_Exchange_MailboxModify','PH_SYS_EVENT_AccountDeleted','PH_SYS_PROTOGRP_APPDMZ_TO_INSIDE','PH_SYS_DEVICE_AZURE_Compute','PH_SYS_APP_WEB_SERVER','PH_SYS_EVENT_DDoSExploit','PH_SYS_EVENT_AirlineCommandExec','PH_SYS_DEVICE_UNIX_SERVER','PH_SYS_EVENT_Info','PH_SYS_DEVICE_WLAN_CONTROLLER','PH_SYS_EVENT_Logon','PH_SYS_PROTOGRP_DBDMZ_TO_INSIDE','PH_SYS_EVENT_PrivEscalationExploit','PH_SYS_DEVICE_AWS_EC2_Compute','PH_SYS_FORTIGUARD_MAL_DOMAIN','PH_SYS_EVENT_GenMalware_Remedy_Failed','PH_SYS_EVENT_LicenseExpired','PH_SYS_TRUSTAR_BLOCKED_IP','PH_SYS_EVENT_IRCTraffic','PH_SYS_THREATSTREAM_BLOCKED_URL','PH_SYS_EVENT_Spyware_Found','PH_SYS_NETWORK_BOGON_NET','PH_SYS_EVENT_Rootkit_Found','PH_SYS_EVENT_Change','PH_SYS_EVENT_AirlineMiscError','PH_SYS_ZEUS_BLOCKED_IP','PH_SYS_EVENT_HostAccountUnlocked','PH_SYS_EVENT_WirelessRogue','PH_SYS_EVENT_AppReconn','PH_SYS_EVENT_AirlineBadQuery','PH_SYS_EVENT_PasswordPolicyChange','PH_SYS_EVENT_ToolReconn','PH_SYS_EVENT_VaultActivity','PH_SYS_EVENT_DBLogonFailure','PH_SYS_EVENT_Reconn','PH_SYS_APP_DATABASE_SERVER','PH_SYS_EVENT_AirlineVPNLogonFailure','PH_SYS_EVENT_AirlineBadVideo','PH_SYS_EVENT_DBLogonSuccess','PH_SYS_FORTIGUARD_BLOCKED_URL','PH_SYS_EVENT_AccountCreated','PH_SYS_EVENT_DomainAccountUnlocked','PH_SYS_EVENT_LinkProtoDown','PH_SYS_PROTOGRP_WEBDMZ_TO_INSIDE','PH_SYS_EVENT_AirlineModuleRestart','PH_SYS_EVENT_NetIntfShutdown','PH_SYS_EVENT_WirelessMITM','PH_SYS_HTTP_UA_BLACKLIST','PH_SYS_EVENT_OtherDeviceStatus','PH_SYS_EVENT_PH_RULE_SEC','PH_SYS_DEVICE_VPN_GATEWAY','PH_SYS_APP_DNS_SERVER','PH_SYS_EVENT_Exchange_MailboxMove','PH_SYS_EVENT_Spyware_Remedy_Success','PH_SYS_EVENT_GenMalware_Remedy_Success','PH_SYS_EVENT_Security','PH_SYS_EVENT_WinClusterQuorumErr','PH_SYS_EVENT_HostPrivExecSuccess','PH_SYS_EVENT_MultipleWirelessLogonFailure','PH_SYS_EVENT_TunnelledTraffic','PH_SYS_VPN_ADDRESS_POOL','PH_SYS_EVENT_HostLogoff','PH_SYS_PROTOGRP_INSIDE_TO_WEBDMZ','PH_SYS_NETWORK_GUEST','PH_SYS_PROTOGRP_WEBDMZ_TO_APPDMZ','PH_SYS_EVENT_Failover','PH_SYS_EVENT_VPNLogoff','PH_SYS_EVENT_OtherModuleDown','PH_SYS_EVENT_HostLogonFailure','PH_SYS_EVENT_SpoofExploit','PH_SYS_EVENT_Fatal','PH_SYS_EVENT_DeviceStatus','PH_SYS_EVENT_CommonDNSTraffic','PH_SYS_EVENT_AirlineSuspiciousActivity','PH_SYS_NETWORK_DMZ_APP','PH_SYS_EVENT_GroupMemberAdded','PH_SYS_NETWORK_INSIDE','PH_SYS_EVENT_GroupCreated','PH_SYS_DEVICE_ENV_GEN','PH_SYS_EVENT_MultipleDBLogonFailure','PH_SYS_EVENT_AccountGrpChange','PH_SYS_EVENT_NoncompliantHost','PH_SYS_ANON_TOR_NODE','PH_SYS_EVENT_UnapprovedFileExec','PH_SYS_EVENT_SystemRestart','PH_SYS_EVENT_AirlineAccountChange','PH_SYS_EVENT_BiNetflowTraffic','PH_SYS_EVENT_PasswordChange','PH_SYS_EVENT_AAALogonSuccess','PH_SYS_APP_NETWORK_IPS','PH_SYS_EVENT_WebsiteDefacementAttack','PH_SYS_EVENT_HostPrivLogonFailure','PH_SYS_EVENT_AppRestart','PH_SYS_EVENT_AirlineLogonFailure','PH_SYS_EVENT_WinClusterMembershipErr','PH_SYS_EVENT_Office365_SwayModify ','PH_SYS_EVENT_SuspiciousDBLogonAttempt','PH_COUNTRY_GROUP_MYHOME','PH_SYS_EVENT_WinClusterStartupErr','PH_SYS_EVENT_ARPExploit','PH_SYS_EVENT_Malware','PH_SYS_EVENT_MailMalware_GwBlocked','PH_SYS_EVENT_AirlinePermitTraffic','PH_SYS_EVENT_Phish_Remedy_Success','PH_SYS_PROTOGRP_DBDMZ_TO_APPDMZ','PH_SYS_EVENT_HwProblem','PH_SYS_DEVICE_Network','PH_SYS_DEVICE_VM_SERVER','PH_SYS_EVENT_AccountChanged','PH_SYS_EVENT_PermitWebTraffic','PH_SYS_EVENT_Worm_Found','PH_SYS_PROTOGRP_WEBDMZ_TO_INTERNET','PH_SYS_EVENT_P2PTraffic','PH_SYS_DEVICE_FIREWALL','PH_SYS_EVENT_Office365_SiteChange','PH_SYS_EVENT_Compromised','PH_SYS_MAL_DOMAIN_THREATSTREAM','PH_SYS_EVENT_HostReconn','PH_SYS_DEVICE_NETWORK_IPS','PH_SYS_PROTOGRP_APPDMZ_TO_DBDMZ','PH_SYS_EVENT_AirlineUnauthAccess','PH_SYS_EVENT_WirelessLogonFailure','PH_SYS_EVENT_Exchange_MailboxDelete','PH_SYS_NETWORK_DMZ_DB','PH_SYS_EVENT_AppRegistered','PH_SYS_PROTOGRP_INSIDE_TO_DBDMZ','PH_SYS_EVENT_DoSExploit','PH_SYS_EVENT_Worm_Remedy_Success','PH_SYS_EVENT_DomainAccountLocked','PH_SYS_EVENT_Backdoor_Found','PH_SYS_EVENT_VPNLogonSuccess','PH_SYS_EVENT_VPNLogonFailure','PH_SYS_EVENT_BufferOverflowExploit','PH_SYS_EVENT_Office365_SwayDelete','PH_SYS_FORTISANDBOX_BLOCKED_URL','PH_SYS_EVENT_ReplayExploit','PH_SYS_EVENT_AppLogonSuccess','PH_SYS_EVENT_AppLogonFailure','PH_SYS_EVENT_Vulnerability','PH_SYS_DEVICE_SEC_GW','PH_SYS_EVENT_MultipleAppLogonFailure','PH_SYS_EVENT_AppRegistrationUpdated','PH_SYS_EVENT_VMware_LogonSuccess','PH_SYS_DEVICE_Wkstn','PH_SYS_EVENT_BlockedFileExec','PH_SYS_EVENT_MultipleWebLogonFailure','PH_SYS_EVENT_Worm_Remedy_Failed','PH_SYS_EVENT_WebLogonFailure','PH_SYS_EVENT_WirelessDoS','PH_SYS_EVENT_LogonFailure','PH_SYS_EVENT_GroupChanged','PH_SYS_EVENT_CodeInjectionExploit','PH_SYS_EVENT_SecurityDowngrade','PH_SYS_EVENT_GroupDeleted','PH_SYS_DEVICE_VM_ESX_GUEST_ALL','PH_SYS_EVENT_WebLogonSuccess','PH_SYS_EVENT_VMware_LogonFailure','PH_SYS_EVENT_MultipleHostLogonFailure','PH_SYS_EVENT_WirelessLogonSuccess','PH_SYS_PROTOGRP_INTERNET_TO_WEBDMZ','PH_SYS_DEVICE_ROUTER_SWITCH','PH_SYS_EVENT_MultipleDomainLogonFailure','PH_SYS_EVENT_EvasionExploit','PH_SYS_EVENT_WebsiteCategoryViolation','PH_SYS_EVENT_Office365_SwayCreate','PH_SYS_MALWARE_HASH','PH_SYS_EVENT_Exchange_MailboxCreate','PH_SYS_EVENT_GroupMemberRemoved','PH_SYS_EVENT_AirlineQueryExecFailure','PH_SYS_PROTOGRP_APPDMZ_TO_WEBDMZ','PH_SYS_EVENT_PermitTraffic')
+[
+  {
+    "class": "Global",
+    "tocFirstLevelStyle": {
+      "size": 20,
+      "colorHex": "#0e5891",
+      "bold": true,
+      "topPadding": 10,
+      "bottomPadding": 10
+    },
+    "tocSecondLevelStyle": {
+      "size": 18,
+      "colorHex": "#0e5891",
+      "bold": true,
+      "topPadding": 20,
+      "bottomPadding": 20
+    },
+    "documentTextStyle": {
+      "size": 10
+    },
+    "pngStyle": {
+      "horizontalImage": "CENTER"
+    },
+    "globalPath": "/opt/phoenix/config/dynamicreports/customize_report_extensions/GROUP_-202",
+    "tocCustomize": {
+      "title": "Contents",
+      "titleStyle": {
+        "size": 18,
+        "colorHex": "#0e5891",
+        "bold": true,
+        "leftPadding": 40,
+        "rightPadding": 40,
+        "topPadding": 20
+      },
+      "tocHeadingStyle": {
+        "size": 9,
+        "bottomPadding": 6
+      },
+      "pageIndexFixedWidth": 20
+    },
+    "pageMargin": {
+      "top": 5,
+      "bottom": 5,
+      "left": 40,
+      "right": 40
+    },
+    "tableTemplate": {
+      "columnTitleStyle": {
+        "size": 7,
+        "bold": true,
+        "padding": 5,
+        "bgColorHex": "#c0c0c0",
+        "fgColorHex": "#000000",
+        "horizontalText": "LEFT",
+        "verticalText": "MIDDLE"
+      },
+      "columnStyle": {
+        "size": 7,
+        "padding": 5,
+        "horizontalText": "LEFT",
+        "verticalText": "MIDDLE"
+      },
+      "detailStyle": {
+        "bgColorHex": "#f8f8ff",
+        "fgColorHex": "#000000"
+      },
+      "detailOddRowStyle": {
+        "bgColorHex": "#e7e7e7",
+        "fgColorHex": "#000000"
+      },
+      "detailEvenRowStyle": {
+        "bgColorHex": "#f8f8ff",
+        "fgColorHex": "#000000"
+      }
+    },
+    "customizeElements": {
+      "recommendations": {
+        "class": "Vertical",
+        "elements": [
+          {
+            "class": "Text",
+            "text": "Recommendations",
+            "bold": true,
+            "topPadding": 3,
+            "bottomPadding": 10,
+            "style": {
+              "fgColorHex": "#f7f7f7"
+            }
+          },
+          {
+            "class": "Text",
+            "text": "{PLACEHOLDER}",
+            "style": {
+              "fgColorHex": "#f7f7f7"
+            }
+          }
+        ],
+        "index": 0,
+        "style": {
+          "padding": 6,
+          "showBorder": true,
+          "bgColorHex": "#576579",
+          "fgColorHex": "#f7f7f7"
+        }
+      }
+    },
+    "pageFooter": {
+      "class": "PageFooter",
+      "footerLogoPath": "/opt/phoenix/config/companylogo.svg",
+      "footerHeight": 20
+    },
+    "timeFormat": "MMM dd yyyy, hh:mm:ss a z",
+    "noTableOfContent": false,
+    "noCoverPage": false,
+    "baseStyle": {},
+    "tocPageOrientation": "PORTRAIT"
+  },
+  {
+    "class": "CoverPage",
+    "elements": [
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Png",
+        "width": 160,
+        "height": 32,
+        "fixedSize": true,
+        "path": "$_CURRENT_TEMPLATE_PATH_$/fortinet.png"
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Png",
+        "height": 400,
+        "path": "$_CURRENT_TEMPLATE_PATH_$/cover.png",
+        "imageScale": "FILL_FRAME"
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Text",
+        "placeHolder": {
+          "class": "ReportDataPlaceHolder",
+          "dataType": "reportName"
+        },
+        "size": 16,
+        "colorHex": "#8d9161",
+        "bold": true,
+        "italic": false,
+        "leftPadding": 40,
+        "coverPageFieldName": "defaultTitle"
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Horizontal",
+        "elements": [
+          {
+            "class": "Text",
+            "text": "Organization :",
+            "size": 10,
+            "bold": true,
+            "italic": false,
+            "width": 150,
+            "fixedSize": true,
+            "style": {
+              "colorHex": "#8d9161",
+              "bold": true,
+              "horizontalText": "RIGHT"
+            }
+          },
+          {
+            "class": "Text",
+            "placeHolder": {
+              "class": "CustNamePlaceHolder"
+            },
+            "size": 10,
+            "colorHex": "#8d9161",
+            "bold": true,
+            "italic": false,
+            "leftPadding": 5,
+            "style": {
+              "horizontalText": "LEFT"
+            }
+          }
+        ],
+        "index": 0,
+        "coverPageFieldName": "organization"
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Horizontal",
+        "name": "reportStartTime",
+        "elements": [
+          {
+            "class": "Text",
+            "text": "Report Start Time :",
+            "size": 10,
+            "italic": false,
+            "width": 150,
+            "fixedSize": true,
+            "style": {
+              "colorHex": "#8d9161",
+              "bold": true,
+              "horizontalText": "RIGHT"
+            }
+          },
+          {
+            "class": "Text",
+            "placeHolder": {
+              "class": "ReportDataPlaceHolder",
+              "dataType": "startTime"
+            },
+            "size": 10,
+            "colorHex": "#8d9161",
+            "bold": true,
+            "italic": false,
+            "leftPadding": 5,
+            "style": {
+              "horizontalText": "LEFT"
+            }
+          }
+        ],
+        "index": 0,
+        "coverPageFieldName": "reportStartTime"
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Horizontal",
+        "name": "reportEndTime",
+        "elements": [
+          {
+            "class": "Text",
+            "text": "Report End Time: ",
+            "size": 10,
+            "italic": false,
+            "width": 150,
+            "fixedSize": true,
+            "style": {
+              "colorHex": "#8d9161",
+              "bold": true,
+              "horizontalText": "RIGHT"
+            }
+          },
+          {
+            "class": "Text",
+            "placeHolder": {
+              "class": "ReportDataPlaceHolder",
+              "dataType": "endTime"
+            },
+            "size": 10,
+            "colorHex": "#8d9161",
+            "bold": true,
+            "italic": false,
+            "leftPadding": 5,
+            "style": {
+              "horizontalText": "LEFT"
+            }
+          }
+        ],
+        "index": 0,
+        "coverPageFieldName": "reportEndTime"
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Horizontal",
+        "elements": [
+          {
+            "class": "Text",
+            "text": "Generated On: ",
+            "size": 10,
+            "colorHex": "#8d9161",
+            "bold": true,
+            "width": 150,
+            "fixedSize": true,
+            "style": {
+              "bold": true,
+              "horizontalText": "RIGHT"
+            }
+          },
+          {
+            "class": "Text",
+            "placeHolder": {
+              "class": "TimeStampPlaceHolder"
+            },
+            "size": 10,
+            "colorHex": "#8d9161",
+            "bold": true,
+            "italic": false,
+            "leftPadding": 5,
+            "style": {
+              "horizontalText": "LEFT"
+            }
+          }
+        ],
+        "index": 0,
+        "coverPageFieldName": "reportGenerationTime"
+      },
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Horizontal",
+        "elements": [
+          {
+            "class": "Text",
+            "text": "Device Time Zone: ",
+            "size": 10,
+            "colorHex": "#8d9161",
+            "bold": true,
+            "width": 150,
+            "fixedSize": true,
+            "style": {
+              "bold": true,
+              "horizontalText": "RIGHT"
+            }
+          },
+          {
+            "class": "Text",
+            "placeHolder": {
+              "class": "ReportDataPlaceHolder",
+              "dataType": "timeZone"
+            },
+            "size": 10,
+            "colorHex": "#8d9161",
+            "bold": true,
+            "italic": false,
+            "leftPadding": 5,
+            "style": {
+              "horizontalText": "LEFT"
+            }
+          }
+        ],
+        "index": 0,
+        "coverPageFieldName": "deviceTimeZone"
+      }
+    ],
+    "name": "Section_undefined"
+  },
+  {
+    "class": "ContentSection",
+    "name": "Section_1",
+    "heading": {
+      "class": "Text",
+      "text": "1 testjoeEvents: Top Performance Event Types By Count - 2022-01-25T22:54:06.021Z",
+      "tocLevel": "FIRST"
+    },
+    "elements": [
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Report",
+        "request": {
+          "reportId": 10017803,
+          "infoText": "",
+          "customerName": "Super",
+          "customerId": 1,
+          "maxRows": 200,
+          "showEventType": false,
+          "refCache": true,
+          "chartRequestList": [
+            {
+              "columnIndex": 0,
+              "type": "TREND_BAR",
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 240
+              }
+            },
+            {
+              "columnIndex": 0,
+              "type": "TREND_AREA",
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 240
+              }
+            },
+            {
+              "columnIndex": 0,
+              "type": "LEGEND",
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 140
+              }
+            }
+          ],
+          "dayLightTime": false,
+          "removeChart": false
+        },
+        "adapter": {
+          "class": "queryReportAdapter"
+        },
+        "elements": [
+          {
+            "class": "HtmlChart",
+            "columnIndex": 0,
+            "type": "TREND_BAR",
+            "gapBetweenTitleChart": 5,
+            "chartPrintCondition": "COUNT"
+          },
+          {
+            "class": "HtmlChart",
+            "columnIndex": 0,
+            "type": "TREND_AREA",
+            "gapBetweenTitleChart": 5,
+            "chartPrintCondition": "AGGREGATION"
+          },
+          {
+            "class": "Gap",
+            "verticalGap": 20,
+            "horizontalGap": 0
+          },
+          {
+            "class": "HtmlChart",
+            "columnIndex": 0,
+            "type": "LEGEND"
+          },
+          {
+            "class": "Table",
+            "size": 1000
+          }
+        ],
+        "useDefaultLayout": false
+      }
+    ],
+    "subSections": [],
+    "index": "1"
+  },
+  {
+    "class": "ContentSection",
+    "name": "Section_2",
+    "heading": {
+      "class": "Text",
+      "text": "2 testjoeEvents: Top Performance Event Types By Count - 2022-01-25T22:54:20.654Z",
+      "tocLevel": "FIRST"
+    },
+    "elements": [
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "name": "testjoeEvents: Top Performance Event Types By Count - 2022-01-25T22:54:20.654Z",
+        "class": "Report",
+        "request": {
+          "maxRows": 10,
+          "printFormat": "PDF",
+          "infoText": "",
+          "customerName": "Super",
+          "customerId": 1,
+          "agentId": null,
+          "isRemoveChart": false,
+          "showEventType": false,
+          "incidentReport": null,
+          "incidentIds": [],
+          "isShowRawEvent": false,
+          "triggerEventCountLimit": 10,
+          "reportId": 10017804,
+          "refCache": true,
+          "chartRequestList": [
+            {
+              "type": "AGGREGATION_BAR",
+              "columnIndex": 0,
+              "uiRowIndex": 0,
+              "title": "Bar Chart for COUNT( Matched Events ) in testjoeEvents: Top Performance Event Types By Count - 2022-01-25T22:54:20.654Z",
+              "columnName": "COUNT(*)",
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 200
+              }
+            },
+            {
+              "type": "LEGEND",
+              "columnIndex": 0,
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 200
+              },
+              "columnName": "COUNT(*)"
+            },
+            {
+              "type": "TREND_BAR",
+              "columnIndex": 0,
+              "uiRowIndex": 1,
+              "title": "Trend Bar Chart for COUNT( Matched Events ) in testjoeEvents: Top Performance Event Types By Count - 2022-01-25T22:54:20.654Z",
+              "columnName": "COUNT(*)",
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 200
+              }
+            },
+            {
+              "type": "LEGEND",
+              "columnIndex": 0,
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 200
+              },
+              "columnName": "COUNT(*)"
+            }
+          ]
+        },
+        "adapter": {
+          "class": "queryReportAdapter"
+        },
+        "elements": [
+          {
+            "class": "Gap",
+            "verticalGap": 15
+          },
+          {
+            "class": "HtmlChart",
+            "type": "AGGREGATION_BAR",
+            "title": "Bar Chart for COUNT( Matched Events ) in testjoeEvents: Top Performance Event Types By Count - 2022-01-25T22:54:20.654Z",
+            "columnIndex": 0,
+            "uiRowIndex": 0,
+            "columnName": "COUNT(*)",
+            "showSummary": false
+          },
+          {
+            "class": "Gap",
+            "verticalGap": 15
+          },
+          {
+            "class": "Gap",
+            "verticalGap": 15
+          },
+          {
+            "class": "HtmlChart",
+            "type": "TREND_BAR",
+            "title": "Trend Bar Chart for COUNT( Matched Events ) in testjoeEvents: Top Performance Event Types By Count - 2022-01-25T22:54:20.654Z",
+            "columnIndex": 0,
+            "uiRowIndex": 1,
+            "columnName": "COUNT(*)",
+            "showSummary": false
+          },
+          {
+            "class": "Gap",
+            "verticalGap": 15
+          },
+          {
+            "class": "HtmlChart",
+            "type": "LEGEND",
+            "columnIndex": 0
+          },
+          {
+            "class": "Gap",
+            "verticalGap": 15
+          },
+          {
+            "class": "Table",
+            "uiRowIndex": 2,
+            "size": 200
+          },
+          {
+            "class": "Gap",
+            "verticalGap": 15
+          }
+        ]
+      }
+    ],
+    "subSections": [],
+    "index": "2"
+  },
+  {
+    "class": "ContentSection",
+    "name": "Section_3",
+    "heading": {
+      "class": "Text",
+      "text": "3 testjoeTop Device by System Uptime - 2022-01-25T22:53:32.522Z",
+      "tocLevel": "FIRST"
+    },
+    "elements": [
+      {
+        "class": "Gap",
+        "verticalGap": 10
+      },
+      {
+        "class": "Report",
+        "request": {
+          "reportId": 10017802,
+          "infoText": "",
+          "customerName": "Super",
+          "customerId": 1,
+          "maxRows": 200,
+          "showEventType": false,
+          "refCache": true,
+          "chartRequestList": [
+            {
+              "columnIndex": 0,
+              "type": "TREND_BAR",
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 240
+              }
+            },
+            {
+              "columnIndex": 0,
+              "type": "TREND_AREA",
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 240
+              }
+            },
+            {
+              "columnIndex": 0,
+              "type": "LEGEND",
+              "fontSize": 9,
+              "size": {
+                "width": 500,
+                "height": 140
+              }
+            }
+          ],
+          "dayLightTime": false,
+          "removeChart": false
+        },
+        "adapter": {
+          "class": "queryReportAdapter"
+        },
+        "elements": [
+          {
+            "class": "HtmlChart",
+            "columnIndex": 0,
+            "type": "TREND_BAR",
+            "gapBetweenTitleChart": 5,
+            "chartPrintCondition": "COUNT"
+          },
+          {
+            "class": "HtmlChart",
+            "columnIndex": 0,
+            "type": "TREND_AREA",
+            "gapBetweenTitleChart": 5,
+            "chartPrintCondition": "AGGREGATION"
+          },
+          {
+            "class": "Gap",
+            "verticalGap": 20,
+            "horizontalGap": 0
+          },
+          {
+            "class": "HtmlChart",
+            "columnIndex": 0,
+            "type": "LEGEND"
+          },
+          {
+            "class": "Table",
+            "size": 1000
+          }
+        ],
+        "useDefaultLayout": false
+      }
+    ],
+    "subSections": [],
+    "index": "3"
+  }
+]

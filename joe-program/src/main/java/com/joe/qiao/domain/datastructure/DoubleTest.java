@@ -13,6 +13,17 @@ public class DoubleTest {
     public static void main(String[] args) {
         DoubleTest testDoubleTest = new DoubleTest();
         testDoubleTest.test();
+        testDoubleTest.test2();
+    }
+
+    private void test2() {
+
+        long low=30001;
+        long high=90000;
+        if((high-low)<TimeWindowUnit.Minute.toMilliSecond()){
+            System.out.println(TimeWindowUnit.Minute.toMilliSecond() + "-true" + high+"-"+low);
+        }
+
     }
 
     void test() {

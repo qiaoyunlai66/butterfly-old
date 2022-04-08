@@ -1,7 +1,7 @@
 package com.joe.qiao.domain.datastructure.Rackspace;
 
 import com.joe.qiao.domain.fileparser.FileReaderHelper;
-import com.sun.javafx.tk.TKClipboard;
+//import com.sun.javafx.tk.TKClipboard;
 import org.json.JSONObject;
 
 import java.io.IOException;

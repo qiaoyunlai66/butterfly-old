@@ -57,7 +57,7 @@ public class TransferCsv {
             String type = "not allowed to change and null type";
             if(field.getSchema()==null){
             }else {
-                type = field.getSchema().getType();
+                type =null; //field.getSchema().getType();
             }
             List<Field> fields = typeFields.get(type);
             if (fields == null) {

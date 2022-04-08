@@ -22,21 +22,25 @@
 
 package com.joe.qiao.drreports.reports;
 
+import com.joe.qiao.drreports.global.PDFToImageConverter;
 import com.joe.qiao.drreports.global.StyleFontTemplate;
 import net.sf.dynamicreports.jasper.builder.JasperReportBuilder;
 import net.sf.dynamicreports.jasper.builder.export.JasperPdfExporterBuilder;
+import net.sf.dynamicreports.jasper.builder.export.JasperRtfExporterBuilder;
 import net.sf.dynamicreports.report.base.expression.AbstractSimpleExpression;
+import net.sf.dynamicreports.report.builder.ReportBuilder;
 import net.sf.dynamicreports.report.builder.component.MultiPageListBuilder;
 import net.sf.dynamicreports.report.builder.component.SubreportBuilder;
-import net.sf.dynamicreports.report.constant.Orientation;
-import net.sf.dynamicreports.report.constant.PageOrientation;
-import net.sf.dynamicreports.report.constant.PageType;
+import net.sf.dynamicreports.report.builder.component.VerticalListBuilder;
+import net.sf.dynamicreports.report.constant.*;
 import net.sf.dynamicreports.report.definition.ReportParameters;
 import net.sf.dynamicreports.report.exception.DRException;
 import net.sf.jasperreports.engine.JRDataSource;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.data.JRMapCollectionDataSource;
+import org.apache.commons.collections.CollectionUtils;
 
+import java.awt.image.BufferedImage;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -46,7 +50,8 @@ import static net.sf.dynamicreports.report.builder.DynamicReports.*;
  * @author Ricardo Mariaca (r.mariaca@dynamicreports.org)
  */
 public class MultipleColumn {
-    JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/stackoverflow/material/customize/test.pdf");
+    JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/Users/qiaoyunlai/Documents/pdf/test.pdf");
+    JasperRtfExporterBuilder rtfExporter = export.rtfExporter("/Users/qiaoyunlai/Documents/pdf/test.rtf");
     SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd yyyy, hh:mm:ss a z");
 
 
@@ -58,7 +63,7 @@ public class MultipleColumn {
 		SubreportBuilder subreport = cmp.subreport(new SubreportDesign())
 			.setDataSource(new SubreportData());
 		try {
-			report()
+			JasperReportBuilder mainReport = report()
 			  //.setTemplate(Templates.reportTemplate)
                     .setTemplate(StyleFontTemplate.DEFAULTTABLEREPORTTEMPLATE)
                     .setPageFormat(PageType.A4, PageOrientation.LANDSCAPE)
@@ -83,9 +88,33 @@ public class MultipleColumn {
                       col.column("Value", "value", type.stringType()))
 			  .title(Templates.createTitleComponent("ColumnSubreportData"))
 			  .pageFooter(Templates.footerComponent)
-			  .setDataSource(createDataSource())
-                    //.toPdf(pdfExporter);
-			  .show();
+			  .setDataSource(createDataSource());
+                   // .toPdf(pdfExporter);
+			  //.show();
+            JasperReportBuilder attachmentReport = report();
+            VerticalListBuilder ver = cmp.verticalList();
+
+            String path = "/Users/qiaoyunlai/Downloads/report-TicketID1256105ServerCPUWarningonussvnplesx55fortinet-uscominussvnplesx55fortinet-uscom192168155-1649292464589.pdf";
+
+            List<BufferedImage> images = PDFToImageConverter.convert(path);
+
+            if(CollectionUtils.isNotEmpty(images)){
+
+                for(BufferedImage image:images){
+
+                    ver.add(cmp.image(image).setImageScale(ImageScale.REAL_SIZE));
+
+                }
+
+            }
+
+          //  attachmentReport.title(cmp.text("dsd"));
+            attachmentReport.summary(ver);
+//            attachmentReport.su
+         //   attachmentReport.setPageMargin(margin().setLeft(20).setRight(20).setTop(30).setBottom(30));
+           // attachmentReport.setSummarySplitType(SplitType.IMMEDIATE);
+            //attachmentReport.pageFooter(template.pageFooter());
+            concatenatedReport().continuousPageNumbering().concatenate(mainReport).export(rtfExporter);
 		} catch (DRException e) {
 			e.printStackTrace();
 		}

@@ -1,0 +1,8 @@
+if [ $# -lt 1 ]; then
+        echo 1>&2 Usage : scpEar [targetIP]
+        exit 22
+fi
+
+targetIP=$1
+
+scp phoenix-manager-ear/target/phoenix-manager-1.0.ear root@$targetIP:/opt/phoenix/deployment

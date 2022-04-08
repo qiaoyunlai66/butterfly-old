@@ -13,7 +13,16 @@
     <!--<groupId>{NAME}</groupId>-->
     <version>1.0</version>
     <artifactId>joe-program</artifactId>
-    
+
+    <repositories>
+        <repository>
+            <id> jaspersoft-repo</id>
+            <url>https://jaspersoft.jfrog.io/jaspersoft/jaspersoft-repo</url>
+        </repository>
+
+    </repositories>
+
+
     <dependencies>
         <!--commons-lang-->
         <dependency>
@@ -69,6 +78,20 @@
             <artifactId>dynamicreports-core</artifactId>
             <version>5.0.0</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.lowagie</groupId>
+            <artifactId>itext</artifactId>
+            <version>2.1.7.js5</version>
+        </dependency>
+
+        <!-- API, java.xml.bind module -->
+        <dependency>
+            <groupId>jakarta.xml.bind</groupId>
+            <artifactId>jakarta.xml.bind-api</artifactId>
+            <version>2.3.2</version>
+        </dependency>
+
 
         <!--this can be removed because we use jcl-over-slf4j for a bridge-->
         <!--<dependency>-->

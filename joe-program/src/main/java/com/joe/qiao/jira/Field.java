@@ -1,5 +1,7 @@
 package com.joe.qiao.jira;
 
+import javax.xml.validation.Schema;
+
 /**
  * @author Joe Qiao
  * @Date 04/04/2019.
@@ -41,4 +43,5 @@ public class Field {
     public void setCustom(boolean custom) {
         this.custom = custom;
     }
+
 }

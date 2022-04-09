@@ -1,11 +1,11 @@
 *.DS_Store
 *.class
-/butterfly/joe-web/target
-/butterfly/.idea
-/butterfly/joe-program/log/
-/butterfly/joe-program/target
-/butterfly/out
+*/target
+# [.idea] or [/.idea] or [/.idea/]
+.idea
+joe-program/log/
 *.iml
+
 
 # 此为注释 – 将被 Git 忽略
 
@@ -15,6 +15,7 @@
 # build/    # 忽略 build/ 目录下的所有文件
 # doc/*.txt # 会忽略 doc/notes.txt 但不包括 doc/server/arch.txt
 
+#steps to apply gitignore
 # git rm -r --cached .
 # git add .
 # git commit -m 'update .gitignore'

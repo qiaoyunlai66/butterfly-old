@@ -9,7 +9,7 @@ import javax.xml.validation.Schema;
 public class Field {
     String key;
     String name;
-    Schema schema;
+    //Schema schema;
     boolean custom;
 
     public String getKey() {
@@ -28,13 +28,13 @@ public class Field {
         this.name = name;
     }
 
-    public Schema getSchema() {
-        return schema;
-    }
-
-    public void setSchema(Schema schema) {
-        this.schema = schema;
-    }
+//    public Schema getSchema() {
+//        return schema;
+//    }
+//
+//    public void setSchema(Schema schema) {
+//        this.schema = schema;
+//    }
 
     public boolean isCustom() {
         return custom;

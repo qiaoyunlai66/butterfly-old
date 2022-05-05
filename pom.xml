@@ -1,20 +1,22 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 	<modelVersion>4.0.0</modelVersion>
-	<groupId>joe.qiao.butterfly</groupId>
+	<groupId>butterfly</groupId>
 	<artifactId>butterfly</artifactId>
 	<version>1.0</version>
 	<packaging>pom</packaging>
 	<name>butterfly - parent</name>
 	<description>fly in sky</description>
 	<modules>
-		<module>joe-program</module>
-		<module>joe-web</module>
-	</modules>
+		<module>program</module>
+		<module>web</module>
+        <module>commons</module>
+    </modules>
+
 	<developers>
 		<developer>
 			<id>ricardomariaca</id>
 			<name>Joe Qiao</name>
-			<email>qiaoyunlai66@163.com</email>
+			<email>qiaoyunlai66@gmail.com</email>
 			<roles>
 				<role>Project lead</role>
 				<role>Developer</role>
@@ -49,6 +51,14 @@
             <artifactId>hibernate-core</artifactId>
             <version>${hibernate.version}</version>
         </dependency>
+
+		<!--junit-->
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.4</version>
+			<scope>test</scope>
+		</dependency>
 
         <dependency>
             <groupId>org.hibernate</groupId>

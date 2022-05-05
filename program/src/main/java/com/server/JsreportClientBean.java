@@ -1,0 +1,79 @@
+package com.server;
+
+import com.framework.logging.PhLogger;
+import commons.LogMessage;
+import commons.redis.JedisConnectionFactory;
+import redis.clients.jedis.Jedis;
+import redis.clients.jedis.JedisPubSub;
+import redis.clients.jedis.exceptions.JedisConnectionException;
+
+public class JsreportClientBean implements JsreportClient{
+
+    private static final JsreportClient JS_CLIENT_BEAN = new JsreportClientBean();
+
+    private static final PhLogger logger = PhLogger.getLogger(JsreportClientBean.class);
+
+    private static final String EXPORT_RESULT_CHANNEL = "jsreport_channel";
+
+    private static final JedisPubSub jedisPubSub = new JedisPubSub() {
+        @Override
+        public void onUnsubscribe(String channel, int subscribedChannels) {
+            logger.info("Channel unsubscribed for " + channel +", subscribed channels:"+subscribedChannels);
+        }
+
+        @Override
+        public void onSubscribe(String channel, int subscribedChannels) {
+            logger.info("Channel subscribed for " + channel +", subscribed channels:"+subscribedChannels);
+        }
+
+        @Override
+        public void onPUnsubscribe(String pattern, int subscribedChannels) {
+        }
+
+        @Override
+        public void onPSubscribe(String pattern, int subscribedChannels) {
+        }
+
+        @Override
+        public void onPMessage(String pattern, String channel, String message) {
+        }
+
+        @Override
+        public void onMessage(String channel, String message) {
+           logger.info("Message received : " + message);
+        }
+    };
+
+
+
+    @Override
+    public void subscribe() {
+
+        Jedis redisConn = null;
+
+        try {
+
+            redisConn = JedisConnectionFactory.getInstance().jedis();
+
+            redisConn.subscribe(jedisPubSub,EXPORT_RESULT_CHANNEL);
+
+        } catch (JedisConnectionException connEx) {
+            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,connEx,"Redis connection failed : "+ connEx.getMessage());
+        } catch (Exception ex) {
+
+            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,ex);
+
+        } finally {
+            if (redisConn != null) {
+                redisConn.close();
+                redisConn = null;
+            }
+        }
+
+    }
+
+    public static JsreportClient getJsCommunicate() {
+        return JS_CLIENT_BEAN;
+    }
+
+}

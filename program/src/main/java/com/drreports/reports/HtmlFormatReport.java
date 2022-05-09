@@ -1,8 +1,8 @@
 package com.drreports.reports;
 
 import com.domain.fileparser.FileReaderHelper;
-import com.domain.logging.ButterflyLogger;
-import com.domain.logging.LogMessage;
+import com.framework.logging.PhLogger;
+import commons.LogMessage;
 import net.sf.dynamicreports.report.constant.Markup;
 
 import static net.sf.dynamicreports.report.builder.DynamicReports.cmp;
@@ -14,7 +14,7 @@ import static net.sf.dynamicreports.report.builder.DynamicReports.stl;
  * @Date 25/04/2018.
  */
 public class HtmlFormatReport {
-    ButterflyLogger logger = ButterflyLogger.getLogger(HtmlFormatReport.class);
+    PhLogger logger = PhLogger.getLogger(HtmlFormatReport.class);
     public static void main(String[] args) {
        HtmlFormatReport htmlFormatReport = new HtmlFormatReport();
        htmlFormatReport.test();
@@ -26,7 +26,7 @@ public class HtmlFormatReport {
                            .setStyle(stl.style().setMarkup(Markup.HTML))
             ).show();
         } catch (Exception e) {
-            logger.error(LogMessage.PH_APPSERVER_JOE_PROGRAM_GENERIC_ERROR);
+            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR);
         }
     }
 }

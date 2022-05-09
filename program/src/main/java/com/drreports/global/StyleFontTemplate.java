@@ -6,7 +6,7 @@
 package com.drreports.global;
 
 
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 import net.sf.dynamicreports.report.builder.HyperLinkBuilder;
 import net.sf.dynamicreports.report.builder.MarginBuilder;
 import net.sf.dynamicreports.report.builder.ReportTemplateBuilder;
@@ -58,7 +58,7 @@ public class StyleFontTemplate {
         public static final MarginBuilder DEFAULT_MARGIN;
         public static final int PAGEFOOTERHEIGHT=30; // more than 20
         public static final StyleBuilder BASE_COLOR_STYLE;
-        protected static final ButterflyLogger logger = ButterflyLogger.getLogger(StyleFontTemplate.class);
+        protected static final PhLogger logger = PhLogger.getLogger(StyleFontTemplate.class);
         public static String LAN_FONT;
         public static final String FONT_LANGUAGE = "FONT_LANGUAGE";
         public static final MarginBuilder MARGIN_BUILDER= margin().setLeft(20).setRight(20).setTop(30).setBottom(30);

@@ -1,6 +1,6 @@
 package com.domain.datastructure.operator;
 
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>
@@ -8,7 +8,7 @@ import com.domain.logging.ButterflyLogger;
  */
 public class BasicData {
     private double d = Double.NaN;
-    ButterflyLogger logger = ButterflyLogger.getLogger(BasicData.class);
+    PhLogger logger = PhLogger.getLogger(BasicData.class);
 
     public static void main(String[] args) {
         BasicData testBasicData = new BasicData();
@@ -29,11 +29,11 @@ public class BasicData {
         this.d = d;
     }
 
-    public ButterflyLogger getLogger() {
+    public PhLogger getLogger() {
         return logger;
     }
 
-    public void setLogger(ButterflyLogger logger) {
+    public void setLogger(PhLogger logger) {
         this.logger = logger;
     }
 }

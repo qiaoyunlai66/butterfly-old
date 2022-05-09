@@ -5,7 +5,7 @@
  */
 package com.domain.http;
 
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 import org.apache.commons.lang.StringUtils;
 import org.apache.http.HttpHost;
 import org.apache.http.auth.AuthScope;
@@ -23,7 +23,7 @@ import org.apache.http.impl.client.HttpClientBuilder;
  */
 public class HttpClientUtil {
     
-    private static final ButterflyLogger logger = ButterflyLogger.getLogger(HttpClientUtil.class);
+    private static final PhLogger logger = PhLogger.getLogger(HttpClientUtil.class);
 
     public static CloseableHttpClient getHttpClient(String username, String password) {
 

@@ -1,7 +1,7 @@
 package com.connectwise.xslt;
 
 import com.domain.fileparser.FileReaderHelper;
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 import commons.json.JSONHelper;
 import org.json.XML;
 
@@ -10,7 +10,7 @@ import org.json.XML;
  * @Date 03/08/2018.
  */
 public class XmlToJson {
-    ButterflyLogger logger = ButterflyLogger.getLogger(XmlToJson.class);
+    PhLogger logger = PhLogger.getLogger(XmlToJson.class);
 
     public static void main(String[] args) {
         XmlToJson testXmlToJson = new XmlToJson();

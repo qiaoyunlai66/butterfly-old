@@ -1,6 +1,6 @@
 package com.domain.fileparser;
 
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 
 import java.io.*;
 import java.net.URI;
@@ -14,7 +14,7 @@ import java.security.PrivilegedAction;
  */
 public class FileReaderHelper {
     
-    private static ButterflyLogger logger = ButterflyLogger.getLogger(FileReaderHelper.class);
+    private static PhLogger logger = PhLogger.getLogger(FileReaderHelper.class);
 
     /**
      * @param fileName

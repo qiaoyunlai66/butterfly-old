@@ -1,6 +1,6 @@
-package com.joe.qiao.web.servlet;
+package com.web.servlet;
 
-import com.joe.qiao.drreports.reports.ServletForBarChartReport;
+import com.drreports.reports.ServletForBarChartReport;
 import net.sf.dynamicreports.report.exception.DRException;
 
 import javax.servlet.ServletException;

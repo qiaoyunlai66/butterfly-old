@@ -2,9 +2,9 @@ package com.drreports.element;
 
 
 import com.domain.fileparser.FileReaderHelper;
-import com.domain.logging.LogMessage;
 import com.drreports.element.core.AbstractElement;
 import com.drreports.global.GlobalContext;
+import commons.LogMessage;
 import net.sf.dynamicreports.report.builder.component.ComponentBuilder;
 import net.sf.dynamicreports.report.builder.component.TextFieldBuilder;
 import net.sf.dynamicreports.report.constant.Markup;

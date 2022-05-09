@@ -1,11 +1,11 @@
 package com.drreports.impl;
 
-import com.domain.logging.ButterflyLogger;
-import com.domain.logging.LogMessage;
 import com.drreports.core.Manufacture;
 import com.drreports.core.Parser;
 import com.drreports.parser.JsonAnnotationParser;
 import com.domain.fileparser.FileReaderHelper;
+import com.framework.logging.PhLogger;
+import commons.LogMessage;
 import net.sf.dynamicreports.jasper.builder.export.JasperPdfExporterBuilder;
 import net.sf.dynamicreports.report.exception.DRException;
 
@@ -17,7 +17,7 @@ import static net.sf.dynamicreports.report.builder.DynamicReports.*;
  */
 public class JsonAnnotationManuFacture extends AbstractManufacture {
     JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/Users/qiaoyunlai/stackoverflow/material/customize/gen.pdf");
-    private final static ButterflyLogger logger = ButterflyLogger.getLogger(JsonAnnotationManuFacture.class);
+    private final static PhLogger logger = PhLogger.getLogger(JsonAnnotationManuFacture.class);
     public JsonAnnotationManuFacture(Parser parser){
         this.parser = parser;
     }
@@ -26,7 +26,7 @@ public class JsonAnnotationManuFacture extends AbstractManufacture {
         try {
             this.genReport().toPdf(pdfExporter);
         } catch (DRException e) {
-            logger.error(LogMessage.PH_APPSERVER_JOE_PROGRAM_GENERIC_ERROR,e);
+            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
         }
     }
 
@@ -44,7 +44,7 @@ public class JsonAnnotationManuFacture extends AbstractManufacture {
         try {
             c.manufacture();
         } catch (DRException e) {
-            logger.error(LogMessage.PH_APPSERVER_JOE_PROGRAM_GENERIC_ERROR,e);
+            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
         }
     }
 }

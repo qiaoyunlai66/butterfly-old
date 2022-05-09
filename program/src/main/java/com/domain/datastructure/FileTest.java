@@ -1,6 +1,6 @@
 package com.domain.datastructure;
 
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 
 import java.io.File;
 
@@ -9,7 +9,7 @@ import java.io.File;
  * @Date 20/08/2018.
  */
 public class FileTest {
-    ButterflyLogger logger = ButterflyLogger.getLogger(FileTest.class);
+    PhLogger logger = PhLogger.getLogger(FileTest.class);
 
     public static void main(String[] args) {
         FileTest testFileTest = new FileTest();

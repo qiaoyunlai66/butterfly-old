@@ -1,14 +1,14 @@
 package com.domain.datastructure;
 
-import com.domain.logging.ButterflyLogger;
 
+import com.framework.logging.PhLogger;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>
  * @Date 09/05/2018.
  */
 public class EnumTest {
-    ButterflyLogger logger = ButterflyLogger.getLogger(EnumTest.class);
+    PhLogger logger = PhLogger.getLogger(EnumTest.class);
 
     public static void main(String[] args) {
         EnumTest testEnumTest = new EnumTest();

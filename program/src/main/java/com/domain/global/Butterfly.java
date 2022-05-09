@@ -1,6 +1,6 @@
 package com.domain.global;
 
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 
 /**
  * @author Joe Qiao
@@ -11,7 +11,7 @@ public class Butterfly {
     private String color;
     private String fieldWithoutGetSet;
     
-    private final static ButterflyLogger logger = ButterflyLogger.getLogger(Butterfly.class);
+    private final static PhLogger logger = PhLogger.getLogger(Butterfly.class);
 
     public Butterfly() {
         butterflyCreated();

@@ -1,10 +1,10 @@
 package com.drreports.element.image;
 
 
-import com.domain.commons.Pair;
 import com.drreports.global.DRStyle;
 import com.drreports.global.GlobalContext;
-import com.domain.logging.LogMessage;
+import commons.LogMessage;
+import commons.Pair;
 import net.sf.dynamicreports.report.builder.component.ComponentBuilder;
 import net.sf.dynamicreports.report.builder.component.ImageBuilder;
 import net.sf.jasperreports.engine.JRException;

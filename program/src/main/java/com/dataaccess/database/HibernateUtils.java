@@ -6,7 +6,7 @@ package com.dataaccess.database;
  */
 import java.util.Properties;
 
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
@@ -16,7 +16,7 @@ import org.hibernate.service.ServiceRegistry;
 
 public class HibernateUtils {
     
-    public final static ButterflyLogger logger = ButterflyLogger.getLogger(HibernateUtils.class);
+    public final static PhLogger logger = PhLogger.getLogger(HibernateUtils.class);
 
     public static final ThreadLocal threadLocal = new ThreadLocal();
 

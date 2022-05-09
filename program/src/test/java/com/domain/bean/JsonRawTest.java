@@ -1,14 +1,13 @@
-package com.joe.qiao.domain.bean;
+package com.domain.bean;
 
-import com.domain.bean.RawBean;
 import commons.json.JSONHelper;
 import junit.framework.TestCase;
 
-public class RawBeanTest extends TestCase {
+public class JsonRawTest extends TestCase {
 
     public void testSerializeRawValue(){
 
-        RawBean bean = new RawBean("My bean", "{\"attr\":false}");
+        JsonRaw bean = new JsonRaw("My bean", "{\"attr\":false}");
 
         try {
             String result = JSONHelper.toJackjson(bean);
@@ -25,7 +24,7 @@ public class RawBeanTest extends TestCase {
         String rawBean = "{\"name\":\"My bean\",\"json\":{\"attr\":false}}";
 
         try {
-            RawBean result = JSONHelper.fromJsonJackSon(rawBean,RawBean.class);
+            JsonRaw result = JSONHelper.fromJsonJackSon(rawBean, JsonRaw.class);
             System.out.println("ok");
         } catch (Exception e) {
             e.printStackTrace();

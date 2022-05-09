@@ -1,6 +1,9 @@
 package com.domain.logging;
 
 
+import com.framework.logging.PhLogger;
+import commons.LogMessage;
+
 import java.io.*;
 
 /**
@@ -9,7 +12,7 @@ import java.io.*;
  */
 public class LoggerTest {
     
-    private ButterflyLogger logger= ButterflyLogger.getLogger(LoggerTest.class);
+    private PhLogger logger= PhLogger.getLogger(LoggerTest.class);
 
    // protected static final Log log = LogFactory.getLog(LoggerTest.class);
     //protected static final Logger log = Logger.getLogger(LoggerTest.class);
@@ -22,7 +25,7 @@ public class LoggerTest {
     }
 
     private void testGetConfigJCL() {
-        InputStream is = ButterflyLogger.class.getClassLoader().getResourceAsStream("META-INF/services/org.apache.commons.logging.LogFactory");
+        InputStream is = PhLogger.class.getClassLoader().getResourceAsStream("META-INF/services/org.apache.commons.logging.LogFactory");
         BufferedReader rd =null;
         try {
             rd = new BufferedReader(new InputStreamReader(is, "UTF-8"));
@@ -41,7 +44,7 @@ public class LoggerTest {
 //            throw new RuntimeException("logger error");
 //        }catch (Exception e){
 //            logger.error("error");
-//            //logger.error(LogMessage.PH_APPSERVER_JOE_PROGRAM_GENERIC_ERROR,e,new Pair<String, String>("CAUSE","NULL report defined"));
+//            //logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e,new Pair<String, String>("CAUSE","NULL report defined"));
 //        }
 //        logger.info("ttttt","hello");
 
@@ -50,6 +53,6 @@ public class LoggerTest {
         // 记录info级别的信息    
         logger.info("This is info message.");
         // 记录error级别的信息    
-        logger.error(LogMessage.PH_APPSERVER_JOE_PROGRAM_GENERIC_ERROR,"This is error message.");
+        logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,"This is error message.");
     }
 }

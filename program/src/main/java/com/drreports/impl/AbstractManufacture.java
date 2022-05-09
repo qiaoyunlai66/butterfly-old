@@ -1,13 +1,13 @@
 package com.drreports.impl;
 
-import com.domain.logging.ButterflyLogger;
-import com.domain.logging.LogMessage;
 import com.drreports.core.Manufacture;
 import com.drreports.core.Parser;
 import com.drreports.core.Sectional;
 import com.drreports.global.GlobalContext;
 import com.drreports.section.ContentSectional;
 import com.drreports.section.CoverPageSectional;
+import com.framework.logging.PhLogger;
+import commons.LogMessage;
 import net.sf.dynamicreports.jasper.builder.JasperConcatenatedReportBuilder;
 import net.sf.dynamicreports.jasper.builder.JasperReportBuilder;
 import net.sf.dynamicreports.jasper.builder.export.JasperPdfExporterBuilder;
@@ -29,7 +29,7 @@ import static net.sf.dynamicreports.report.builder.DynamicReports.*;
 public abstract class AbstractManufacture implements Manufacture {
     JasperPdfExporterBuilder pdfExporter = export.pdfExporter("/Users/qiaoyunlai/stackoverflow/material/customize/gen.pdf");
 
-    protected static final ButterflyLogger logger = ButterflyLogger.getLogger(AbstractManufacture.class);
+    protected static final PhLogger logger = PhLogger.getLogger(AbstractManufacture.class);
     protected Parser<List<Sectional>> parser;
     
     public JasperConcatenatedReportBuilder genReport() throws DRException {

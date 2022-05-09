@@ -1,8 +1,8 @@
 package com.dataaccess.database;
 
-import com.domain.commons.Pair;
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 import com.model.EntityObject;
+import commons.Pair;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Query;
 import org.hibernate.Session;
@@ -18,7 +18,7 @@ import java.util.List;
 public class SecureQueryExecutorPOJO implements SecureQueryExecutor,Serializable{
     
     private Session session;
-    private final static ButterflyLogger logger = ButterflyLogger.getLogger(SecureQueryExecutorPOJO.class);
+    private final static PhLogger logger = PhLogger.getLogger(SecureQueryExecutorPOJO.class);
 
     public SecureQueryExecutorPOJO(){
         session = HibernateUtils.getHibernateUtils().getSession();

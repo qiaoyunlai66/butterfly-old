@@ -1,6 +1,6 @@
 package com.domain.datastructure.time;
 
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -11,7 +11,7 @@ import java.util.TimeZone;
  * @Date 26/06/2018.
  */
 public class TiemZone {
-    ButterflyLogger logger = ButterflyLogger.getLogger(TiemZone.class);
+    PhLogger logger = PhLogger.getLogger(TiemZone.class);
     static final SimpleDateFormat sdfDateTime = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ"); //2019-04-09T11:55:48.217-0700
 
     public static void main(String[] args) {

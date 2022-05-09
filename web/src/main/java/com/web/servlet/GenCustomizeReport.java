@@ -1,12 +1,14 @@
-package com.joe.qiao.web.servlet;
+package com.web.servlet;
 
 
-
-import com.joe.qiao.drreports.core.Manufacture;
-import com.joe.qiao.drreports.core.Parser;
-import com.joe.qiao.drreports.core.Sectional;
-import com.joe.qiao.drreports.impl.ServletManufacture;
-import com.joe.qiao.drreports.parser.JsonAnnotationParser;
+import com.domain.fileparser.FileReaderHelper;
+import com.drreports.core.Manufacture;
+import com.drreports.core.Parser;
+import com.drreports.core.Sectional;
+import com.drreports.impl.ServletManufacture;
+import com.drreports.parser.JsonAnnotationParser;
+import com.framework.logging.PhLogger;
+import commons.LogMessage;
 
 import javax.servlet.ServletException;
 import javax.servlet.ServletOutputStream;
@@ -26,7 +28,7 @@ import java.util.List;
         urlPatterns={"/generateReport"})
 public class GenCustomizeReport extends HttpServlet {
 
-    private static ButterflyLogger logger = ButterflyLogger.getLogger(GenCustomizeReport.class);
+    private static PhLogger logger = PhLogger.getLogger(GenCustomizeReport.class);
     public static final String TEMPLATE_PATH = "/opt/phoenix/config/dynamicreports/template";
 
     @Override

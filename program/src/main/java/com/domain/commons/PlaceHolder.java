@@ -1,6 +1,6 @@
 package com.domain.commons;
 
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
  * @Date 10/05/2018.
  */
 public class PlaceHolder {
-    ButterflyLogger logger = ButterflyLogger.getLogger(PlaceHolder.class);
+    PhLogger logger = PhLogger.getLogger(PlaceHolder.class);
 
     public Pattern pattern;
 

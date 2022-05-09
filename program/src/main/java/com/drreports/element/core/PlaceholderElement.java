@@ -1,8 +1,8 @@
 package com.drreports.element.core;
 
 
-import com.domain.logging.LogMessage;
 import com.drreports.core.Element;
+import commons.LogMessage;
 
 /**
  * @author Joe Qiao

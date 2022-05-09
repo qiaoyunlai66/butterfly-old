@@ -1,7 +1,7 @@
 package com.domain.datastructure;
 
 import com.domain.global.Butterfly;
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 
 import java.util.HashSet;
 import java.util.Iterator;
@@ -11,7 +11,7 @@ import java.util.Iterator;
  * @Date 07/11/2018.
  */
 public class HashSetTest {
-    ButterflyLogger logger = ButterflyLogger.getLogger(HashSetTest.class);
+    PhLogger logger = PhLogger.getLogger(HashSetTest.class);
 
     public static void main(String[] args) {
         HashSetTest testHashSetTest = new HashSetTest();

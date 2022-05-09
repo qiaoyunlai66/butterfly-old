@@ -1,7 +1,7 @@
 package com.domain.http;
 
-import com.domain.logging.ButterflyLogger;
-import com.domain.logging.LogMessage;
+import com.framework.logging.PhLogger;
+import commons.LogMessage;
 import org.apache.http.*;
 import org.apache.http.auth.AuthenticationException;
 import org.apache.http.auth.UsernamePasswordCredentials;
@@ -19,7 +19,7 @@ import java.nio.charset.StandardCharsets;
  * Created by Joe Qiao on 2017/4/24.
  */
 public class JQHttpClient {
-    private static final ButterflyLogger logger = ButterflyLogger.getLogger(JQHttpClient.class);
+    private static final PhLogger logger = PhLogger.getLogger(JQHttpClient.class);
     private HttpBean httpBean;
     private CloseableHttpClient httpClient;
     protected String resultMessage;
@@ -132,7 +132,7 @@ public class JQHttpClient {
         try {
             logger.info("Reading URL : "+ URLDecoder.decode(httpBean.getUri().toString(),"UTF-8"));
         } catch (UnsupportedEncodingException e) {
-            logger.error(LogMessage.PH_APPSERVER_JOE_PROGRAM_GENERIC_ERROR,e);
+            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
         }
        // if(httpClient==null)httpClient = HttpClientUtil.getHttpClient(httpBean.getUser(),httpBean.getPassword());
         if(httpClient==null)httpClient = HttpClientUtil.getHttpClient();

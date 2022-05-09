@@ -1,13 +1,13 @@
 package com.domain.datastructure;
 
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>
  * @Date 17/08/2018.
  */
 public class IntegerTest {
-    ButterflyLogger logger = ButterflyLogger.getLogger(IntegerTest.class);
+    PhLogger logger = PhLogger.getLogger(IntegerTest.class);
 
     public static void main(String[] args) {
         IntegerTest testIntegerTest = new IntegerTest();

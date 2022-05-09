@@ -1,11 +1,11 @@
 package com.drreports;
 
-import com.domain.logging.ButterflyLogger;
 import com.drreports.bean.CustomizeReport;
 import com.drreports.bean.CustomizeReportRequest;
 import com.drreports.bean.ItemType;
 import com.drreports.core.PlaceHolder;
 import com.drreports.placeholder.ReportPlaceHolder;
+import com.framework.logging.PhLogger;
 import commons.json.JSONHelper;
 
 import java.util.ArrayList;
@@ -16,7 +16,7 @@ import java.util.List;
  * @Date 21/05/2018.
  */
 public class TestCustomizeReport {
-    ButterflyLogger logger = ButterflyLogger.getLogger(TestCustomizeReport.class);
+    PhLogger logger = PhLogger.getLogger(TestCustomizeReport.class);
 
     public static void main(String[] args) {
         TestCustomizeReport testTestCustomizeReport = new TestCustomizeReport();

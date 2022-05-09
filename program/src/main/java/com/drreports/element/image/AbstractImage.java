@@ -3,7 +3,7 @@ package com.drreports.element.image;
 import com.drreports.core.Element;
 import com.drreports.global.DRStyle;
 import com.drreports.global.GlobalContext;
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 import net.sf.dynamicreports.report.builder.component.ComponentBuilder;
 import net.sf.dynamicreports.report.builder.component.ImageBuilder;
 import net.sf.dynamicreports.report.builder.style.StyleBuilder;
@@ -22,7 +22,7 @@ public abstract class AbstractImage implements Element {
     protected Boolean fixedSize;
     protected String path;
     protected ImageScale imageScale;
-    protected static final ButterflyLogger logger = ButterflyLogger.getLogger(AbstractImage.class);
+    protected static final PhLogger logger = PhLogger.getLogger(AbstractImage.class);
     public static final String CAUSE="Cause";
 
 

@@ -4,19 +4,19 @@ import com.fasterxml.jackson.annotation.JsonRawValue;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import commons.json.deserialize.RawJsonDeserializer;
 
-public class RawBean {
+public class JsonRaw {
     private String name;
 
     @JsonRawValue
     @JsonDeserialize(using = RawJsonDeserializer.class)
     private String json;
 
-    public RawBean(String name, String s) {
+    public JsonRaw(String name, String s) {
         this.name = name;
         this.json=s;
     }
 
-    public RawBean(){}
+    public JsonRaw(){}
 
     public String getName() {
         return name;

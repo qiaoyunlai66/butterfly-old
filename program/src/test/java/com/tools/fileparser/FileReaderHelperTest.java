@@ -1,4 +1,4 @@
-package com.joe.qiao.tools.fileparser;
+package com.tools.fileparser;
 
 import com.domain.fileparser.FileReaderHelper;
 import org.junit.After;

@@ -1,7 +1,7 @@
 package com.drreports.printrequest;
 
 import com.domain.fileparser.FileReaderHelper;
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 import commons.json.JSONHelper;
 
 import java.io.IOException;
@@ -11,7 +11,7 @@ import java.io.IOException;
  * @Date 29/05/2018.
  */
 public class Test {
-    ButterflyLogger logger = ButterflyLogger.getLogger(Test.class);
+    PhLogger logger = PhLogger.getLogger(Test.class);
 
     public static void main(String[] args) {
         Test testTest = new Test();

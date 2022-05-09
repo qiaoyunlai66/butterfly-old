@@ -1,7 +1,7 @@
 package com.connectwise.xslt;
 
 import com.domain.fileparser.FileReaderHelper;
-import com.domain.logging.ButterflyLogger;
+import com.framework.logging.PhLogger;
 import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
@@ -21,7 +21,7 @@ import java.io.*;
  * @Date 02/08/2018.
  */
 public class XsltTransferConfig {
-    ButterflyLogger logger = ButterflyLogger.getLogger(XsltTransferConfig.class);
+    PhLogger logger = PhLogger.getLogger(XsltTransferConfig.class);
 
     public static void main(String[] args) {
         XsltTransferConfig testXsltTransfer = new XsltTransferConfig();

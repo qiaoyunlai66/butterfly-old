@@ -6,16 +6,17 @@ import com.connectwise.core.CwRestManufacture;
 import com.connectwise.dataintegrate.RestDataIntegratorManagement;
 import com.connectwise.global.CWRestHelper;
 import com.connectwise.global.UrlParameter;
-import com.domain.logging.ButterflyLogger;
-import com.domain.logging.LogMessage;
+import com.framework.logging.PhLogger;
+import commons.LogMessage;
 import commons.json.JSONHelper;
+import sun.rmi.runtime.Log;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>
  * @Date 03/05/2018.
  */
 public class GetCompanyManufacture implements CwRestManufacture{
-    ButterflyLogger logger = ButterflyLogger.getLogger(GetCompanyManufacture.class);
+    PhLogger logger = PhLogger.getLogger(GetCompanyManufacture.class);
 
     public static void main(String[] args) {
         GetCompanyManufacture testGetCompanyManufacture = new GetCompanyManufacture();
@@ -35,7 +36,7 @@ public class GetCompanyManufacture implements CwRestManufacture{
             restDataIntegratorManagement.sendRequest();
             logger.info("\n"+"status="+restDataIntegratorManagement.getStatus()+"\n"+"result: "+JSONHelper.toJsonJackSonWithPrettyPrint(restDataIntegratorManagement.getResult()));
         } catch (Exception e) {
-            logger.error(LogMessage.PH_APPSERVER_JOE_PROGRAM_GENERIC_ERROR,e);
+            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
         }
     }
 }

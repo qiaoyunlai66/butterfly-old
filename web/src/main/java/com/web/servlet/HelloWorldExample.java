@@ -1,4 +1,4 @@
-package com.joe.qiao.web.servlet;
+package com.web.servlet;
 
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;

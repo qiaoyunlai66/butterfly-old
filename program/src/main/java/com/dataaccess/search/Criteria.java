@@ -5,7 +5,7 @@
 
 package com.dataaccess.search;
 
-import com.domain.commons.Pair;
+import commons.Pair;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>

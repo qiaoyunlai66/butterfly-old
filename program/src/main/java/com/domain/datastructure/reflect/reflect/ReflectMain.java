@@ -1,8 +1,8 @@
 package com.domain.datastructure.reflect.reflect;
 
-import com.domain.logging.ButterflyLogger;
-import com.domain.logging.LogMessage;
 import com.domain.global.Butterfly;
+import com.framework.logging.PhLogger;
+import commons.LogMessage;
 import org.apache.commons.beanutils.PropertyUtils;
 
 /**
@@ -11,7 +11,7 @@ import org.apache.commons.beanutils.PropertyUtils;
  */
 public class ReflectMain {
     
-    private static final ButterflyLogger logger = ButterflyLogger.getLogger(ReflectMain.class);
+    private static final PhLogger logger = PhLogger.getLogger(ReflectMain.class);
     
     Butterfly butterfly;
     
@@ -38,7 +38,7 @@ public class ReflectMain {
 //            String fieldWithoutGetSet = (String) PropertyUtils.getProperty(butterfly, "fieldWithoutGetSet");
             logger.info("Butterfly Created. name = "+name+"; color = "+color +";fieldWithoutGetSet = ");
         } catch (Exception e) {
-            logger.error(LogMessage.PH_APPSERVER_JOE_PROGRAM_GENERIC_ERROR,e);
+            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
         } 
     }
 }

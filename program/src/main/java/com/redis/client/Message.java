@@ -1,4 +1,4 @@
-package com.server;
+package com.redis.client;
 
 public class Message {
 

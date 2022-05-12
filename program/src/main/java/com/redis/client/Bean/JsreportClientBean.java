@@ -1,28 +1,27 @@
-package com.server;
+package com.redis.client.Bean;
 
 import com.framework.logging.PhLogger;
+import com.redis.RedisHelper;
+import com.redis.client.RedisClient;
 import commons.LogMessage;
 import commons.json.JSONHelper;
 import commons.redis.JedisConnectionFactory;
-import org.apache.commons.lang.StringUtils;
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.exceptions.JedisConnectionException;
 
 
-import java.security.MessageDigest;
-
-
-public class JsreportServerBean implements JsreportServer {
+public class JsreportClientBean implements RedisClient {
 
     private static final String JSREPORT_STATUS = "status";
     private static final String JSREPORT_REQUEST = "request";
-    private static final String JSREPORT_CHANNEL = "jsreport_channel";
-    private static final JsreportServer JS_SERVER_BEAN = new JsreportServerBean();
+    private static final RedisClient JS_SERVER_BEAN = new JsreportClientBean();
+    public static final String JSREPORT_CHANNEL = "jsreport_channel";
+
     //private static final String COMPLETE = "complete";
 
-    private static final PhLogger logger = PhLogger.getLogger(JsreportServerBean.class);
+    private static final PhLogger logger = PhLogger.getLogger(JsreportClientBean.class);
 
-    public JsreportServerBean() {
+    public JsreportClientBean() {
     }
 
     public enum Status{
@@ -51,13 +50,11 @@ public class JsreportServerBean implements JsreportServer {
     @Override
     public String publish(String request){
 
-        Jedis redisConn = null;
+        Jedis redisConn  = JedisConnectionFactory.getInstance().jedis();
 
         try {
 
-            String hash = getHash(JSONHelper.toJackjson(request));
-
-            redisConn = JedisConnectionFactory.getInstance().jedis();
+            String hash = RedisHelper.getHash(JSONHelper.toJackjson(request));
 
             redisConn.hset(hash, JSREPORT_REQUEST, request);
             redisConn.hset(hash, JSREPORT_STATUS, Status.Start.toString());
@@ -82,24 +79,6 @@ public class JsreportServerBean implements JsreportServer {
 
     }
 
-    private String getHash(String str) throws Exception {
-
-        if (StringUtils.isBlank(str)) {
-            return null;
-        }
-        StringBuilder sb = new StringBuilder().append(str).append(new Double(Math.random()).longValue()).append(System.currentTimeMillis());
-        MessageDigest md = MessageDigest.getInstance("MD5");
-        md.update(sb.toString().getBytes());
-        byte byteData[] = md.digest();
-        StringBuilder sb1 = new StringBuilder();
-
-        for (int i = 0; i < byteData.length; i++) {
-            sb1.append(Integer.toString((byteData[i] & 0xff) + 0x100, 16).substring(1));
-        }
-
-        return sb1.toString();
-
-    }
 /**
 
     public String getStatus(String key) {
@@ -197,7 +176,7 @@ public class JsreportServerBean implements JsreportServer {
     }
 
  */
-    public static JsreportServer getJsCommunicate() {
+    public static RedisClient getJsCommunicate() {
         return JS_SERVER_BEAN;
     }
 

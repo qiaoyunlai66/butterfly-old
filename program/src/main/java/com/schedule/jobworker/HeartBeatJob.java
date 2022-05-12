@@ -1,7 +1,11 @@
 package com.schedule.jobworker;
 
 import com.framework.logging.PhLogger;
+import com.redis.RedisHelper;
+import com.redis.server.bean.JsreportServerBean;
 import com.schedule.AbstractJob;
+import com.redis.client.Bean.JsreportClientBean;
+import commons.LogMessage;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 
@@ -16,7 +20,22 @@ public class HeartBeatJob extends AbstractJob {
     @Override
     protected void processJob(JobExecutionContext ctx) throws JobExecutionException, IOException {
 
-        logger.info("heart beat here!");
+        try {
+
+            logger.debug("Starting heartbeat job ...");
+
+            if(Boolean.TRUE.equals(RedisHelper.channelHeartbeat(JsreportClientBean.JSREPORT_CHANNEL))){
+               logger.debug("channel["+ JsreportClientBean.JSREPORT_CHANNEL+"] health : OK");
+               return;
+            }
+
+            logger.info("restarting unhealthy channel["+JsreportClientBean.JSREPORT_CHANNEL+"]");
+            JsreportServerBean.getSubscriptionService().subscribe();
+            logger.info("channel["+ JsreportClientBean.JSREPORT_CHANNEL+"] started.");
+
+        } catch (Exception e) {
+           logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
+        }
 
     }
 }

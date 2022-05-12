@@ -13,7 +13,7 @@ public class ResourceTest extends TestCase {
     public static String TEST_RESOURCE_PATH="test.resource.path";
 
 
-    public void testResourceUnderProgram(){
+    public void testResource(){
         Properties prop = new Properties();
 
         try {

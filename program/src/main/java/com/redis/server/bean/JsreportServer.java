@@ -1,23 +1,23 @@
-package com.server;
+package com.redis.server.bean;
 
-import com.domain.fileparser.FileWriterHelper;
 import com.framework.logging.PhLogger;
-import commons.LogMessage;
+import com.redis.client.Bean.HeartBeatClientBean;
 import commons.redis.JedisConnectionFactory;
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisPubSub;
-import redis.clients.jedis.exceptions.JedisConnectionException;
 
 
-public class JsreportClientBean implements JsreportClient{
+public class JsreportServer {
 
-    private static final JsreportClient JS_CLIENT_BEAN = new JsreportClientBean();
+    private static final JsreportServer JSREPORT_SUBSCRIPTION_SERVER = new JsreportServer();
 
-    private static final PhLogger logger = PhLogger.getLogger(JsreportClientBean.class);
+    private static final PhLogger logger = PhLogger.getLogger(JsreportServer.class);
 
     private static final String EXPORT_RESULT_CHANNEL = "jsreport_channel";
 
-    Jedis redisConn = null;
+    private Jedis redisConn;
+
+    private JsreportServer(){}
 
     private static final JedisPubSub jedisPubSub = new JedisPubSub() {
         @Override
@@ -53,61 +53,48 @@ public class JsreportClientBean implements JsreportClient{
         @Override
         public void onMessage(String channel, String message) {
 
-           logger.info("Message received : " + message);
+           logger.debug("Message received in channel " + channel + ": " + message);
+
+           if ((channel+"_"+ HeartBeatClientBean.HEARTBEAT).equals(message)){
+               JedisConnectionFactory.getInstance().set(channel+"_"+ HeartBeatClientBean.HEARTBEAT,"true");
+           }
 
         }
     };
 
+    protected synchronized void subscribe() {
 
-
-    @Override
-    public void subscribe() {
-
-        try {
-
-            if(redisConn!=null&&redisConn.isConnected()){
-
-                logger.info("redis connection alive.");
-
-                return;
-
-            }
+        if(redisConn==null){
 
             redisConn = JedisConnectionFactory.getInstance().jedis();
 
-            redisConn.subscribe(jedisPubSub,EXPORT_RESULT_CHANNEL);
+        }
 
-        } catch (JedisConnectionException connEx) {
-            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,connEx,"Redis connection failed : "+ connEx.getMessage());
-        } catch (Exception ex) {
+        redisConn.subscribe(jedisPubSub, EXPORT_RESULT_CHANNEL);
 
-            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,ex);
+    }
 
-        } finally {
+    protected void close(){
 
-            if (redisConn != null) {
-                redisConn.close();
-            }
+        if (jedisPubSub.isSubscribed()) {
+            jedisPubSub.unsubscribe();
+        }
 
+        if(redisConn!=null) {
+            redisConn.close();
+            redisConn = null;
         }
 
     }
 
-    @Override
-    public boolean alive(){
-        return redisConn!=null&&redisConn.isConnected();
+    protected boolean isSubscribed(){
+
+       return jedisPubSub.isSubscribed();
+
     }
 
-    @Override
-    public void disconnect() {
-        if(redisConn!=null){
-            redisConn.disconnect();
-        }
+    protected static JsreportServer getJsCommunicate() {
+        return JSREPORT_SUBSCRIPTION_SERVER;
     }
-
-    public static JsreportClient getJsCommunicate() {
-        return JS_CLIENT_BEAN;
-    }
-
 
 }

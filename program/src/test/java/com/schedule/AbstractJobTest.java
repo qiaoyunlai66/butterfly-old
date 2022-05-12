@@ -1,6 +1,7 @@
-package com.schedule.jobworker;
+package com.schedule;
 
 import com.framework.logging.PhLogger;
+import com.schedule.jobworker.HeartBeatJob;
 import commons.LogMessage;
 import junit.framework.TestCase;
 import org.quartz.JobDetail;
@@ -8,22 +9,27 @@ import org.quartz.Scheduler;
 import org.quartz.SchedulerException;
 import org.quartz.Trigger;
 import org.quartz.impl.StdSchedulerFactory;
-import static org.quartz.JobBuilder.*;
-import static org.quartz.TriggerBuilder.*;
-import static org.quartz.SimpleScheduleBuilder.*;
 
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.Properties;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
+import static org.quartz.JobBuilder.newJob;
+import static org.quartz.SimpleScheduleBuilder.simpleSchedule;
+import static org.quartz.TriggerBuilder.newTrigger;
 
+/**
+ * @author Joe Qiao<qiaoyunlai66@gmail.com>
+ * @Date 2022/5/8
+ */
 public class AbstractJobTest extends TestCase {
 
     private final static PhLogger logger = PhLogger.getLogger(AbstractJobTest.class);
-    private Executor executer = Executors.newWorkStealingPool();
 
-    public void testScheduleJob() {
-
+    public void testAbstractJob(){
+        Executor executer = Executors.newWorkStealingPool();
         try {
             // Grab the Scheduler instance from the Factory
             Scheduler scheduler = StdSchedulerFactory.getDefaultScheduler();
@@ -69,14 +75,7 @@ public class AbstractJobTest extends TestCase {
         } catch (SchedulerException se) {
             logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,se);
         }
-
     }
 
-    public void testTriggerXML(){
-
-        Properties prop = new Properties();
-      //  prop.load(this.getClass().getClassLoader());
-
-    }
 
 }

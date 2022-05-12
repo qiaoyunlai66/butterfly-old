@@ -33,7 +33,6 @@ public class FileReaderHelperTest {
             e.printStackTrace();
         }
         System.out.println(fileContent);
-       // assertNotNull(fileContent);
     }
 
     @Test

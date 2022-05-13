@@ -13,7 +13,7 @@ import java.security.MessageDigest;
 public class RedisHelper {
     private final static PhLogger logger = PhLogger.getLogger(RedisHelper.class);
 
-    public static Boolean channelHeartbeat(String channel) throws Exception {
+    public static Boolean channelHeartbeat(String channel){
 
        return HeartBeatClientBean.getJsCommunicate().publish(channel);
 

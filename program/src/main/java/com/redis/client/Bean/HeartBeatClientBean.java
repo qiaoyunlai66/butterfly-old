@@ -60,7 +60,7 @@ public class HeartBeatClientBean<R extends Boolean> implements RedisClient<R> {
 
     }
 
-    public static RedisClient<Boolean> getJsCommunicate() throws Exception {
+    public static RedisClient<Boolean> getJsCommunicate() {
 
         return HEART_BEAT_SERVER_BEAN;
 

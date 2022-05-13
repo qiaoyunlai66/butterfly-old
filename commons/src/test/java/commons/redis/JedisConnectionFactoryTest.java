@@ -1,12 +1,22 @@
 package commons.redis;
 
+import com.framework.logging.PhLogger;
+import commons.LogMessage;
 import junit.framework.TestCase;
 
 public class JedisConnectionFactoryTest extends TestCase {
 
+    private final static PhLogger logger = PhLogger.getLogger(JedisConnectionFactoryTest.class);
+
     public void testGetInstance() {
 
-        JedisConnectionFactory.getInstance().jedis().set("test","qiao");
+        try {
+            JedisConnectionFactory.getInstance().jedis().set("test", "qiao");
+        }catch (Exception e){
+
+            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
+
+        }
 
     }
 

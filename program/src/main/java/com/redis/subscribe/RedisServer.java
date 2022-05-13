@@ -1,4 +1,4 @@
-package com.redis.server;
+package com.redis.subscribe;
 
 public interface RedisServer {
 

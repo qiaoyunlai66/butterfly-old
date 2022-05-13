@@ -2,7 +2,7 @@ package com.schedule.jobworker;
 
 import com.framework.logging.PhLogger;
 import com.redis.RedisHelper;
-import com.redis.server.bean.JsreportServerBean;
+import com.redis.subscribe.SubscribeManagerHelper;
 import com.schedule.AbstractJob;
 import com.redis.client.Bean.JsreportClientBean;
 import commons.LogMessage;
@@ -29,9 +29,9 @@ public class HeartBeatJob extends AbstractJob {
                return;
             }
 
-            logger.info("restarting unhealthy channel["+JsreportClientBean.JSREPORT_CHANNEL+"]");
-            JsreportServerBean.getSubscriptionService().subscribe();
-            logger.info("channel["+ JsreportClientBean.JSREPORT_CHANNEL+"] started.");
+            logger.info("restarting unhealthy channel ["+JsreportClientBean.JSREPORT_CHANNEL+"]");
+            SubscribeManagerHelper.getSubscribeManager(SubscribeManagerHelper.Channel.JSREPORT).subscribe();
+            logger.info("channel ["+ JsreportClientBean.JSREPORT_CHANNEL+"] started.");
 
         } catch (Exception e) {
            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);

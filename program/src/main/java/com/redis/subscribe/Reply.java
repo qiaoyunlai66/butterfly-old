@@ -1,4 +1,4 @@
-package com.redis.server.bean;
+package com.redis.subscribe;
 
 import com.framework.logging.PhLogger;
 

@@ -1,9 +1,11 @@
 package commons.json;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.type.CollectionLikeType;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import org.apache.commons.lang.StringUtils;
@@ -43,7 +45,7 @@ public class JSONHelper {
      * @return
      * @throws IOException
      */
-    public static String toJsonJackSonWithPrettyPrint(Object obj) throws Exception{
+    public static String toJsonJackSonWithPrettyPrint(Object obj) throws IOException{
         if(obj == null){
             return null;
         }
@@ -70,7 +72,7 @@ public class JSONHelper {
         if(StringUtils.isEmpty(json)){
             return null;
         }
-       return toJsonJackSonWithPrettyPrint(fromJsonJackSon(json,Object.class));
+       return toJsonJackSonWithPrettyPrint(fromJackJson(json,Object.class));
     }
 
     /**
@@ -81,31 +83,31 @@ public class JSONHelper {
      * @return
      * @throws IOException
      */
-    public static <T> T fromJsonJackSon(String json, Class<T> clazz) throws IOException {
+    public static <T> T fromJackJson(String json, Class<T> clazz) throws IOException {
         ObjectMapper mapper=new ObjectMapper();
         /**
          * Ignore unknow properties when deserialize json to object
          */
         mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
+        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
         return mapper.readValue(json,clazz);
     }
 
     /**
-     * API JACKSON for m
-     * @param json
-     * @param clazz
-     * @param <T>
-     * @return
-     * @throws IOException
+     * Using API JACKSON which support annotation
+     * @param json clazz
+     * @return list of object for json
+     * @throws Exception
      */
-    public static <T> T fromJsonJackSon2(String json, Class<T> clazz) throws IOException {
-        ObjectMapper mapper=new ObjectMapper();
-        /**
-         * Ignore unknow properties when deserialize json to object
-         */
-        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
-        return mapper.readValue(json,clazz);
+    public static <T> List<T> fromJackJsonList(String json,Class<T> clazz) throws IOException {
+        ObjectMapper objectMapper = new ObjectMapper();
+        objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
+        objectMapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+        CollectionLikeType collectionLikeType = objectMapper.getTypeFactory().constructCollectionType(
+                List.class, clazz);
+        return  objectMapper.readValue(json,collectionLikeType);
     }
+
 
     /**
      * API JACKSON serialize object to json support interface

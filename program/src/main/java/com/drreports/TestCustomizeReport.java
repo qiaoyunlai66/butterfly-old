@@ -34,7 +34,7 @@ public class TestCustomizeReport {
         String json = "";
         try {
             json = JSONHelper.toJackjson(customizeReportRequest);
-            CustomizeReportRequest cr = JSONHelper.fromJsonJackSon(json,CustomizeReportRequest.class);
+            CustomizeReportRequest cr = JSONHelper.fromJackJson(json,CustomizeReportRequest.class);
             logger.info(JSONHelper.toJsonJackSonWithPrettyPrint(cr));
         } catch (Exception e) {
             e.printStackTrace();

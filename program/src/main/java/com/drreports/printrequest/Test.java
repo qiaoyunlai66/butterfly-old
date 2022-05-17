@@ -21,7 +21,7 @@ public class Test {
     void test() {
         try {
 //            PrintRequest printRequest = JSONHelper.fromJsonForBoj(FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/customize-report/printrequest/allincidents/request.json"),PrintRequest.class);
-            PrintRequest printRequest = JSONHelper.fromJsonJackSon(FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/customize-report/printrequest/allincidents/request.json"),PrintRequest.class);
+            PrintRequest printRequest = JSONHelper.fromJackJson(FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/customize-report/printrequest/allincidents/request.json"),PrintRequest.class);
             System.out.println("success");
         } catch (IOException e) {
             e.printStackTrace();

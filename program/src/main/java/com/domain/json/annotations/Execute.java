@@ -34,7 +34,7 @@ public class Execute {
         Car car = new Car();
         car.setSeatingCapacity(10);
         try {
-            Vehicle c1 = JSONHelper.fromJsonJackSon("{\"class\":\"Car\",\"ignoreV2\":\"V2\",\"seatingCapacity\":\"10\",\"topSpeed\":0.0}",Car.class);
+            Vehicle c1 = JSONHelper.fromJackJson("{\"class\":\"Car\",\"ignoreV2\":\"V2\",\"seatingCapacity\":\"10\",\"topSpeed\":0.0}",Car.class);
             System.out.println(c1.getIgnoreV2());
             System.out.println(JSONHelper.toJackjson(car));
         } catch (Exception e) {
@@ -50,7 +50,7 @@ public class Execute {
         car.setSeatingCapacity(10);
         try {
             //test no exist
-            Vehicle c1 = JSONHelper.fromJsonJackSon("{\"class\":\"Car\",\"test\":\"test\",\"ignoreV2\":\"V2\",\"seatingCapacity\":\"10\",\"topSpeed\":0.0}",Car.class);
+            Vehicle c1 = JSONHelper.fromJackJson("{\"class\":\"Car\",\"test\":\"test\",\"ignoreV2\":\"V2\",\"seatingCapacity\":\"10\",\"topSpeed\":0.0}",Car.class);
             System.out.println(c1.getIgnoreV2());
             System.out.println(JSONHelper.toJackjson(car));
         } catch (Exception e) {
@@ -77,7 +77,7 @@ public class Execute {
             System.out.println("to Json... ");
             // FileWriterHelper.writeToPath("/Users/qiaoyunlai/opt/test/tojson.json",jsonDataString);
             System.out.println(jsonDataString);
-            Fleet deserializedFleet = JSONHelper.fromJsonJackSon(jsonDataString, Fleet.class);
+            Fleet deserializedFleet = JSONHelper.fromJackJson(jsonDataString, Fleet.class);
             System.out.println("from Json: ");
             System.out.println(JSONHelper.toJackjson(deserializedFleet));
             System.out.println("success");
@@ -111,7 +111,7 @@ public class Execute {
             System.out.println("to Json... ");
             // FileWriterHelper.writeToPath("/Users/qiaoyunlai/opt/test/tojson.json",jsonDataString);
             System.out.println(jsonDataString);
-            Fleet deserializedFleet = JSONHelper.fromJsonJackSon(jsonDataString, Fleet.class);
+            Fleet deserializedFleet = JSONHelper.fromJackJson(jsonDataString, Fleet.class);
             System.out.println("from Json: ");
             System.out.println(JSONHelper.toJackjson(deserializedFleet));
             System.out.println("success");

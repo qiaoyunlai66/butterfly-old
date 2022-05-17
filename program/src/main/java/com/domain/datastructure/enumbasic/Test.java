@@ -12,7 +12,7 @@ public class Test {
             Chart bar = Chart.BAR;
             bar.setI(2);
             System.out.println(JSONHelper.toJackjson(Chart.BAR));
-            Chart c = JSONHelper.fromJsonJackSon("\"PIE\"",Chart.class);
+            Chart c = JSONHelper.fromJackJson("\"PIE\"",Chart.class);
             System.out.println("dd");
         } catch (Exception e) {
             e.printStackTrace();

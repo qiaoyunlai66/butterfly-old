@@ -2,13 +2,13 @@ package com.domain.bean;
 
 import com.fasterxml.jackson.annotation.JsonRawValue;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import commons.json.deserialize.RawJsonDeserializer;
+import commons.json.deserialize.JsonRawDeserializer;
 
 public class JsonRaw {
     private String name;
 
     @JsonRawValue
-    @JsonDeserialize(using = RawJsonDeserializer.class)
+    @JsonDeserialize(using = JsonRawDeserializer.class)
     private String json;
 
     public JsonRaw(String name, String s) {

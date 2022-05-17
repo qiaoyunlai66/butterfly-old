@@ -24,7 +24,7 @@ public class JsonRawTest extends TestCase {
         String rawBean = "{\"name\":\"My bean\",\"json\":{\"attr\":false}}";
 
         try {
-            JsonRaw result = JSONHelper.fromJsonJackSon(rawBean, JsonRaw.class);
+            JsonRaw result = JSONHelper.fromJackJson(rawBean, JsonRaw.class);
             System.out.println("ok");
         } catch (Exception e) {
             e.printStackTrace();

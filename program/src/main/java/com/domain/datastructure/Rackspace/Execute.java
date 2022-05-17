@@ -24,7 +24,7 @@ public class Execute {
         try {
             String mapjson = JSONHelper.toJsonJackSonWithPrettyPrint(map);
             System.out.println(mapjson);
-            Map<String,String> map1 = JSONHelper.fromJsonJackSon(mapjson,HashMap.class);
+            Map<String,String> map1 = JSONHelper.fromJackJson(mapjson,HashMap.class);
             System.out.println("ee");
         } catch (Exception e) {
             e.printStackTrace();

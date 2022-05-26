@@ -495,7 +495,7 @@ public enum LogMessage {
     PH_APPSERVER_GENERIC_ERROR("Unknown Error"),
     PH_APPSERVER_GENERIC_WARN("Generic Warn"),
     PH_APPSERVER_GENERIC_INFO("Generic Info"),
-
+    PH_APPSERVER_GENERIC_DEBUG("Generic Debug"),
     /**
      *  PDF customize error record
      *  @Author Joe Qiao

@@ -1,0 +1,135 @@
+#! /bin/bash
+
+PH_USER=joeqiao
+PH_GROUP=admin
+
+function make_config_file
+{
+local port=$1
+if [  -e  "$REDIS_CONF_PATH/cluster-${port}.conf" ]; then
+  rm -f "$REDIS_CONF_PATH/cluster-${port}.conf"
+fi
+if [  ! -e  "$REDIS_CONF_PATH/${port}.conf" ]; then
+  cp /Users/joeqiao/projects/butterfly/resources/config/redis/conf.tmpl $REDIS_CONF_PATH/${port}.conf
+  ## Linux:sed -i s#::PORT::#$port#g $REDIS_CONF_PATH/${port}.conf
+  ## Linux:sed -i s#::REDIS_CONF_PATH::#$REDIS_CONF_PATH#g $REDIS_CONF_PATH/${port}.conf
+  ## Linux:sed -i s#::REDIS_LOG_PATH::#$REDIS_LOG_PATH#g $REDIS_CONF_PATH/${port}.conf
+  ## Linux:sed -i s#::AUTH::#$AUTHESCAPED#g $REDIS_CONF_PATH/${port}.conf
+  sed -i "" s#::PORT::#$port#g $REDIS_CONF_PATH/${port}.conf
+  sed -i "" s#::REDIS_CONF_PATH::#$REDIS_CONF_PATH#g $REDIS_CONF_PATH/${port}.conf
+  sed -i ""  s#::REDIS_LOG_PATH::#$REDIS_LOG_PATH#g $REDIS_CONF_PATH/${port}.conf
+  sed -i "" s#::AUTH::#$AUTHESCAPED#g $REDIS_CONF_PATH/${port}.conf
+  chown $PH_USER:$PH_GROUP "$REDIS_CONF_PATH/${port}.conf"
+fi
+
+}
+
+
+function start
+{
+if [ -n "$(ps aux | grep 'redis-server' | grep -v grep)" ]; then
+  echo "Redis Service already running"
+  return 0
+fi
+if [ ! -d "$REDIS_CONF_PATH" ]; then
+   mkdir -p $REDIS_CONF_PATH
+   chown -R $PH_GROUP:$PH_USER $REDIS_PATH
+fi
+
+if [ ! -d "$REDIS_LOG_PATH" ]; then
+   mkdir -p $REDIS_LOG_PATH
+   chown -R $PH_GROUP:$PH_USER $REDIS_PATH
+fi
+
+
+## For the testing to continue just gave ipv4 now, While I am still working on including logic for ipv6 also.
+#HOST_NAME=$(hostname -i)
+for port in ${PORTS[*]}
+do
+
+  make_config_file $port
+
+ if [ "$port" == 6666 ]; then
+
+         su -l $PH_USER -c "${REDIS_BIN_PATH}/redis-server $REDIS_CONF_PATH/${port}.conf"
+
+ else
+         su -l $PH_USER -c "${REDIS_BIN_PATH}/redis-server >> $REDIS_LOG_PATH/redis.log &"
+ fi
+
+
+done
+}
+
+
+function stop
+{
+for port in ${PORTS[*]}
+do
+ #LINUX: PID=$(fuser $port/tcp)
+ PID=$(lsof -t -i:$port)
+ if [ -z "$PID" ]; then
+   echo "$port not running"
+ else
+   kill -5 $PID
+ fi
+done
+}
+
+function status
+{
+
+  for port in ${PORTS[*]}
+  do
+    ps -ef|grep -i redis|grep -i $port
+  done
+
+
+}
+
+function restart
+{
+
+  stop
+  start
+
+}
+
+function clean
+{
+
+for port in ${PORTS[*]}
+do
+
+su -l $PH_USER -c "/usr/local/bin/redis-cli -p $port -a $AUTHESCAPED flushall"
+#su -l $PH_USER -c "/usr/local/bin/redis-cli -p $port CLUSTER RESET"
+done
+
+}
+
+function login
+{
+  redis-cli -p 6666 -a 'redis'
+}
+
+REDIS_PATH='/usr/local/opt/redis'
+REDIS_CONF_PATH=${REDIS_PATH}/conf
+REDIS_BIN_PATH=${REDIS_PATH}/bin
+REDIS_LOG_PATH=${REDIS_PATH}/log
+PORTS=(6666
+6379)
+AUTH='redis'
+AUTHESCAPED=$(echo -n $AUTH | sed -e 's/\&/\\&/g')
+#HOST_NAME=$(echo $(hostname -i))
+#ROLE=$(grep -i role '/opt/phoenix/config/phoenix_config.txt' |awk -F'=' '{print $2}')
+
+if [ $# -le 0 ]; then
+
+ echo "Usage: $0 <start|stop|status|restart|clean|login>"
+ exit 5
+
+fi
+
+eval $1
+
+

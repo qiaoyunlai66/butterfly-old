@@ -21,11 +21,6 @@
                     <value>ketchup,mayo</value>
                 </entry>
             </job-data-map>
-
-<!--            <volatility>false</volatility>-->
-<!--            <durability>true</durability>-->
-<!--            <recover>false</recover>-->
-
         </job>
         <trigger>
             <simple>
@@ -35,6 +30,25 @@
                 <job-group>Default_JOB_Group</job-group>
                 <repeat-count>500000000</repeat-count>
                 <repeat-interval>5000</repeat-interval>
+            </simple>
+        </trigger>
+    </schedule>
+
+    <schedule>
+        <job>
+            <name>Publish</name>
+            <group>Default_JOB_Group</group>
+            <description>Publish to redis</description>
+            <job-class>com.schedule.jobworker.PublishJob</job-class>
+        </job>
+        <trigger>
+            <simple>
+                <name>Publish_Trigger</name>
+                <group>Default_TRIGGER_Group</group>
+                <job-name>Publish</job-name>
+                <job-group>Default_JOB_Group</job-group>
+                <repeat-count>500000000</repeat-count>
+                <repeat-interval>10000</repeat-interval>
             </simple>
         </trigger>
     </schedule>

@@ -96,6 +96,7 @@ public class JSONHelper {
     /**
      * Using API JACKSON which support annotation
      * @param json clazz
+     * @param clazz
      * @return list of object for json
      * @throws Exception
      */

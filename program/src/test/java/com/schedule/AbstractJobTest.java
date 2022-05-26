@@ -29,12 +29,15 @@ public class AbstractJobTest extends TestCase {
     private final static PhLogger logger = PhLogger.getLogger(AbstractJobTest.class);
 
     public void testAbstractJob(){
+      // dotest();
+    }
+
+    private void dotest() {
         Executor executer = Executors.newWorkStealingPool();
         try {
             // Grab the Scheduler instance from the Factory
             Scheduler scheduler = StdSchedulerFactory.getDefaultScheduler();
 
-            logger.info("Stating!");
             scheduler.start();
 
             executer.execute(()->{

@@ -1,10 +1,10 @@
-package com.redis.client.Bean;
+package com.redis.publish.publisher;
 
 import com.framework.logging.PhLogger;
-import com.redis.client.RedisClient;
+import com.redis.RedisHelper.*;
+import com.redis.publish.Publisher;
 import commons.LogMessage;
 import commons.redis.JedisConnectionFactory;
-import org.apache.commons.lang.StringUtils;
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.exceptions.JedisConnectionException;
 
@@ -12,20 +12,20 @@ import redis.clients.jedis.exceptions.JedisConnectionException;
  * @author Joe Qiao<qiaoyunlai66@gmail.com>
  * @Date 2022/5/10
  */
-public class HeartBeatClientBean<R extends Boolean> implements RedisClient<R> {
-    private final static PhLogger logger = PhLogger.getLogger(HeartBeatClientBean.class);
-
-    private static final HeartBeatClientBean<Boolean> HEART_BEAT_SERVER_BEAN = new HeartBeatClientBean();
+public class HeartBeatPublisher<R extends Boolean> implements Publisher<R> {
+    private final static PhLogger logger = PhLogger.getLogger(HeartBeatPublisher.class);
 
     public static String HEARTBEAT = "heartbeat";
-    private static String ALIVE = "alive";
+    private Channel channel;
 
-    private HeartBeatClientBean(){}
+    public HeartBeatPublisher(Channel channel) {
+        this.channel = channel;
+    }
 
     @Override
-    public synchronized R publish(String channel) {
+    public synchronized R publish() {
 
-        if(StringUtils.isBlank(channel)){
+        if(channel==null){
             return (R) Boolean.FALSE;
         }
 
@@ -37,7 +37,7 @@ public class HeartBeatClientBean<R extends Boolean> implements RedisClient<R> {
 
             redisConn.del(key);
 
-            redisConn.publish(channel, key);
+            redisConn.publish(channel.getChannel(), key);
 
             Thread.sleep(3000);
 
@@ -59,12 +59,5 @@ public class HeartBeatClientBean<R extends Boolean> implements RedisClient<R> {
         return (R) Boolean.FALSE;
 
     }
-
-    public static RedisClient<Boolean> getJsCommunicate() {
-
-        return HEART_BEAT_SERVER_BEAN;
-
-    }
-
 
 }

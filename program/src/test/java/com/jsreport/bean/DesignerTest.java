@@ -27,10 +27,7 @@ public class DesignerTest extends TestCase {
     private void doTest() throws Exception {
 
         String json = FileReaderHelper.parseFile("/Users/joeqiao/projects/butterfly/program/src/test/resources/com/jsreport/jsreport_bundle_router_health_design.json");
-
-        Designer designer = JSONHelper.fromJackJson(json,Designer.class);
-
-        logger.debug(JSONHelper.toJsonJackSonWithPrettyPrint(designer.getProperties()));
+        assertNotNull(JSONHelper.fromJackJson(json,Designer.class));
 
     }
 

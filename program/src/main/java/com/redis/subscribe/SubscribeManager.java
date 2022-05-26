@@ -1,8 +1,9 @@
 package com.redis.subscribe;
 
 import com.framework.logging.PhLogger;
-import com.redis.RedisHelper;
-import com.redis.client.Bean.HeartBeatClientBean;
+import com.redis.RedisHelper.*;
+import com.redis.publish.Publishers;
+import com.redis.publish.publisher.HeartBeatPublisher;
 import commons.LogMessage;
 import commons.redis.JedisConnectionFactory;
 import org.apache.commons.lang.StringUtils;
@@ -26,11 +27,11 @@ public class SubscribeManager {
     private SubscribeServer server;
     private Map<String, Task> remainingTasks;
     private Task runningTask;
-    private String channel;
+    private Channel channel;
 
-    protected SubscribeManager(String channel) {
+    protected SubscribeManager(Channel channel) {
         this.channel=channel;
-        server = new SubscribeServer(channel);
+        server = new SubscribeServer(channel.getChannel());
         executor = Executors.newSingleThreadExecutor();
         remainingTasks = new HashMap<>();
     }
@@ -41,7 +42,7 @@ public class SubscribeManager {
 
             if(server.isSubscribed()){
 
-                if(RedisHelper.channelHeartbeat(channel)){
+                if(Publishers.newHeartBeatPublisher(channel).publish()){
                     return;
                 }
 
@@ -94,10 +95,9 @@ public class SubscribeManager {
 
         String threadName = "Task_" + String.valueOf(System.currentTimeMillis()) + "_" + new Random().nextInt();
 
-        Future<Reply> feature = executor.submit(new SubscriptionCallable(this, threadName,server));
+        Future<Reply> feature = executor.submit(new SubscriptionTask(this, threadName,server));
 
         remainingTasks.put(threadName, new Task(feature, threadName));
-
 
     }
 
@@ -135,19 +135,19 @@ public class SubscribeManager {
 
 }
 
-class SubscriptionCallable implements Callable {
+class SubscriptionTask implements Callable {
 
-    private final static PhLogger logger = PhLogger.getLogger(SubscriptionCallable.class);
+    private PhLogger logger = PhLogger.getLogger(SubscriptionTask.class);
 
-    SubscribeManager singleThreadExecutorTest;
+    SubscribeManager subscribeManager;
     SubscribeServer server;
     String name;
 
-    public SubscriptionCallable(SubscribeManager singleThreadExecutorTest, String name, SubscribeServer server) throws Exception {
-        if(singleThreadExecutorTest==null|| StringUtils.isBlank(name)){
+    public SubscriptionTask(SubscribeManager subscribeManager, String name, SubscribeServer server) throws Exception {
+        if(subscribeManager ==null|| StringUtils.isBlank(name)){
             throw new Exception("Invalid parameter.");
         }
-        this.singleThreadExecutorTest = singleThreadExecutorTest;
+        this.subscribeManager = subscribeManager;
         this.name = name;
         this.server = server;
     }
@@ -158,7 +158,7 @@ class SubscriptionCallable implements Callable {
         Thread thread = Thread.currentThread();
         try {
             thread.setName(name);
-            singleThreadExecutorTest.notifyStart(thread);
+            subscribeManager.notifyStart(thread);
 
             server.subscribe();
 
@@ -178,7 +178,7 @@ class SubscriptionCallable implements Callable {
             return new Reply(Reply.Status.ERROR,msg) ;
 
         }finally {
-            singleThreadExecutorTest.notifyEnd(thread);
+            subscribeManager.notifyEnd(thread);
         }
     }
 
@@ -234,8 +234,8 @@ class SubscribeServer {
 
             logger.debug("Message received in channel " + channel + ": " + message);
 
-            if ((channel+"_"+ HeartBeatClientBean.HEARTBEAT).equals(message)){
-                JedisConnectionFactory.getInstance().jedis().set(channel+"_"+ HeartBeatClientBean.HEARTBEAT,"true");
+            if ((channel+"_"+ HeartBeatPublisher.HEARTBEAT).equals(message)){
+                JedisConnectionFactory.getInstance().jedis().set(channel+"_"+ HeartBeatPublisher.HEARTBEAT,"true");
             }
 
         }

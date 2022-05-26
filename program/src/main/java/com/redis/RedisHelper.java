@@ -1,7 +1,8 @@
 package com.redis;
 
 import com.framework.logging.PhLogger;
-import com.redis.client.Bean.HeartBeatClientBean;
+import com.redis.publish.Publishers;
+import com.redis.publish.publisher.HeartBeatPublisher;
 import org.apache.commons.lang.StringUtils;
 
 import java.security.MessageDigest;
@@ -13,10 +14,19 @@ import java.security.MessageDigest;
 public class RedisHelper {
     private final static PhLogger logger = PhLogger.getLogger(RedisHelper.class);
 
-    public static Boolean channelHeartbeat(String channel){
+    public enum Channel{
+        JSREPORT_RESULT_CHANNEL("jsreport_result_channel"),
+        JSREPORT_CHANNEL("jsreport_channel");
 
-       return HeartBeatClientBean.getJsCommunicate().publish(channel);
+        private String channel;
 
+        Channel(String channel) {
+            this.channel = channel;
+        }
+
+        public String getChannel() {
+            return channel;
+        }
     }
 
     public static String getHash(String str) throws Exception {

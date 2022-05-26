@@ -1,0 +1,10 @@
+port ::PORT::
+daemonize yes
+protected-mode no
+maxmemory 2147483648
+maxmemory-policy allkeys-lru
+logfile ::REDIS_LOG_PATH::/::PORT::.log
+appendonly no
+save ""
+notify-keyspace-events K$
+requirepass ::AUTH::

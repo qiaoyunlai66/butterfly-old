@@ -2,9 +2,7 @@ package com.framework.logging;
 
 import commons.Pair;
 import commons.LogMessage;
-import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
-import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.logging.Level;
@@ -45,17 +43,17 @@ public class PhLogger {
 
     private Class clazz;
 
+    StackTraceElement[] driver;
 
-    /**
     @Deprecated
     private PhLogger(String name) {
         logger = org.apache.log4j.Logger.getLogger(name);
         sysLogger = Logger.getLogger(name);
     }
-    */
 
     private PhLogger(Class clazz) {
         this.clazz=clazz;
+        driver = new Throwable().getStackTrace();
         logger = org.apache.log4j.Logger.getLogger(clazz);
         sysLogger = Logger.getLogger(clazz.getSimpleName());
     }
@@ -79,8 +77,9 @@ public class PhLogger {
     	return logger.isTraceEnabled();
     }
     
-    public void debug(Object msg) {
+    public void debug(Object obj) {
         if (logger.isDebugEnabled()) {
+            String msg = getMessage(LogMessage.PH_APPSERVER_GENERIC_DEBUG, obj==null?"":obj.toString(),getParameters());
             logger.debug(msg);
         }
     }
@@ -105,11 +104,11 @@ public class PhLogger {
 
     public void info(String message) {
         if (logger.isInfoEnabled()) {
-            String msg = getMessage(LogMessage.PH_APPSERVER_GENERIC_INFO, message);
+            String msg = getMessage(LogMessage.PH_APPSERVER_GENERIC_INFO, message,getParameters());
             logger.info(msg);
         }
     }
-    
+
     public void info(LogMessage id, Pair<String, String> ... params) {
         if (logger.isInfoEnabled()) {
             String msg = getMessage(id, null, params);
@@ -124,6 +123,19 @@ public class PhLogger {
 
             logger.info(msg);
         }
+    }
+
+    private Pair<String,String>[] getParameters(){
+
+        int i = 0;
+        StackTraceElement[] stackTraceElements = new Throwable().getStackTrace();
+        Pair<String,String>[] logParams = new Pair[3];
+
+        logParams[i++] =  new Pair<String, String>("className", stackTraceElements[2].getClassName());
+        logParams[i++] =  new Pair<String, String>("methodName", stackTraceElements[2].getMethodName());
+        logParams[i++] =  new Pair<String, String>("lineNumber", String.valueOf(stackTraceElements[2].getLineNumber()));
+        return logParams;
+
     }
 
     public void warn(LogMessage id, Pair<String, String> ... params) {
@@ -154,7 +166,7 @@ public class PhLogger {
         logger.error(msg);
     }
 
-    public void error(LogMessage id, String rawMsg, StackTraceElement[] stackTraceElements, Pair<String, String> ... params) {
+    public void error(LogMessage id, String rawMsg, Object[] stackTraceElements, Pair<String, String> ... params) {
         String msg = getMessage(id, rawMsg, stackTraceElements , params);
 
         logger.error(msg);
@@ -172,11 +184,11 @@ public class PhLogger {
 
     public void error(LogMessage id, Throwable throwable,String rawMsg, Pair<String, String> ... params) {
 
-        StackTraceElement[] stackTrace = getStackTraceElement(throwable);
+        Object[] stackTrace = getStackTraceElement(throwable);
 
-        String className = stackTrace[0].getClassName();
-        String methodName = stackTrace[0].getMethodName();
-        int lineNumber = stackTrace[0].getLineNumber();
+        String className = ((StackTraceElement)stackTrace[0]).getClassName();
+        String methodName = ((StackTraceElement)stackTrace[0]).getMethodName();
+        int lineNumber = ((StackTraceElement)stackTrace[0]).getLineNumber();
 
         Pair<String,String>[] logParams = new Pair[4 + (params!=null?params.length:0)];
 
@@ -193,15 +205,15 @@ public class PhLogger {
         logParams[i++] =  new Pair<String, String>("className", className);
         logParams[i++] =  new Pair<String, String>("methodName", methodName);
         logParams[i++] =  new Pair<String, String>("lineNumber", String.valueOf(lineNumber));
-        logParams[i++] =  new Pair<String, String>("errReason", throwable.getMessage());
+        logParams[i++] =  new Pair<String, String>("errReason", throwable.toString());
 
         error(id,rawMsg,stackTrace,logParams);
 
     }
 
-    private StackTraceElement[] getStackTraceElement(Throwable throwable){
+    private Object[] getStackTraceElement(Throwable throwable){
 
-        List<StackTraceElement> stackTraceList = new ArrayList();
+        List<Object> stackTraceList = new ArrayList();
 
         for(StackTraceElement stackTraceElement:throwable.getStackTrace()){
 
@@ -212,17 +224,26 @@ public class PhLogger {
             }
 
             if(stackTraceElement.getClassName().startsWith("com.")){
-                stackTraceList.add(stackTraceElement);
+
+                 stackTraceList.add(stackTraceElement);
+
             }
 
+        }
+        if(driver!=null){
+            stackTraceList.add("\n Driver stacktrace: \n");
+            for (StackTraceElement stackTraceElement : driver) {
 
+                if (stackTraceElement.getClassName().startsWith("com.")) {
+
+                    stackTraceList.add(stackTraceElement);
+
+                }
+
+            }
         }
 
-        if(CollectionUtils.isEmpty(stackTraceList)){
-            stackTraceList.add(throwable.getStackTrace()[0]);
-        }
-
-        return stackTraceList.toArray(new StackTraceElement[stackTraceList.size()]);
+        return stackTraceList.toArray(new Object[stackTraceList.size()]);
 
     }
 
@@ -239,14 +260,14 @@ public class PhLogger {
     }
 
     private String getMessage(LogMessage id,String rawMsg, Pair<String, String> ... params) {
-        return formLogMessage(id,rawMsg, null, params);
+        return formLogMessage(id,rawMsg , (Object[]) null, params);
     }
 
-    private String getMessage(LogMessage id,String rawMsg,StackTraceElement[] stackTraceElements , Pair<String, String> ... params) {
+    private String getMessage(LogMessage id,String rawMsg,Object[] stackTraceElements , Pair<String, String> ... params) {
         return formLogMessage(id,rawMsg, stackTraceElements, params);
     }
     
-    public static String formLogMessage(LogMessage id, String rawMsg,StackTraceElement[] stackTraceElements ,Pair<String, String> ... params) {
+    public static String formLogMessage(LogMessage id, String rawMsg, Object[] stackTraceElements ,Pair<String, String>[] params) {
         Map<String, String> map = new HashMap<String, String>();
         if (params != null) {
             for (Pair<String, String> pair : params) {
@@ -257,7 +278,7 @@ public class PhLogger {
     }
 
 
-    public static String formLogMessage(LogMessage id, String rawMsg, Map<String, String> paramMap,StackTraceElement[] stackTraceElements) {
+    public static String formLogMessage(LogMessage id, String rawMsg, Map<String, String> paramMap,Object[] stackTraceElements) {
 
         StringBuilder paramStr = new StringBuilder();
 
@@ -282,10 +303,10 @@ public class PhLogger {
         paramStr.append(",[LogDetail]=" + rawMsg);
 
 
-        if(stackTraceElements!=null){
-            for(StackTraceElement stackTrace:stackTraceElements){
+        if(stackTraceElements!=null&&stackTraceElements.length>1){
+            for(int i=1;i<stackTraceElements.length;i++){
                 paramStr.append(System.lineSeparator());
-                paramStr.append("\t" + stackTrace.toString());
+                paramStr.append("\t" + stackTraceElements[i].toString());
             }
         }
 

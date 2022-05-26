@@ -1,8 +1,7 @@
-package com.redis.client;
+package com.redis.publish;
 
 import com.framework.logging.PhLogger;
 import com.redis.RedisHelper;
-import com.redis.subscribe.SubscribeManagerHelper;
 import com.schedule.JobHelper;
 import com.schedule.jobworker.HeartBeatJob;
 import commons.LogMessage;
@@ -52,7 +51,7 @@ public class SubscribeManagerTest extends TestCase {
             logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
         }
 
-        assertEquals(true, RedisHelper.channelHeartbeat(SubscribeManagerHelper.Channel.JSREPORT.getChannel()).booleanValue());
+        assertEquals(true,Publishers.newHeartBeatPublisher(RedisHelper.Channel.JSREPORT_RESULT_CHANNEL).publish().booleanValue());
 
 
     }

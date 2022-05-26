@@ -24,6 +24,10 @@ public class FileReaderHelperTest {
 
     @Test
     public void testParseCurrentClassPathFile() {
+       // doTest();
+    }
+
+    private void doTest() {
         String fileContent= null;
         try {
             fileContent = FileReaderHelper.getFromCurrentClassPath("configuration.json",FileReaderHelper.class);

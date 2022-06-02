@@ -99,6 +99,8 @@ public class SubscribeManager {
 
         remainingTasks.put(threadName, new Task(feature, threadName));
 
+        logger.debug("Task "+threadName + " started. remaining Tasks:" + remainingTasks.size());
+
     }
 
     public boolean isSubscribed() {
@@ -201,38 +203,38 @@ class SubscribeServer {
     private static final JedisPubSub jedisPubSub = new JedisPubSub() {
         @Override
         public void onUnsubscribe(String channel, int subscribedChannels) {
-            logger.info("Channel unsubscribed for " + channel +", subscribed channels:"+subscribedChannels);
+            logger.info("Channel[" + channel + "] unsubscribed. total clients: "+subscribedChannels);
         }
 
         @Override
         public void onSubscribe(String channel, int subscribedChannels) {
-            logger.info("Channel subscribed for " + channel +", subscribed channels:"+subscribedChannels);
+            logger.info("Channel[" + channel + "] subscribed. total clients: "+subscribedChannels);
         }
 
         @Override
         public void onPUnsubscribe(String pattern, int subscribedChannels) {
 
-            logger.info("Channel pUnsubscribed " +", subscribed channels:"+subscribedChannels);
+            logger.info("Channel[" + pattern + "] pUsubscribed. total clients: "+subscribedChannels);
 
         }
 
         @Override
         public void onPSubscribe(String pattern, int subscribedChannels) {
 
-            logger.info("Channel onPSubscribed " +", subscribed channels:"+subscribedChannels);
+            logger.info("Channel[" + pattern + "] pSubscribed. total clients: "+subscribedChannels);
 
 
         }
 
         @Override
         public void onPMessage(String pattern, String channel, String message) {
-            logger.info("message received from " + channel +", message :"+message);
+            logger.info("["+channel+"] Message received : " +message);
         }
 
         @Override
         public void onMessage(String channel, String message) {
 
-            logger.debug("Message received in channel " + channel + ": " + message);
+            logger.debug("["+channel+"] Message received : " + message);
 
             if ((channel+"_"+ HeartBeatPublisher.HEARTBEAT).equals(message)){
                 JedisConnectionFactory.getInstance().jedis().set(channel+"_"+ HeartBeatPublisher.HEARTBEAT,"true");

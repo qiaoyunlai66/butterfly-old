@@ -27,6 +27,10 @@ public class RedisHelper {
         public String getChannel() {
             return channel;
         }
+        @Override
+        public String toString() {
+            return getChannel();
+        }
     }
 
     public static String getHash(String str) throws Exception {
@@ -47,5 +51,4 @@ public class RedisHelper {
         return sb1.toString();
 
     }
-
 }

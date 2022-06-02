@@ -23,6 +23,7 @@ processes = ''
 processes += "Redis"
 processes += "\nNode.js-exporter"
 processes += "\nNode.js-jsreport"
+processes += "\nAppSvr"
 
 procList = processes.split()
 
@@ -35,7 +36,7 @@ procToUpTime = {}
 # mac
 # ps -e -w -o pid,etime,ruser,time,lstart,vsize,%cpu,nice,comm
 #- j: List information for keywords: user, pid, ppid, pgid, sess, jobc, state, tt, time, and command.
-
+# ps -ewo pid,etime,ruser,command|grep -E "bin/java|PID"|grep -E "glassfish|PID"|grep -v grep
 commandStr = r"ps -ewo pid,etime,ruser,command"
 commandOutput = subprocess.getoutput(commandStr)
 lines = commandOutput.split("\n")
@@ -57,15 +58,20 @@ for name in procList:
             if "exporter.js" in line and "/usr/local/bin/node" in line:
                 output = line.lstrip()
                 break
-    else:
-        nameStr = "/opt/phoenix/bin/%s" % (name,)
+    elif name == "AppSvr":
         for line in lines:
-            line = line.lstrip()
-            columns = line.split(maxsplit=5)
-            if len(columns) < 4:
-                continue
-            if columns[3] in (name, nameStr):
-                output = line
+            if "/bin/java " in line and "/glassfish" in line and "AdminMain" in line:
+                output = line.lstrip()
+                break
+    else:
+        # nameStr = "/opt/phoenix/bin/%s" % (name,)
+        # for line in lines:
+        #     line = line.lstrip()
+        #     columns = line.split(maxsplit=5)
+        #     if len(columns) < 4:
+        #         continue
+        #     if columns[3] in (name, nameStr):
+        #         output = line
                 break
     if output:
         splitted = output.split()

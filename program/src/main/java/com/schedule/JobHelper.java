@@ -9,6 +9,8 @@ import org.quartz.SchedulerException;
 import org.quartz.Trigger;
 import org.quartz.impl.StdSchedulerFactory;
 
+import java.util.concurrent.CyclicBarrier;
+
 import static org.quartz.JobBuilder.newJob;
 import static org.quartz.SimpleScheduleBuilder.simpleSchedule;
 import static org.quartz.TriggerBuilder.newTrigger;
@@ -19,6 +21,10 @@ import static org.quartz.TriggerBuilder.newTrigger;
  */
 public class JobHelper {
     private final static PhLogger logger = PhLogger.getLogger(JobHelper.class);
+
+    public static int jobCount = 2;
+    public static final CyclicBarrier sync = new CyclicBarrier(jobCount+1);
+
 
     public static Scheduler getJobSchedule(Class jobClazz,int interval){
 

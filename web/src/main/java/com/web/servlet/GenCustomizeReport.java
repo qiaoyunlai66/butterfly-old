@@ -46,7 +46,7 @@ public class GenCustomizeReport extends HttpServlet {
 
         Parser<List<Sectional>> parser = null;
         try {
-            parser = new JsonAnnotationParser(FileReaderHelper.parseFile(TEMPLATE_PATH+File.separator+fileName));
+            parser = new JsonAnnotationParser(FileReaderHelper.getResource(TEMPLATE_PATH+File.separator+fileName));
             response.setContentType("application/pdf");
             Manufacture c = new ServletManufacture(parser, out);
             c.manufacture();

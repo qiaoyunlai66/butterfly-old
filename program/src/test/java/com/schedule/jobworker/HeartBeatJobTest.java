@@ -16,6 +16,12 @@ public class HeartBeatJobTest extends TestCase{
 
     public void testScheduleJob() {
 
+        doTest();
+
+    }
+
+    private void doTest() {
+
 
 
     }

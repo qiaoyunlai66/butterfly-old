@@ -6,8 +6,6 @@ import commons.json.JSONHelper;
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
 
-import java.io.IOException;
-
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>
  * @Date 2022/5/16
@@ -26,7 +24,7 @@ public class DesignerTest extends TestCase {
 
     private void doTest() throws Exception {
 
-        String json = FileReaderHelper.parseFile("/Users/joeqiao/projects/butterfly/program/src/test/resources/com/jsreport/jsreport_bundle_router_health_design.json");
+        String json = FileReaderHelper.getResource("/Users/joeqiao/projects/butterfly/program/src/test/resources/com/jsreport/jsreport_bundle_router_health_design.json");
         assertNotNull(JSONHelper.fromJackJson(json,Designer.class));
 
     }

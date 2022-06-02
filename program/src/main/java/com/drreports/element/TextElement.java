@@ -40,7 +40,7 @@ public class TextElement implements Element {
         }else if(path!=null){
             try {
                 String globalPath = GlobalContext.getGlobalContext().getGlobalPath();
-                textBuilder = cmp.text(FileReaderHelper.parseFile(globalPath==null?path:globalPath+ File.separator+path));
+                textBuilder = cmp.text(FileReaderHelper.getResource(globalPath==null?path:globalPath+ File.separator+path));
             } catch (Exception e) {
                 System.out.println("parse text path error: "+e.toString());
                 return null;

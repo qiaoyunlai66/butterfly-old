@@ -34,14 +34,14 @@ public class XsltTransferTicket {
     }
 
     void testSoapTransfer() throws Exception {
-        String xml = FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/Incident-Outbound/beforeinsert.xml");
+        String xml = FileReaderHelper.getResource("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/Incident-Outbound/beforeinsert.xml");
         Document document = createDocument(new StringReader(xml), false);
         String xslt = "/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/xslt/ConnectWise-Ticket-Insert.xsl";
         String request = transform(document,xslt);
         System.out.println(request);
     }
     void testRestTicket() throws Exception {
-        String xml = FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/Incident-Outbound/beforeinsert.xml");
+        String xml = FileReaderHelper.getResource("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/Incident-Outbound/beforeinsert.xml");
         Document document = createDocument(new StringReader(xml), false);
         String xslt = "/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/xslt/rest/CW-Ticket-Insert.xsl";
         String request = transform(document,xslt);

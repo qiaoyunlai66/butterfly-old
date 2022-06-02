@@ -28,8 +28,7 @@ public class JsonInnerClassTest extends TestCase {
 
     private void doTest() throws IOException, URISyntaxException {
 
-
-        String json = FileReaderHelper.getFromCurrentClassPath("testJsonInnerClass.json",JsonInnerClassTest.class);
+        String json = FileReaderHelper.getResource("testJsonInnerClass.json",JsonInnerClassTest.class);
 
         JsonInnerClass jsonInnerClass = JSONHelper.fromJackJson(json,JsonInnerClass.class);
 

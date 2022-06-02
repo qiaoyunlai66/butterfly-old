@@ -18,20 +18,31 @@ public class FileReaderHelper {
 
     /**
      * @param fileName
-     *        like "fileName.extension" under resources corresponding to targetClass path
+     *        like "fileName.extension" under resources corresponding to class path
      *        read from current class path
-     * @param targetClass
      * @return
      * @throws URISyntaxException
      * @throws IOException
      */
-    public static String getFromCurrentClassPath(String fileName, Class targetClass) throws URISyntaxException, IOException {
-        //get current class load path
-        URL url = targetClass.getResource(fileName);
+    public static String getResource(String fileName, Class clazz) throws URISyntaxException, IOException {
+        String path = clazz.getPackage().getName().replace(".",File.separator);
+
+        ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+
+        URL url = classLoader.getResource(path + File.separator+ fileName);
+
         if(url==null){
-            logger.info("Null "+fileName+" found");
-            return null;
+
+            classLoader = Thread.currentThread().getContextClassLoader();
+
+            url = classLoader.getResource(fileName);
+
         }
+
+        if(url==null){
+            throw new FileNotFoundException();
+        }
+
         System.out.println("read from: "+url.getPath());
         URI uri = url.toURI();
         File file = new File(uri);
@@ -87,7 +98,7 @@ public class FileReaderHelper {
         return FileReaderHelper.class.getClassLoader().getResource("").getPath();
     }
     
-    public static String parseFile(String path) throws IOException {
+    public static String getResource(String path) throws IOException {
         File file = new File(path);
         return readFile(file);
     }

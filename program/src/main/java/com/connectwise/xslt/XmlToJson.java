@@ -23,11 +23,11 @@ public class XmlToJson {
     }
 
     void configTransfer() throws Exception {
-        String xml = FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/device-insert/rest_request_config.xml");
+        String xml = FileReaderHelper.getResource("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/device-insert/rest_request_config.xml");
         logger.info(JSONHelper.toJsonJackSonWithPrettyPrint(XML.toJSONObject(xml).toString()));
     }
     void ticketTransfer() throws Exception {
-        String xml = FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/Incident-Outbound/request-ticket.xml");
+        String xml = FileReaderHelper.getResource("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/Incident-Outbound/request-ticket.xml");
         logger.info(JSONHelper.toJsonJackSonWithPrettyPrint(XML.toJSONObject(xml).toString()));
     }
 }

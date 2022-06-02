@@ -29,7 +29,7 @@ public class AbstractJobTest extends TestCase {
     private final static PhLogger logger = PhLogger.getLogger(AbstractJobTest.class);
 
     public void testAbstractJob(){
-      // dotest();
+       dotest();
     }
 
     private void dotest() {
@@ -51,8 +51,9 @@ public class AbstractJobTest extends TestCase {
                         .withIdentity("trigger1", "group1")
                         .startNow()
                         .withSchedule(simpleSchedule()
-                                .withIntervalInSeconds(5)
-                                .repeatForever())
+                                .withIntervalInSeconds(30)
+                               // .repeatForever()
+                                .withRepeatCount(10))
                         .build();
 
                 // Tell quartz to schedule the job using our trigger
@@ -67,7 +68,7 @@ public class AbstractJobTest extends TestCase {
             });
 
             try {
-                Thread.sleep(10000);
+                Thread.sleep(600000);
             } catch (InterruptedException e) {
                 logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
             }

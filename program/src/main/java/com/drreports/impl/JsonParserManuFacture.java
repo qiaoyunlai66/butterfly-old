@@ -73,7 +73,7 @@ public class JsonParserManuFacture implements Manufacture {
     public static void main(String[] args) throws DRException {
         Parser parser = null;
         try {
-            parser = new JsonParser(FileReaderHelper.getFromCurrentClassPath("jsonParser.json",JsonParser.class));
+            parser = new JsonParser(FileReaderHelper.getResource("jsonParser.json",JsonParser.class));
         } catch (Exception e) {
             System.out.println("read json file error: ");
             e.printStackTrace();

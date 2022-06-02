@@ -34,14 +34,14 @@ public class XsltTransferConfig {
     }
 
     void testSoapTransfer() throws Exception {
-        String xml = FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/device-insert/beforeINsert.xml");
+        String xml = FileReaderHelper.getResource("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/device-insert/beforeINsert.xml");
         Document document = createDocument(new StringReader(xml), false);
         String xslt = "/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/xslt/ConnectWise-Config-Insert.xsl";
         String request = transform(document,xslt);
         logger.info(request);
     }
     void testRestTransfer() throws Exception {
-        String xml = FileReaderHelper.parseFile("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/device-insert/beforeINsert.xml");
+        String xml = FileReaderHelper.getResource("/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/CWSOAP/device-insert/beforeINsert.xml");
         Document document = createDocument(new StringReader(xml), false);
         String xslt = "/Users/qiaoyunlai/stackoverflow/project/butterfly/resources/material/ConnectWise/xslt/rest/CW-Configuration-Insert.xsl";
         String request = transform(document,xslt);

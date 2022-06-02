@@ -25,14 +25,14 @@ public class HeartBeatJob extends AbstractJob {
 
             logger.debug("Starting heartbeat job ...");
 
-            if(Boolean.TRUE.equals(Publishers.newHeartBeatPublisher(Channel.JSREPORT_RESULT_CHANNEL))){
+            if(Boolean.TRUE.equals(Publishers.newHeartBeatPublisher(Channel.JSREPORT_RESULT_CHANNEL).publish())){
                logger.debug("channel["+ Channel.JSREPORT_RESULT_CHANNEL+"] health : OK");
                return;
             }
 
-            logger.info("resubscribe unhealthy channel ["+ Channel.JSREPORT_RESULT_CHANNEL+"]");
+            logger.info("resubscribing unhealthy channel ["+ Channel.JSREPORT_RESULT_CHANNEL.getChannel()+"]");
+
             SubscribeManagerHelper.getSubscribeManager(RedisHelper.Channel.JSREPORT_RESULT_CHANNEL).subscribe();
-            logger.info("channel ["+ Channel.JSREPORT_RESULT_CHANNEL+"] subscribed.");
 
         } catch (Exception e) {
            logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);

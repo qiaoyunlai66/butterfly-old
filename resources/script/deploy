@@ -1,0 +1,97 @@
+#!/bin/bash
+
+#LINUX
+if [ $EUID -eq 0 ]; then
+   echo "This script must not be run as root." 1>&2
+   exit 1
+fi
+
+GLASSFISH_HOME=~/Public/glassfish5/
+ADMIN_TOOL=$GLASSFISH_HOME/bin/asadmin
+DEPLOYMENR_HOME=/tmp
+
+#dbpasswd=`/opt/phoenix/bin/phLicenseTool --showDatabasePassword`;
+#if [ "$dbpasswd" != "" ] ; then
+#   echo "Getting database password"
+#   echo "AS_ADMIN_PASSWORD="$dbpasswd > $DEPLOYMENR_HOME/glassfish-pwd.txt
+#fi;
+
+
+# white label backup
+BACKUP_DIR=~/Public/tmp/wlbackup
+WL_DIR=$GLASSFISH_HOM/glassfish/domains/domain1/applications/phoenix/phoenix-web-1.0_war ;
+WL_BKUP_IMAGES=~/Public/tmp/wlbackup/images ;
+WL_BKUP_HEADER=~/Public/tmp/wlbackup/header ;
+
+if [ ! -d ${WL_BKUP_IMAGES} ] ; then
+        /bin/mkdir -p ${WL_BKUP_IMAGES} ;
+fi ;
+
+if [ ! -d ${WL_BKUP_HEADER} ] ; then
+        /bin/mkdir -p ${WL_BKUP_HEADER} ;
+fi ;
+
+#/bin/cp -f ${WL_DIR}/images/wl_favicon.ico ${WL_BKUP_IMAGES} &>/dev/null ;
+#/bin/cp -f ${WL_DIR}/images/wl_login.png ${WL_BKUP_IMAGES} &>/dev/null ;
+#/bin/cp -f ${WL_DIR}/images/wl_upload.png ${WL_BKUP_IMAGES} &>/dev/null ;
+#/bin/cp -f ${WL_DIR}/images/login.png ${WL_BKUP_IMAGES} &>/dev/null ;
+#/bin/cp -f ${WL_DIR}/images/upload.png ${WL_BKUP_IMAGES} &>/dev/null ;
+#/bin/cp -f ${WL_DIR}/resources/header/login.png ${WL_BKUP_HEADER} &>/dev/null ;
+#/bin/cp -f ${WL_DIR}/resources/header/wl_login.png ${WL_BKUP_HEADER} &>/dev/null ;
+#/bin/cp -f ${WL_DIR}/resources/header/logo.png ${WL_BKUP_HEADER} &>/dev/null ;
+#/bin/cp -f ${WL_DIR}/favicon.ico ${BACKUP_DIR} &>/dev/null ;
+#/bin/cp -f /opt/phoenix/config/companylogo.svg ${BACKUP_DIR} &>/dev/null ;
+#/bin/cp -f /opt/phoenix/config/phoenix_config.txt ${BACKUP_DIR} &>/dev/null ;
+
+echo Undeploy current phoenix application
+#$ADMIN_TOOL --user admin --passwordfile $DEPLOYMENR_HOME/glassfish-pwd.txt undeploy phoenix
+$ADMIN_TOOL --user admin undeploy phoenix
+
+if [ $? == 0 ] ;then
+   echo "Updeploy $1 successfully done"
+fi;
+
+
+if [ -d $GLASSFISH_HOME/glassfish/domains/domain1/applications/phoenix ] ; then
+  echo "Remove previous phoenix.";
+  rm -rf GLASSFISH_HOME/glassfish/domains/domain1/applications/phoenix;
+fi;
+
+echo Stop server ...
+$ADMIN_TOOL stop-domain domain1
+echo Clean session persistent
+#rm -rf $GLASSFISH_HOME/domains/domain1/session-store/ejb/j2ee-apps/phoenix_*
+rm -rf $GLASSFISH_HOME/glassfish/domains/domain1/generated
+rm -rf $GLASSFISH_HOME/glassfish/domains/domain1/autodeploy/phoenix*
+echo Start server ...
+$ADMIN_TOOL start-domain domain1
+echo Deploy $1
+#$ADMIN_TOOL --user admin --passwordfile $DEPLOYMENR_HOME/glassfish-pwd.txt deploy --name phoenix $1
+$ADMIN_TOOL --user admin deploy --name phoenix $1
+
+if [ $? == 0 ] ;then
+   echo "Deploy $1 successfully done."
+#   rm -f $DEPLOYMENR_HOME/glassfish-pwd.txt
+fi;
+
+# white label restore
+#/bin/cp -f ${WL_BKUP_IMAGES}/wl_favicon.ico ${WL_DIR}/images/wl_favicon.ico &>/dev/null ;
+#/bin/cp -f ${WL_BKUP_IMAGES}/wl_login.png ${WL_DIR}/images/wl_login.png &>/dev/null ;
+#/bin/cp -f ${WL_BKUP_IMAGES}/wl_upload.png ${WL_DIR}/images/wl_upload.png &>/dev/null ;
+#/bin/cp -f ${WL_BKUP_IMAGES}/login.png ${WL_DIR}/images/login.png &>/dev/null ;
+#/bin/cp -f ${WL_BKUP_IMAGES}/upload.png ${WL_DIR}/images/upload.png &>/dev/null ;
+#/bin/cp -f ${WL_BKUP_HEADER}/login.png ${WL_DIR}/resources/header/login.png &>/dev/null ;
+#/bin/cp -f ${WL_BKUP_HEADER}/wl_login.png ${WL_DIR}/resources/header/wl_login.png &>/dev/null ;
+#/bin/cp -f ${WL_BKUP_HEADER}/logo.png ${WL_DIR}/resources/header/logo.png &>/dev/null ;
+#/bin/cp -f ${BACKUP_DIR}/favicon.ico  ${WL_DIR}/favicon.ico &>/dev/null
+#/bin/cp -f ${BACKUP_DIR}/companylogo.svg /opt/phoenix/config/companylogo.svg &>/dev/null ;
+
+#PH_CONFIG=/opt/phoenix/config/phoenix_config.txt ;
+#if grep -q 'WL\=1' ${BACKUP_DIR}/phoenix_config.txt; then
+#  echo $"" >> $PH_CONFIG ;
+#  echo [GLOBAL] >> $PH_CONFIG ;
+#  echo WL=1 >> $PH_CONFIG ;
+#  echo [END] >> $PH_CONFIG ;
+#fi
+
+echo new phoenix application is ready at $(date).

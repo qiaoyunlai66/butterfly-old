@@ -39,7 +39,7 @@ public class Token {
     public static void main(String[] args) {
         String token = null;
         try {
-            token = new Token().getToken(FileReaderHelper.parseFile("/Users/joeqiao/stackoverflow/projects/butterfly/resources/material/Rackspace/token2.json"),SERVICE_CTKAPI);
+            token = new Token().getToken(FileReaderHelper.getResource("/Users/joeqiao/stackoverflow/projects/butterfly/resources/material/Rackspace/token2.json"),SERVICE_CTKAPI);
         } catch (IOException e) {
             e.printStackTrace();
         }

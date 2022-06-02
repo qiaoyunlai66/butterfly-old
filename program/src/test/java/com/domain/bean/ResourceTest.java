@@ -18,7 +18,7 @@ public class ResourceTest extends TestCase {
 
         try {
 
-            prop.load(Resource.class.getClassLoader().getResourceAsStream("test_resource.properties"));
+            prop.load(Thread.currentThread().getContextClassLoader().getResourceAsStream("test_resource.properties"));
 
             assertEquals(prop.getProperty(TEST_RESOURCE_PATH),"butterfly/program/resources");
 

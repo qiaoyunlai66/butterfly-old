@@ -41,8 +41,8 @@ public class TransferCsv {
 
     private void build() throws Exception {
 
-        List<Field> fieldList = JSONHelper.fromJsonForObjList(FileReaderHelper.parseFile("/Users/joeqiao/stackoverflow/projects/butterfly/resources/material/jira/fields.json"),Field.class);
-        JSONObject issueObject = new JSONObject(FileReaderHelper.parseFile("/Users/joeqiao/stackoverflow/projects/butterfly/resources/material/jira/issue.json"));
+        List<Field> fieldList = JSONHelper.fromJsonForObjList(FileReaderHelper.getResource("/Users/joeqiao/stackoverflow/projects/butterfly/resources/material/jira/fields.json"),Field.class);
+        JSONObject issueObject = new JSONObject(FileReaderHelper.getResource("/Users/joeqiao/stackoverflow/projects/butterfly/resources/material/jira/issue.json"));
         Map<String,List<Field>> typeFields = new HashMap<>();  //field mapping type-->field
         Map<String,Object> issueKeyMap = new HashMap<>(); //issue key mapping key-->object
         Set<String> keyset = issueObject.keySet();

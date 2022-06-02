@@ -1,0 +1,1 @@
+delete from phoenixdb.public.ph_sec_locked_client;

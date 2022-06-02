@@ -36,7 +36,7 @@ public class TestJJ {
 
     private void test1() throws Exception {
 
-        JSONObject jsonObject1 = new JSONObject(FileReaderHelper.parseFile("/Users/qiaoyunlai/Project/FSIEM/phoenix/data-definition/customizeReports/jsreport/jsreport_bundle_pci_design.json"));
+        JSONObject jsonObject1 = new JSONObject(FileReaderHelper.getResource("/Users/qiaoyunlai/Project/FSIEM/phoenix/data-definition/customizeReports/jsreport/jsreport_bundle_pci_design.json"));
         JSONArray jsonArray = new JSONArray();
         parse(jsonObject1,jsonArray);
         System.out.println(jsonArray.toString());

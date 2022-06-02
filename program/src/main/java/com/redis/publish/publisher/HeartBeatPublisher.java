@@ -31,17 +31,19 @@ public class HeartBeatPublisher<R extends Boolean> implements Publisher<R> {
 
         Jedis redisConn = JedisConnectionFactory.getInstance().jedis();
 
+        String chann = channel.getChannel();
+
         try {
 
-            String key = channel+"_"+HEARTBEAT;
+            String key = chann+"_"+HEARTBEAT;
 
             redisConn.del(key);
 
-            redisConn.publish(channel.getChannel(), key);
+            redisConn.publish(chann, key);
 
             Thread.sleep(3000);
 
-            return (R) Boolean.valueOf(redisConn.get(channel+"_"+HEARTBEAT));
+            return (R) Boolean.valueOf(redisConn.get(chann+"_"+HEARTBEAT));
 
         } catch (JedisConnectionException connEx) {
             logger.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,connEx,"Redis connection failed : "+ connEx.getMessage());

@@ -29,7 +29,7 @@
                 <job-name>Heartbeat</job-name>
                 <job-group>Default_JOB_Group</job-group>
                 <repeat-count>500000000</repeat-count>
-                <repeat-interval>5000</repeat-interval>
+                <repeat-interval>30000</repeat-interval>
             </simple>
         </trigger>
     </schedule>
@@ -48,7 +48,7 @@
                 <job-name>Publish</job-name>
                 <job-group>Default_JOB_Group</job-group>
                 <repeat-count>500000000</repeat-count>
-                <repeat-interval>10000</repeat-interval>
+                <repeat-interval>30000</repeat-interval>
             </simple>
         </trigger>
     </schedule>

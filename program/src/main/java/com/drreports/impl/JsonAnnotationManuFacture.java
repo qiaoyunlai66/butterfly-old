@@ -35,7 +35,7 @@ public class JsonAnnotationManuFacture extends AbstractManufacture {
         Parser parser = null;
         try {
             String path = "/Users/qiaoyunlai/stackoverflow/project/butterfly/joe-program/src/main/resources/com/joe/qiao/drreports/impl/jsonAnnotationParser.json";
-            parser = new JsonAnnotationParser(FileReaderHelper.parseFile(path));
+            parser = new JsonAnnotationParser(FileReaderHelper.getResource(path));
         } catch (Exception e) {
             System.out.println("read json file error: ");
             e.printStackTrace();

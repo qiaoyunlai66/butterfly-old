@@ -26,7 +26,7 @@ public class ParseTest extends TestCase {
 
     private void doTest() throws Exception {
 
-        String test =FileReaderHelper.getFromCurrentClassPath("parseTest.json",ParseTest.class);
+        String test =FileReaderHelper.getResource("parseTest.json",ParseTest.class);
 
         logger.info(new Parse().doParse(test));
 

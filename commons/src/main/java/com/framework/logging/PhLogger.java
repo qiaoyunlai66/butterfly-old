@@ -3,6 +3,7 @@ package com.framework.logging;
 import commons.Pair;
 import commons.LogMessage;
 import org.apache.commons.lang.StringUtils;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.logging.Level;
@@ -37,7 +38,7 @@ public class PhLogger {
     public static final int SYSTEM_LOG_EVENT = 3;
     public static final int BEACONING_LOG_EVENT = 7;
 
-    private org.apache.log4j.Logger logger;
+    private org.slf4j.Logger logger;
 
     private Logger sysLogger;
 
@@ -47,14 +48,14 @@ public class PhLogger {
 
     @Deprecated
     private PhLogger(String name) {
-        logger = org.apache.log4j.Logger.getLogger(name);
+        logger = LoggerFactory.getLogger(name);
         sysLogger = Logger.getLogger(name);
     }
 
     private PhLogger(Class clazz) {
         this.clazz=clazz;
         driver = new Throwable().getStackTrace();
-        logger = org.apache.log4j.Logger.getLogger(clazz);
+        logger = LoggerFactory.getLogger(clazz);
         sysLogger = Logger.getLogger(clazz.getSimpleName());
     }
     
@@ -70,7 +71,7 @@ public class PhLogger {
     
     public void trace(Object msg) {
         if (logger.isTraceEnabled()) {
-            logger.trace(msg);
+            logger.trace(msg.toString());
         }
     }
     public boolean isTraceEnabled(){
@@ -156,7 +157,7 @@ public class PhLogger {
     }
 
     public void error(String message) {
-        String msg = getMessage(LogMessage.PH_APPSERVER_GENERIC_ERROR, message);
+        String msg = getMessage(LogMessage.PH_APPSERVER_GENERIC_ERROR, message, getParameters());
         logger.error(msg);
     }
 
@@ -250,13 +251,13 @@ public class PhLogger {
     public void fatal(LogMessage id, Pair<String, String> ... params) {
             String msg = getMessage(id, null,null, params);
 
-            logger.fatal(msg);
+            logger.error(msg);
     }
 
     public void fatal(LogMessage id, String rawMsg, Pair<String, String> ... params) {
             String msg = getMessage(id, rawMsg,null, params);
 
-            logger.fatal(msg);
+            logger.error(msg);
     }
 
     private String getMessage(LogMessage id,String rawMsg, Pair<String, String> ... params) {

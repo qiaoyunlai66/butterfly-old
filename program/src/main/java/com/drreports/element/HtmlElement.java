@@ -30,7 +30,7 @@ public class HtmlElement extends AbstractElement{
         }else if(path!=null){
             try {
                 String globalPath = GlobalContext.getGlobalContext().getGlobalPath();
-                textBuilder = cmp.text(FileReaderHelper.parseFile(globalPath==null?path:globalPath+ File.separator+path));
+                textBuilder = cmp.text(FileReaderHelper.getResource(globalPath==null?path:globalPath+ File.separator+path));
             } catch (Exception e) {
                 logger.error(LogMessage.PH_APPSERVER_CUSTOMIZE_BUILD_ELEMENT_ERROR,e);
                 return null;

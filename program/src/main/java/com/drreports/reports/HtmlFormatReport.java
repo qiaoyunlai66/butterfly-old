@@ -22,7 +22,7 @@ public class HtmlFormatReport {
     void test(){
         try {
             report().summary(
-                    cmp.text(FileReaderHelper.getFromCurrentClassPath("htmlreport.html",this.getClass()))
+                    cmp.text(FileReaderHelper.getResource("htmlreport.html",this.getClass()))
                            .setStyle(stl.style().setMarkup(Markup.HTML))
             ).show();
         } catch (Exception e) {

@@ -3,7 +3,7 @@ package com.redis.publish.publisher;
 import com.framework.logging.PhLogger;
 import com.redis.RedisHelper.*;
 import com.redis.publish.Publisher;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import commons.redis.JedisConnectionFactory;
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.exceptions.JedisConnectionException;

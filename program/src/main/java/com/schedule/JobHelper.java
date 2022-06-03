@@ -1,8 +1,7 @@
 package com.schedule;
 
 import com.framework.logging.PhLogger;
-import com.schedule.jobworker.HeartBeatJob;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import org.quartz.JobDetail;
 import org.quartz.Scheduler;
 import org.quartz.SchedulerException;

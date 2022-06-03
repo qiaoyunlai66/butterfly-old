@@ -1,4 +1,4 @@
-package com.framework.logging;
+package com.framework.logging.appender;
 
 import org.apache.log4j.DailyRollingFileAppender;
 import org.apache.log4j.Priority;

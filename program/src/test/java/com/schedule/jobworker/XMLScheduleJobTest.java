@@ -2,7 +2,7 @@ package com.schedule.jobworker;
 
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import org.junit.After;
 import org.junit.Before;
 import org.quartz.JobKey;
@@ -10,8 +10,6 @@ import org.quartz.Scheduler;
 import org.quartz.SchedulerException;
 import org.quartz.SchedulerFactory;
 import org.quartz.impl.StdSchedulerFactory;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import static org.junit.Assert.fail;
 

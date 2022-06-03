@@ -2,7 +2,7 @@ package com.jsreport;
 
 import com.framework.logging.PhLogger;
 import com.jsreport.bean.*;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import commons.json.JSONHelper;
 import org.apache.commons.collections.CollectionUtils;
 

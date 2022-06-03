@@ -1,8 +1,7 @@
 package com.framework.logging;
 
-import commons.Pair;
-import commons.LogMessage;
 import org.apache.commons.lang.StringUtils;
+import org.apache.log4j.PropertyConfigurator;
 import org.slf4j.LoggerFactory;
 
 import java.util.*;
@@ -37,6 +36,8 @@ public class PhLogger {
     public static final int AUDIT_LOG_EVENT = 2;
     public static final int SYSTEM_LOG_EVENT = 3;
     public static final int BEACONING_LOG_EVENT = 7;
+    private static boolean INIT_SYSTEM_PROPERTIES = false;
+    static final public String CONFIGURATOR_CLASS_KEY="log4j.configuratorClass";
 
     private org.slf4j.Logger logger;
 
@@ -44,7 +45,23 @@ public class PhLogger {
 
     private Class clazz;
 
-    StackTraceElement[] driver;
+    StackTraceElement[] traceElements;
+    static{
+        if(!INIT_SYSTEM_PROPERTIES){
+           // System.getProperties().setProperty(CONFIGURATOR_CLASS_KEY,"com.framework.logging.configurator.PropertyConfigurator");
+           //supposed to be /Users/joeqiao/projects/butterfly/XXXX
+            String path = System.getProperties().get("user.dir").toString();
+
+            int pos = path.lastIndexOf("/");
+            if (pos > -1) {
+                path = path.substring(0, pos)
+                        + "/resources/log4j.properties";
+            }
+
+            PropertyConfigurator.configureAndWatch(path);
+            INIT_SYSTEM_PROPERTIES = true;
+        }
+    }
 
     @Deprecated
     private PhLogger(String name) {
@@ -54,11 +71,12 @@ public class PhLogger {
 
     private PhLogger(Class clazz) {
         this.clazz=clazz;
-        driver = new Throwable().getStackTrace();
+        traceElements = new Throwable().getStackTrace();
         logger = LoggerFactory.getLogger(clazz);
+       // logger = LoggerFactory.getLogger("quartzLogger");
         sysLogger = Logger.getLogger(clazz.getSimpleName());
     }
-    
+
     public static PhLogger getLogger(Class clazz) {
         return new PhLogger(clazz);
     }
@@ -231,9 +249,9 @@ public class PhLogger {
             }
 
         }
-        if(driver!=null){
+        if(traceElements !=null){
             stackTraceList.add("\n Driver stacktrace: \n");
-            for (StackTraceElement stackTraceElement : driver) {
+            for (StackTraceElement stackTraceElement : traceElements) {
 
                 if (stackTraceElement.getClassName().startsWith("com.")) {
 

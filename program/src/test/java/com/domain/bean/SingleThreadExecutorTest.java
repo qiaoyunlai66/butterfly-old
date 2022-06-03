@@ -3,7 +3,7 @@ package com.domain.bean;
 
 import com.framework.logging.PhLogger;
 import com.redis.subscribe.Reply;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import junit.framework.TestCase;
 import org.apache.commons.lang.StringUtils;
 import org.junit.Test;

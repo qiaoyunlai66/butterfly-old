@@ -2,7 +2,7 @@ package com.domain.logging;
 
 
 import com.framework.logging.PhLogger;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 
 import java.io.*;
 

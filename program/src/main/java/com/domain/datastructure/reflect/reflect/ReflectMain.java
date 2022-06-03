@@ -2,7 +2,7 @@ package com.domain.datastructure.reflect.reflect;
 
 import com.domain.global.Butterfly;
 import com.framework.logging.PhLogger;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import org.apache.commons.beanutils.PropertyUtils;
 
 /**

@@ -4,13 +4,9 @@ import com.domain.fileparser.FileReaderHelper;
 import commons.json.JSONHelper;
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import org.apache.commons.lang.StringUtils;
 
-import java.io.InputStream;
-import java.io.StringBufferInputStream;
-import java.io.StringReader;
-import java.net.URL;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>

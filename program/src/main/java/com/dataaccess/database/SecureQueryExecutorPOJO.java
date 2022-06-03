@@ -2,7 +2,7 @@ package com.dataaccess.database;
 
 import com.framework.logging.PhLogger;
 import com.model.EntityObject;
-import commons.Pair;
+import com.framework.logging.Pair;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Query;
 import org.hibernate.Session;

@@ -6,7 +6,7 @@ import com.redis.RedisHelper.*;
 import com.redis.publish.Publishers;
 import com.redis.subscribe.SubscribeManagerHelper;
 import com.schedule.AbstractJob;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 

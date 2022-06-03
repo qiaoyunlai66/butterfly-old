@@ -25,6 +25,13 @@
 	</developers>
 	<properties>
 		<encoding>UTF-8</encoding>
+
+		<!--	skip all test cases as default.
+		  <skipTests>true</skipTests>
+		  or
+		  <maven.test.skip>true</maven.test.skip>
+		-->
+
 		<javaeeVersion>7.0</javaeeVersion>
         <hibernate.version>5.1.0.Final</hibernate.version>
     </properties>
@@ -83,6 +90,7 @@
 	<build>
 		<pluginManagement>
 			<plugins>
+
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-compiler-plugin</artifactId>
@@ -98,6 +106,23 @@
 						<encoding>${encoding}</encoding>
 					</configuration>
 				</plugin>
+
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-surefire-plugin</artifactId>
+					<version>2.22.2</version>
+					<configuration>
+<!--						<skipTests>${skipTests}</skipTests>-->
+						<includes>
+							<include>com.domain.bean.ResourceTest</include>
+						</includes>
+
+						<excludes>
+							<exclude></exclude>
+						</excludes>
+					</configuration>
+				</plugin>
+
 			</plugins>
 		</pluginManagement>
 	</build>

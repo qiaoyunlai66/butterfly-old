@@ -4,7 +4,7 @@ import com.framework.logging.PhLogger;
 import com.redis.RedisHelper;
 import com.schedule.JobHelper;
 import com.schedule.jobworker.HeartBeatJob;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import junit.framework.TestCase;
 import org.quartz.Scheduler;
 

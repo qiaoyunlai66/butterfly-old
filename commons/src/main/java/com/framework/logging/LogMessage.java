@@ -1,4 +1,4 @@
-package commons;
+package com.framework.logging;
 
 
 public enum LogMessage {

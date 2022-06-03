@@ -5,7 +5,7 @@ import com.drreports.core.Parser;
 import com.drreports.parser.JsonAnnotationParser;
 import com.domain.fileparser.FileReaderHelper;
 import com.framework.logging.PhLogger;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import net.sf.dynamicreports.jasper.builder.export.JasperPdfExporterBuilder;
 import net.sf.dynamicreports.report.exception.DRException;
 

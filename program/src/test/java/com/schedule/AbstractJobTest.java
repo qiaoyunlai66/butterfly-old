@@ -2,7 +2,7 @@ package com.schedule;
 
 import com.framework.logging.PhLogger;
 import com.schedule.jobworker.HeartBeatJob;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import junit.framework.TestCase;
 import org.quartz.JobDetail;
 import org.quartz.Scheduler;
@@ -10,9 +10,6 @@ import org.quartz.SchedulerException;
 import org.quartz.Trigger;
 import org.quartz.impl.StdSchedulerFactory;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.util.Properties;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 

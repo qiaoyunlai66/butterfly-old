@@ -1,4 +1,4 @@
-package commons;
+package com.framework.logging;
 
 import javax.xml.bind.annotation.XmlRootElement;
 

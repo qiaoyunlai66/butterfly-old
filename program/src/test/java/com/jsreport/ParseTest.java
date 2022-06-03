@@ -1,12 +1,9 @@
 package com.jsreport;
 
 import com.domain.fileparser.FileReaderHelper;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
-
-import java.io.IOException;
-import java.net.URISyntaxException;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>

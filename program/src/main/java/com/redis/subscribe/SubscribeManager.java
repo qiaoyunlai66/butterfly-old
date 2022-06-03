@@ -4,7 +4,7 @@ import com.framework.logging.PhLogger;
 import com.redis.RedisHelper.*;
 import com.redis.publish.Publishers;
 import com.redis.publish.publisher.HeartBeatPublisher;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import commons.redis.JedisConnectionFactory;
 import org.apache.commons.lang.StringUtils;
 import redis.clients.jedis.Jedis;

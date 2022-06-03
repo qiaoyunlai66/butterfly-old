@@ -7,9 +7,8 @@ import com.connectwise.dataintegrate.RestDataIntegratorManagement;
 import com.connectwise.global.CWRestHelper;
 import com.connectwise.global.UrlParameter;
 import com.framework.logging.PhLogger;
-import commons.LogMessage;
+import com.framework.logging.LogMessage;
 import commons.json.JSONHelper;
-import sun.rmi.runtime.Log;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>

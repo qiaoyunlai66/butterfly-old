@@ -3,8 +3,8 @@ package com.drreports.element.image;
 
 import com.drreports.global.DRStyle;
 import com.drreports.global.GlobalContext;
-import commons.LogMessage;
-import commons.Pair;
+import com.framework.logging.LogMessage;
+import com.framework.logging.Pair;
 import net.sf.dynamicreports.report.builder.component.ComponentBuilder;
 import net.sf.dynamicreports.report.builder.component.ImageBuilder;
 import net.sf.jasperreports.engine.JRException;

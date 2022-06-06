@@ -8,7 +8,7 @@ import com.drreports.core.Sectional;
 import com.drreports.impl.ServletManufacture;
 import com.drreports.parser.JsonAnnotationParser;
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 
 import javax.servlet.ServletException;
 import javax.servlet.ServletOutputStream;

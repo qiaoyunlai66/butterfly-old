@@ -1,7 +1,7 @@
 package com.jsreport;
 
 import com.domain.fileparser.FileReaderHelper;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
 

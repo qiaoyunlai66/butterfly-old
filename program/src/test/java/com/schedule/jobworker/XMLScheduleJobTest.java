@@ -2,7 +2,7 @@ package com.schedule.jobworker;
 
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 import org.junit.After;
 import org.junit.Before;
 import org.quartz.JobKey;

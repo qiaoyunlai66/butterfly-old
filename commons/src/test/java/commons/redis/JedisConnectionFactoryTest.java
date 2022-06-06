@@ -1,7 +1,7 @@
 package commons.redis;
 
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 import junit.framework.TestCase;
 
 public class JedisConnectionFactoryTest extends TestCase {

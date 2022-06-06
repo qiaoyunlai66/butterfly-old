@@ -5,7 +5,7 @@
 
 package com.dataaccess.search;
 
-import com.framework.logging.Pair;
+import com.framework.logging.bean.Pair;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>

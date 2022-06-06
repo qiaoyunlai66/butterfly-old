@@ -2,7 +2,7 @@ package com.drreports.element.core;
 
 
 import com.drreports.core.Element;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 
 /**
  * @author Joe Qiao

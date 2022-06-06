@@ -5,7 +5,7 @@
 
 package com.dataaccess.database;
 
-import com.framework.logging.Pair;
+import com.framework.logging.bean.Pair;
 
 import java.util.List;
 

@@ -1,7 +1,7 @@
 package com.schedule.jobworker;
 
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 import org.quartz.*;
 
 import java.util.concurrent.CountDownLatch;

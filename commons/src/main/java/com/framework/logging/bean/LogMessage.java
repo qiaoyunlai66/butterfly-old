@@ -1,4 +1,4 @@
-package com.framework.logging;
+package com.framework.logging.bean;
 
 
 public enum LogMessage {

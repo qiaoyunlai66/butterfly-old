@@ -2,7 +2,9 @@ package commons;
 
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
+
+import java.util.List;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>
@@ -22,12 +24,19 @@ public class ReflectionHelperTest extends TestCase {
 
     private void doTest() throws Exception {
 
-//       Set<Class> set = ReflectionHelper.findAllClassesUsingGoogleGuice("org.quartz.core");
-     //  Set<Class> set = ReflectionHelper.findAllClassesUsingReflectionsLibrary("commons");
-
-     //  logger.info(JSONHelper.toJackjson(set));
-       logger.info("done.");
-
+       List<String> clazzList = ReflectionHelper.scan("org.quartz");
+       StringBuilder sb = new StringBuilder();
+       for(String clazz:clazzList){
+           sb.append("\n");
+           sb.append(clazz);
+       }
+//       Set<Class> clazzList = ReflectionHelper.findAllClassesUsingReflectionsLibrary("org.quartz");
+//       StringBuilder sb = new StringBuilder();
+//       for(Class clazz:clazzList){
+//           sb.append("\n");
+//           sb.append(clazz.getName());
+//       }
+       logger.info(clazzList.size()+"\n"+sb.toString());
 
     }
 

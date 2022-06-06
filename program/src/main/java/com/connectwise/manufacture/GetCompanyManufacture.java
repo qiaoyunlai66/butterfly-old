@@ -7,7 +7,7 @@ import com.connectwise.dataintegrate.RestDataIntegratorManagement;
 import com.connectwise.global.CWRestHelper;
 import com.connectwise.global.UrlParameter;
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 import commons.json.JSONHelper;
 
 /**

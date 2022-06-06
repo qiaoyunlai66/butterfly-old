@@ -2,7 +2,7 @@ package com.domain.bean;
 
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 
 /**
  * @author Joe Qiao<qiaoyunlai66@gmail.com>

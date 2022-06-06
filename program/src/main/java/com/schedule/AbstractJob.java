@@ -9,8 +9,8 @@ import java.io.IOException;
 import java.net.InetAddress;
 
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
-import com.framework.logging.Pair;
+import com.framework.logging.bean.LogMessage;
+import com.framework.logging.bean.Pair;
 import org.quartz.Job;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;

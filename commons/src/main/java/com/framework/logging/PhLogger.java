@@ -1,9 +1,12 @@
 package com.framework.logging;
 
+import com.framework.logging.bean.LogMessage;
+import com.framework.logging.bean.Pair;
+import commons.SystemHelper;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.PropertyConfigurator;
 import org.slf4j.LoggerFactory;
 
+import java.io.FileNotFoundException;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -38,6 +41,9 @@ public class PhLogger {
     public static final int BEACONING_LOG_EVENT = 7;
     private static boolean INIT_SYSTEM_PROPERTIES = false;
     static final public String CONFIGURATOR_CLASS_KEY="log4j.configuratorClass";
+    static final public String DEFAULT_CONFIGURATION_KEY="log4j.configuration";
+
+    private final static PhLogger log = PhLogger.getLogger(PhLogger.class);
 
     private org.slf4j.Logger logger;
 
@@ -46,21 +52,23 @@ public class PhLogger {
     private Class clazz;
 
     StackTraceElement[] traceElements;
-    static{
-        if(!INIT_SYSTEM_PROPERTIES){
-           // System.getProperties().setProperty(CONFIGURATOR_CLASS_KEY,"com.framework.logging.configurator.PropertyConfigurator");
-           //supposed to be /Users/joeqiao/projects/butterfly/XXXX
-            String path = System.getProperties().get("user.dir").toString();
 
-            int pos = path.lastIndexOf("/");
-            if (pos > -1) {
-                path = path.substring(0, pos)
-                        + "/resources/log4j.properties";
-            }
+    void init(){
 
-            PropertyConfigurator.configureAndWatch(path);
-            INIT_SYSTEM_PROPERTIES = true;
+        System.getProperties().setProperty(CONFIGURATOR_CLASS_KEY,"com.framework.logging.configurator.PropertyConfigurator");
+
+        try {
+
+//            PropertyConfigurator.configureAndWatch(SystemHelper.getLog4jPropertiesPath());
+
+            System.getProperties().setProperty(DEFAULT_CONFIGURATION_KEY,"file:"+SystemHelper.getLog4jPropertiesPath());
+
+        } catch (FileNotFoundException e) {
+
+            log.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
+
         }
+
     }
 
     @Deprecated
@@ -70,6 +78,10 @@ public class PhLogger {
     }
 
     private PhLogger(Class clazz) {
+        if(!INIT_SYSTEM_PROPERTIES){
+            init();
+            INIT_SYSTEM_PROPERTIES=true;
+        }
         this.clazz=clazz;
         traceElements = new Throwable().getStackTrace();
         logger = LoggerFactory.getLogger(clazz);
@@ -80,6 +92,7 @@ public class PhLogger {
     public static PhLogger getLogger(Class clazz) {
         return new PhLogger(clazz);
     }
+
 
     /**
     public static PhLogger getLogger(String category) {

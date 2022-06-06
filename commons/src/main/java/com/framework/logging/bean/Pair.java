@@ -1,4 +1,4 @@
-package com.framework.logging;
+package com.framework.logging.bean;
 
 import javax.xml.bind.annotation.XmlRootElement;
 

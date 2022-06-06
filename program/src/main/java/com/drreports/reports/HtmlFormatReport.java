@@ -2,7 +2,7 @@ package com.drreports.reports;
 
 import com.domain.fileparser.FileReaderHelper;
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 import net.sf.dynamicreports.report.constant.Markup;
 
 import static net.sf.dynamicreports.report.builder.DynamicReports.cmp;

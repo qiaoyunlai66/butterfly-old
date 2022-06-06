@@ -2,7 +2,7 @@ package com.schedule.jobworker;
 
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 import org.apache.commons.collections.CollectionUtils;
 import org.quartz.*;
 import org.quartz.impl.StdSchedulerFactory;

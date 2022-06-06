@@ -1,7 +1,7 @@
 package com.domain.bean;
 
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 import junit.framework.TestCase;
 
 import java.io.IOException;

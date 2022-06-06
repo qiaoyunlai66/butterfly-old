@@ -11,7 +11,7 @@ import org.apache.log4j.spi.LoggingEvent;
 public class QuartzAppender extends DailyRollingFileAppender{
     @Override
     public boolean isAsSevereAsThreshold(Priority priority) {
-        return ((threshold == null) || priority.equals(threshold));
+        return ((threshold == null) || priority.isGreaterOrEqual(threshold));
     }
 
     @Override

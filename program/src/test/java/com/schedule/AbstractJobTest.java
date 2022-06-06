@@ -2,7 +2,7 @@ package com.schedule;
 
 import com.framework.logging.PhLogger;
 import com.schedule.jobworker.HeartBeatJob;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 import junit.framework.TestCase;
 import org.quartz.JobDetail;
 import org.quartz.Scheduler;

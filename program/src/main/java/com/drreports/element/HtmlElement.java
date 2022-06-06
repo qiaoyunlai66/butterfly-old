@@ -4,7 +4,7 @@ package com.drreports.element;
 import com.domain.fileparser.FileReaderHelper;
 import com.drreports.element.core.AbstractElement;
 import com.drreports.global.GlobalContext;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 import net.sf.dynamicreports.report.builder.component.ComponentBuilder;
 import net.sf.dynamicreports.report.builder.component.TextFieldBuilder;
 import net.sf.dynamicreports.report.constant.Markup;

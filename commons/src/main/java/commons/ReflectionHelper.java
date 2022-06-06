@@ -2,10 +2,14 @@ package commons;
 
 import com.framework.logging.PhLogger;
 import com.google.common.reflect.ClassPath;
+import io.github.classgraph.ClassGraph;
+import io.github.classgraph.ScanResult;
 import org.reflections.Reflections;
 import org.reflections.scanners.SubTypesScanner;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -21,6 +25,16 @@ public class ReflectionHelper {
         return reflections.getSubTypesOf(Object.class)
                 .stream()
                 .collect(Collectors.toSet());
+    }
+
+    public static List<String> scan(String packageName) {
+        List<String> classNames = new ArrayList<>();
+        try (ScanResult scanResult = new ClassGraph().acceptPackages(packageName)
+                .enableClassInfo().scan()) {
+            classNames.addAll(scanResult.getAllClasses().getNames());
+        }
+
+        return classNames;
     }
 
     public static Set<Class> findAllClassesUsingGoogleGuice(String packageName) throws IOException {

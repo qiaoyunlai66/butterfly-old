@@ -2,7 +2,7 @@ package com.clickhouse;
 
 import com.fasterxml.jackson.annotation.*;
 import com.framework.logging.PhLogger;
-import com.framework.logging.LogMessage;
+import com.framework.logging.bean.LogMessage;
 import commons.json.JSONHelper;
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.collections.MapUtils;

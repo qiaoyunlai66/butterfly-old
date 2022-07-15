@@ -1,0 +1,143 @@
+#!/bin/bash
+
+PH_USER=joeqiao
+
+start_apiRedis() {
+  #Linux:     if [ -n "$(ps -ef |grep redis-server |grep 6666)" ]; then
+    if [ -n "$(ps aux |grep redis-server |grep 6666)" ]; then
+        echo "Redis Server is already running."
+        return 0
+    fi
+
+    echo "Starting Redis Server ..."
+
+   #su - joeqiao -c "/Users/joeqiao/projects/butterfly/resources/script/helper/redis_helper start &>~/log/redis.log"
+    sudo $(dirname $(dirname $0))/helper/redis_helper start &>~/log/redis.log
+
+ #Linux:     if [ -z "$(ps -ef |grep redis-server |grep 6666)" ]; then
+    if [ -z "$(ps aux |grep redis-server |grep 6666)" ]; then
+        echo "Error: could not start Redis Server"
+        return 1
+    fi
+    echo "Redis started."
+    return 0
+}
+
+stop_apiRedis() {
+    echo "Cleaning the Redis for API ... "
+     $(dirname $(dirname $0))/helper/redis_helper clean
+
+    echo "Stopping the Redis for API ... "
+     $(dirname $(dirname $0))/helper/redis_helper stop
+
+     if [ -n "$(ps -ef |grep 6666 |grep redis-server)" ]; then
+        echo "Error: could not stop redis."
+        return 1
+    fi
+
+     echo "Redis stopped."
+
+}
+
+start_appsvr() {
+
+    echo "Starting application server ..."
+
+    if [ -n "$(ps -ef |grep java |grep glassfish)" ]; then
+        echo "Application server already running"
+        return 0
+    fi
+
+    su - $PH_USER -c "/Users/joeqiao/Public/glassfish5/glassfish/bin/asadmin start-domain domain1 &>/dev/null"
+
+    if [ -z "$(ps -ef |grep java |grep glassfish)" ]; then
+        echo "Error: could not start application server"
+        return 1
+    fi
+     echo "Application server started."
+
+}
+
+start_exporter() {
+
+  echo "Starting exporter server ..."
+
+  $(dirname $(dirname $0))/helper/exporter_helper start
+
+
+}
+
+stop_exporter() {
+
+  echo "Stopping exporter server ..."
+
+  $(dirname $(dirname $0))/helper/exporter_helper stop
+
+}
+
+stop_appsvr() {
+
+    echo "Stopping application server ..."
+
+    if [ -z "$(ps -ef |grep java |grep glassfish)" ]; then
+        echo "Application server stopped"
+        return 0
+    fi
+
+    su - $PH_USER -c "/Users/joeqiao/Public/glassfish5/glassfish/bin/asadmin stop-domain domain1 &>/dev/null"
+
+    if [ -n "$(ps -ef |grep java |grep glassfish)" ]; then
+        echo "Error: could not stop application server"
+        return 1
+    fi
+
+    echo "Application server stopped"
+
+}
+
+start() {
+
+		start_appsvr
+
+		start_apiRedis
+
+		start_exporter
+
+}
+
+stop() {
+
+    stop_appsvr
+
+    stop_apiRedis
+
+    stop_exporter
+
+
+}
+
+# only root can run this script
+#if [[ $EUID -ne 0 ]]; then
+#   echo "$0 script must be run as root." 1>&2
+#   exit 1
+#fi
+
+case "$1" in
+    start)
+        start
+        ;;
+
+    stop)
+        stop
+        ;;
+
+    reboot)
+	reboot_system
+	;;
+
+ *)
+        echo $"Usage: $0 {start|stop|reboot}"
+        exit 2
+ esac
+
+ exit $?

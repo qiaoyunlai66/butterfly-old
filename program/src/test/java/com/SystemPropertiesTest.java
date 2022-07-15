@@ -3,12 +3,12 @@ package com;
 import com.framework.logging.PhLogger;
 import com.framework.logging.bean.LogMessage;
 import commons.json.JSONHelper;
-import junit.framework.TestCase;
+import org.junit.BeforeClass;
 
 import java.util.Properties;
 
 
-public class SystemPropertiesTest extends TestCase {
+public class SystemPropertiesTest extends SuperTest {
 
     private final static PhLogger logger = PhLogger.getLogger(SystemPropertiesTest.class);
 
@@ -26,8 +26,6 @@ public class SystemPropertiesTest extends TestCase {
         Properties systemProperties = System.getProperties();
 
 //        systemProperties.setProperty("joeqiao","joeqiao");
-
-//        properties.list(System.out);
 
         logger.info("System properties: " + JSONHelper.toJsonJackSonWithPrettyPrint(systemProperties));
 

@@ -1,9 +1,11 @@
 package com.schedule.jobworker;
 
+import com.SuperTest;
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
 import com.framework.logging.bean.LogMessage;
 import org.apache.commons.collections.CollectionUtils;
+import org.junit.Test;
 import org.quartz.*;
 import org.quartz.impl.StdSchedulerFactory;
 import org.quartz.plugins.interrupt.JobInterruptMonitorPlugin;
@@ -22,13 +24,14 @@ import static org.quartz.TriggerBuilder.newTrigger;
  * @author Joe Qiao<qiaoyunlai66@gmail.com>
  * @Date 2022/5/27
  */
-public class InterrupteJobTest extends TestCase {
+public class InterrupteJobTest extends SuperTest {
 
-    private final static PhLogger logger = PhLogger.getLogger(InterrupteJobTest.class);
+    private final static PhLogger logger = getLogger(InterrupteJobTest.class);
 
     private int jobCount = 6;
     private CountDownLatch countDownLatch = new CountDownLatch(jobCount);
 
+    @Test
     public void testInterruptableJoeJobTest() {
         try {
             doTest();

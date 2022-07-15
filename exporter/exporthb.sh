@@ -2,13 +2,12 @@
 #Linux:PH_USER=admin
 PH_USER=joeqiao
 
-LOGDIR=/Users/joeqiao/log/nodejs/export.log
+LOGDIR=/Users/joeqiao/log/exporter.log
 JSR_SERVER=/Users/joeqiao/projects/butterfly/jsreport/jsreport.js
-EXP_SERVER=/Users/joeqiao/projects/butterfly/
-exporter/exporter.js
+EXP_SERVER=/Users/joeqiao/projects/butterfly/exporter/exporter.js
 
 
-JSR_PID=$( ps aux | grep node | grep server.js | grep -v grep | awk '{print $2}')
+JSR_PID=$( ps aux | grep node | grep jsreport | grep -v grep | awk '{print $2}')
 
 if [ -z "$JSR_PID" ]; then
     echo $(date)": Starting jsreport " >> $LOGDIR

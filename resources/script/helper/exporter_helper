@@ -1,0 +1,63 @@
+#! /bin/bash
+
+PH_USER=joeqiao
+
+# LINUX: echo $(dirname $(readlink -f $0))
+TOP_DIR=$0
+echo $TOP_DIR
+
+JSR_NAME='jsreport'
+EXP_NAME="exporter"
+
+function start()
+{
+
+  /Users/joeqiao/projects/butterfly/exporter/exporthb.sh
+
+}
+
+function stop()
+{
+
+JSR_PID=$( ps aux | grep node | grep jsreport | grep -v grep | awk '{print $2}')
+EXP_PID=$( ps aux | grep node | grep exporter.js | grep -v grep | awk '{print $2}')
+
+if [ -z "$JSR_PID" ]; then
+   echo "jsreport server not running"
+ else
+   kill -5 $JSR_PID
+    echo "jsreport server stopped"
+ fi
+
+ if [ -z "$EXP_PID" ]; then
+   echo "exporter server not running"
+ else
+   kill -5 $EXP_PID
+    echo "exporter server stopped"
+ fi
+
+
+#  /usr/local/bin/pm2 stop $JSR_NAME
+#  /usr/local/bin/pm2 stop $EXP_NAME
+#
+#  /usr/local/bin/pm2 delete $JSR_NAME
+#  /usr/local/bin/pm2 delete $EXP_NAME
+
+}
+
+
+if [ "$1" == "start" ]; then
+
+   start
+elif [ "$1" == "stop" ]; then
+
+   stop
+
+elif [ "$1" == "status" ]; then
+
+   status
+elif [ "$1" == "restart" ]; then
+   restart
+else
+   usage
+fi

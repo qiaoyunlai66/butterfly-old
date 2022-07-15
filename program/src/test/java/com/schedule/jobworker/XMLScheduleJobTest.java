@@ -1,5 +1,6 @@
 package com.schedule.jobworker;
 
+import com.SuperTest;
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
 import com.framework.logging.bean.LogMessage;
@@ -17,9 +18,9 @@ import static org.junit.Assert.fail;
  * @author Joe Qiao<qiaoyunlai66@gmail.com>
  * @Date 2022/5/30
  */
-public class XMLScheduleJobTest extends TestCase {
+public class XMLScheduleJobTest extends SuperTest {
 
-    private final static PhLogger log = PhLogger.getLogger(HeartBeatJobTest.class);
+    private final static PhLogger log = getLogger(HeartBeatJobTest.class);
 
     private Scheduler sched;
 

@@ -30,6 +30,16 @@
     </servlet-mapping>
 
     <servlet>
+        <servlet-name>Phoenix</servlet-name>
+        <servlet-class>com.web.servlet.PhoenixInitializerServlet</servlet-class>
+        <init-param>
+            <param-name>key-file</param-name>
+            <param-value>/data/cache/.key</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet>
         <servlet-name>Quartz</servlet-name>
         <servlet-class>org.quartz.ee.servlet.QuartzInitializerServlet</servlet-class>
         <init-param>

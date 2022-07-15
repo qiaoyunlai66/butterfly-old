@@ -2,17 +2,16 @@ package com.framework.logging;
 
 import com.framework.logging.bean.LogMessage;
 import com.framework.logging.bean.Pair;
-import commons.SystemHelper;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.LoggerFactory;
 
-import java.io.FileNotFoundException;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 
 public class PhLogger {
+
     public static enum Severity {
     	TRACE("PHL_TRACE"),
         DEBUG("PHL_DEBUG"),
@@ -39,11 +38,8 @@ public class PhLogger {
     public static final int AUDIT_LOG_EVENT = 2;
     public static final int SYSTEM_LOG_EVENT = 3;
     public static final int BEACONING_LOG_EVENT = 7;
-    private static boolean INIT_SYSTEM_PROPERTIES = false;
-    static final public String CONFIGURATOR_CLASS_KEY="log4j.configuratorClass";
-    static final public String DEFAULT_CONFIGURATION_KEY="log4j.configuration";
 
-    private final static PhLogger log = PhLogger.getLogger(PhLogger.class);
+    private static boolean LOG4j_INIT_COMPLETE = false;
 
     private org.slf4j.Logger logger;
 
@@ -53,24 +49,6 @@ public class PhLogger {
 
     StackTraceElement[] traceElements;
 
-    void init(){
-
-        System.getProperties().setProperty(CONFIGURATOR_CLASS_KEY,"com.framework.logging.configurator.PropertyConfigurator");
-
-        try {
-
-//            PropertyConfigurator.configureAndWatch(SystemHelper.getLog4jPropertiesPath());
-
-            System.getProperties().setProperty(DEFAULT_CONFIGURATION_KEY,"file:"+SystemHelper.getLog4jPropertiesPath());
-
-        } catch (FileNotFoundException e) {
-
-            log.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
-
-        }
-
-    }
-
     @Deprecated
     private PhLogger(String name) {
         logger = LoggerFactory.getLogger(name);
@@ -78,14 +56,12 @@ public class PhLogger {
     }
 
     private PhLogger(Class clazz) {
-        if(!INIT_SYSTEM_PROPERTIES){
-            init();
-            INIT_SYSTEM_PROPERTIES=true;
-        }
+
         this.clazz=clazz;
         traceElements = new Throwable().getStackTrace();
-        logger = LoggerFactory.getLogger(clazz);
-       // logger = LoggerFactory.getLogger("quartzLogger");
+        if(LOG4j_INIT_COMPLETE){
+            logger = LoggerFactory.getLogger(clazz);
+        }
         sysLogger = Logger.getLogger(clazz.getSimpleName());
     }
 
@@ -93,6 +69,9 @@ public class PhLogger {
         return new PhLogger(clazz);
     }
 
+    public static void setInitializationStatus(boolean b) {
+        LOG4j_INIT_COMPLETE = b;
+    }
 
     /**
     public static PhLogger getLogger(String category) {

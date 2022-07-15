@@ -9,6 +9,10 @@ fi
 GLASSFISH_HOME=~/Public/glassfish5/
 ADMIN_TOOL=$GLASSFISH_HOME/bin/asadmin
 DEPLOYMENR_HOME=/tmp
+EAR_PATH=$1
+if [ -z "$1"] ; then
+  EAR_PATH=/Users/joeqiao/projects/butterfly/web/target/web-1.0.war
+fi
 
 #dbpasswd=`/opt/phoenix/bin/phLicenseTool --showDatabasePassword`;
 #if [ "$dbpasswd" != "" ] ; then
@@ -65,12 +69,12 @@ rm -rf $GLASSFISH_HOME/glassfish/domains/domain1/generated
 rm -rf $GLASSFISH_HOME/glassfish/domains/domain1/autodeploy/phoenix*
 echo Start server ...
 $ADMIN_TOOL start-domain domain1
-echo Deploy $1
+echo Deploy $EAR_PATH
 #$ADMIN_TOOL --user admin --passwordfile $DEPLOYMENR_HOME/glassfish-pwd.txt deploy --name phoenix $1
-$ADMIN_TOOL --user admin deploy --name phoenix $1
+$ADMIN_TOOL --user admin deploy --name phoenix $EAR_PATH
 
 if [ $? == 0 ] ;then
-   echo "Deploy $1 successfully done."
+   echo "Deploy $EAR_PATH successfully done."
 #   rm -f $DEPLOYMENR_HOME/glassfish-pwd.txt
 fi;
 

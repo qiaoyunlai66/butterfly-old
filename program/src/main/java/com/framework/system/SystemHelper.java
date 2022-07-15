@@ -1,4 +1,4 @@
-package commons;
+package com.framework.system;
 
 import com.framework.logging.PhLogger;
 
@@ -11,7 +11,6 @@ import java.io.FileNotFoundException;
  */
 public class SystemHelper {
 
-    private final static PhLogger logger = PhLogger.getLogger(SystemHelper.class);
 
     public static String getLog4jPropertiesPath() throws FileNotFoundException {
 

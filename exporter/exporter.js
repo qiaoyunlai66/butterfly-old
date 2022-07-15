@@ -55,7 +55,7 @@ if (cluster.isMaster) {
             javaReplyChannel_client.set(messagekey, "js_ok");
             return;
         }
-        javaReplyChannel_client.hget(messagekey, OBJECT_STORED, (err, reply) => {
+        javaReplyChannel_client.hget(mesJsagekey, OBJECT_STORED, (err, reply) => {
             if(err)
                 console.error("Error:" + err)
             console.log("Done");

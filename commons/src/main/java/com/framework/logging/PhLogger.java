@@ -12,6 +12,12 @@ import java.util.logging.Logger;
 
 public class PhLogger {
 
+    public void logCommonError(Exception e) {
+
+        this.error(LogMessage.PH_APPSERVER_GENERIC_ERROR,e);
+
+    }
+
     public static enum Severity {
     	TRACE("PHL_TRACE"),
         DEBUG("PHL_DEBUG"),

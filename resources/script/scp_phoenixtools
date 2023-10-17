@@ -1,0 +1,9 @@
+if [ $# -lt 2 ]; then
+        echo 1>&2 Usage : scp_phoenixtools [phoenix-tools.jar path] [targetIP]
+        exit 22
+fi
+
+path=$1
+targetIP=$2
+
+scp $path root@$targetIP:/opt/phoenix/java/lib/phoenix-tools.jar

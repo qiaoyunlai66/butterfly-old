@@ -23,10 +23,18 @@
 package com.drreports.reports;
 
 import com.drreports.global.JRBeanCollectionPaginationDataSource;
+import com.fasterxml.jackson.databind.MappingIterator;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectReader;
+import com.fasterxml.jackson.dataformat.csv.CsvMapper;
+import com.fasterxml.jackson.dataformat.csv.CsvSchema;
+import com.helper.JSONHelper;
 import net.sf.dynamicreports.report.builder.column.TextColumnBuilder;
 import net.sf.dynamicreports.report.exception.DRException;
 import net.sf.jasperreports.engine.JRDataSource;
 
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,19 +52,53 @@ public class PaginationForColumnListDataTypeReport {
 
 	private void build() {
 		try {
+			ByteArrayOutputStream output = new ByteArrayOutputStream();
 			report()
-			  .setTemplate(Templates.reportTemplate)
+			  //.setTemplate(Templates.reportTemplate)
 			  .columns(
 			          ROWNUMBERCOLUMN,
 			  	col.column("Item",      "item",     type.stringType()),
 			  	col.column("Quantity",  "quantity", type.integerType()).setPattern("########0"),
 			  	col.column("Comments",  "comments", type.listType()).setPattern("########0"))
-			  .title(Templates.createTitleComponent("ColumnListDataType"))
-			  .pageFooter(Templates.footerComponent)
+			 // .title(Templates.createTitleComponent("ColumnListDataType"))
+			//  .pageFooter(Templates.footerComponent)
 			  .setDataSource(createDataSource())
-			  .show();
-		} catch (DRException e) {
+					.toCsv(output);
+			 String s = new String(output.toByteArray());
+			System.out.println(s);
+		//	  .show();
+		} catch (Exception e) {
 			e.printStackTrace();
+		}
+	}
+
+	private class Data{
+		String item;
+		Long quantity;
+		List<String> comments;
+
+		public String getItem() {
+			return item;
+		}
+
+		public void setItem(String item) {
+			this.item = item;
+		}
+
+		public Long getQuantity() {
+			return quantity;
+		}
+
+		public void setQuantity(Long quantity) {
+			this.quantity = quantity;
+		}
+
+		public List<String> getComments() {
+			return comments;
+		}
+
+		public void setComments(List<String> comments) {
+			this.comments = comments;
 		}
 	}
 

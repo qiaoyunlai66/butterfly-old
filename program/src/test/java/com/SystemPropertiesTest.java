@@ -2,8 +2,7 @@ package com;
 
 import com.framework.logging.PhLogger;
 import com.framework.logging.bean.LogMessage;
-import commons.json.JSONHelper;
-import org.junit.BeforeClass;
+import com.helper.JSONHelper;
 
 import java.util.Properties;
 

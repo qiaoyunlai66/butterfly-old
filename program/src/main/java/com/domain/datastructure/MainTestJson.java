@@ -2,7 +2,7 @@ package com.domain.datastructure;
 
 import com.drreports.element.image.PngElement;
 import com.domain.fileparser.FileReaderHelper;
-import commons.json.JSONHelper;
+import com.helper.JSONHelper;
 import commons.json.Question;
 import commons.json.Questions;
 

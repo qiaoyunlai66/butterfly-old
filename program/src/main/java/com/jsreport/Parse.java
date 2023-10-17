@@ -3,7 +3,7 @@ package com.jsreport;
 import com.framework.logging.PhLogger;
 import com.jsreport.bean.*;
 import com.framework.logging.bean.LogMessage;
-import commons.json.JSONHelper;
+import com.helper.JSONHelper;
 import org.apache.commons.collections.CollectionUtils;
 
 import java.util.ArrayList;

@@ -2,7 +2,7 @@ package com.jsreport.bean;
 
 import com.domain.fileparser.FileReaderHelper;
 import com.framework.logging.bean.LogMessage;
-import commons.json.JSONHelper;
+import com.helper.JSONHelper;
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
 

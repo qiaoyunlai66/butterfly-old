@@ -1,4 +1,4 @@
-package commons.json.serialize;
+package com.json.serialize;
 
 import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;

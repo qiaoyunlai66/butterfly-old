@@ -1,6 +1,6 @@
 package com.domain.datastructure.enumbasic;
 
-import commons.json.JSONHelper;
+import com.helper.JSONHelper;
 
 /**
  * @author Joe Qiao

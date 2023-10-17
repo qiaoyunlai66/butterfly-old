@@ -1,7 +1,7 @@
 package com.clickhouse;
 
 import com.domain.fileparser.FileReaderHelper;
-import commons.json.JSONHelper;
+import com.helper.JSONHelper;
 import junit.framework.TestCase;
 import com.framework.logging.PhLogger;
 import com.framework.logging.bean.LogMessage;

@@ -93,4 +93,13 @@ public class JRBeanCollectionPaginationDataSource extends JRAbstractBeanDataSour
     public JRBeanCollectionPaginationDataSource cloneDataSource() {
         return new JRBeanCollectionPaginationDataSource(this.data);
     }
+
+    public Integer getStart() {
+        return start;
+    }
+
+    public Integer getSize() {
+        return size;
+    }
+
 }

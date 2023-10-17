@@ -3,7 +3,7 @@ package com.redis.publish.publisher;
 import com.framework.logging.PhLogger;
 import com.redis.RedisHelper;
 import com.framework.logging.bean.LogMessage;
-import commons.json.JSONHelper;
+import com.helper.JSONHelper;
 import commons.redis.JedisConnectionFactory;
 import redis.clients.jedis.Jedis;
 

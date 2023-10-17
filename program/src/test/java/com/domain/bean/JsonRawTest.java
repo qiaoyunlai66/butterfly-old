@@ -1,6 +1,6 @@
 package com.domain.bean;
 
-import commons.json.JSONHelper;
+import com.helper.JSONHelper;
 import junit.framework.TestCase;
 
 public class JsonRawTest extends TestCase {

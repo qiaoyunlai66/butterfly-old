@@ -3,7 +3,7 @@ package com.clickhouse;
 import com.fasterxml.jackson.annotation.*;
 import com.framework.logging.PhLogger;
 import com.framework.logging.bean.LogMessage;
-import commons.json.JSONHelper;
+import com.helper.JSONHelper;
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.collections.MapUtils;
 import org.apache.commons.lang.StringUtils;

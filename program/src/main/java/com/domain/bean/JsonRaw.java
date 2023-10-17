@@ -2,7 +2,7 @@ package com.domain.bean;
 
 import com.fasterxml.jackson.annotation.JsonRawValue;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import commons.json.deserialize.JsonRawDeserializer;
+import com.json.deserialize.JsonRawDeserializer;
 
 public class JsonRaw {
     private String name;

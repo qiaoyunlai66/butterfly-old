@@ -1,7 +1,7 @@
 package com.jira;
 
 import com.domain.fileparser.FileReaderHelper;
-import commons.json.JSONHelper;
+import com.helper.JSONHelper;
 import com.drreports.global.StyleFontTemplate;
 import com.drreports.reports.Templates;
 import net.sf.dynamicreports.jasper.builder.export.JasperDocxExporterBuilder;

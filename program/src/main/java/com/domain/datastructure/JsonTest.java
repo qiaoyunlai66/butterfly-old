@@ -1,6 +1,6 @@
 package com.domain.datastructure;
 
-import commons.json.JSONHelper;
+import com.helper.JSONHelper;
 import org.json.JSONObject;
 
 /**

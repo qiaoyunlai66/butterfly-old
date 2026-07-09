@@ -5,6 +5,8 @@
  */
 package com.domain.http;
 
+import com.domain.http.core.HttpBean;
+import com.domain.http.core.HttpResult;
 import com.framework.logging.PhLogger;
 import org.apache.commons.lang.StringUtils;
 import org.apache.http.HttpHost;
@@ -16,6 +18,8 @@ import org.apache.http.impl.client.BasicCredentialsProvider;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
 
+import java.util.List;
+
 
 /**
  *
@@ -25,6 +29,11 @@ public class HttpClientUtil {
     
     private static final PhLogger logger = PhLogger.getLogger(HttpClientUtil.class);
 
+    public static HttpResult newCommonHttp(String url, String user, String password) throws Exception{
+
+        return new CommonHttpClient(new HttpBean(user,password,url));
+
+    }
     public static CloseableHttpClient getHttpClient(String username, String password) {
 
         CloseableHttpClient httpClient;
@@ -149,4 +158,5 @@ public class HttpClientUtil {
         
         return httpClient;
     }
+
 }

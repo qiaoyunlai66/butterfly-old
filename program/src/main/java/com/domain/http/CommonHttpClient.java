@@ -1,5 +1,7 @@
 package com.domain.http;
 
+import com.domain.http.core.HttpBean;
+import com.domain.http.core.HttpResult;
 import com.framework.logging.PhLogger;
 import com.framework.logging.bean.LogMessage;
 import org.apache.http.*;
@@ -18,8 +20,8 @@ import java.nio.charset.StandardCharsets;
 /**
  * Created by Joe Qiao on 2017/4/24.
  */
-public class JQHttpClient {
-    private static final PhLogger logger = PhLogger.getLogger(JQHttpClient.class);
+public class CommonHttpClient implements HttpResult{
+    private static final PhLogger logger = PhLogger.getLogger(CommonHttpClient.class);
     private HttpBean httpBean;
     private CloseableHttpClient httpClient;
     protected String resultMessage;
@@ -36,17 +38,19 @@ public class JQHttpClient {
         this.httpBean = httpBean;
     }
 
-    public JQHttpClient(HttpBean httpBean){
+    public CommonHttpClient(HttpBean httpBean){
         this.httpBean = httpBean;
     }
-   
-    public int executeGetMethod() throws IOException, AuthenticationException {
+
+    @Override
+    public String get() throws AuthenticationException, IOException {
         if(!initHttpClient()){
-            return HttpStatus.SC_BAD_REQUEST;
+            throw new RuntimeException("Http Bad Request: " + HttpStatus.SC_BAD_REQUEST);
         }
         try {
-            HttpGet httpGet = new HttpGet(httpBean.uri);
-           return execute(httpGet);
+            HttpGet httpGet = new HttpGet(httpBean.getUri());
+            execute(httpGet);
+            return resultMessage;
         } catch(Exception e){
             resultMessage = e.toString();
             throw e;
@@ -62,7 +66,7 @@ public class JQHttpClient {
             return HttpStatus.SC_BAD_REQUEST;
         }
         try {
-            HttpDelete httpDelete = new HttpDelete(httpBean.uri);
+            HttpDelete httpDelete = new HttpDelete(httpBean.getUri());
             return execute(httpDelete);
         } catch(Exception e){
             resultMessage = e.toString();
@@ -79,7 +83,7 @@ public class JQHttpClient {
             return HttpStatus.SC_BAD_REQUEST;
         }        
         try {
-            HttpPost httpPost = new HttpPost(httpBean.uri);
+            HttpPost httpPost = new HttpPost(httpBean.getUri());
             if(httpEntity!=null)httpPost.setEntity(httpEntity);
             return execute(httpPost);
         } catch(Exception e){
@@ -97,7 +101,7 @@ public class JQHttpClient {
             return HttpStatus.SC_BAD_REQUEST;
         }
         try {
-            HttpPut httpPut = new HttpPut(httpBean.uri);
+            HttpPut httpPut = new HttpPut(httpBean.getUri());
             if(httpEntity!=null)httpPut.setEntity(httpEntity);
             return execute(httpPut);
         } catch(Exception e){

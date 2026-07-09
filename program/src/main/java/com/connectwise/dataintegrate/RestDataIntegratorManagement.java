@@ -33,7 +33,7 @@ public class RestDataIntegratorManagement implements DataIntegratorManagement {
                 client = new CWRestClient(cwBean);
             }
             try {
-                status = client.executeGetMethod();
+                client.executeGetMethod();
             } catch (IOException e) {
                 e.printStackTrace();
             } catch (URISyntaxException e) {

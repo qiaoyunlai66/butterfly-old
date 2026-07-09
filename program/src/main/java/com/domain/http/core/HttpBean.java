@@ -1,6 +1,10 @@
-package com.domain.http;
+package com.domain.http.core;
+
+import com.connectwise.global.UrlParameter;
+import org.apache.http.client.utils.URIBuilder;
 
 import java.net.URI;
+import java.net.URISyntaxException;
 
 /**
  * @author Joe Qiao
@@ -10,6 +14,16 @@ public class HttpBean {
     protected String user;
     protected String password;
     protected URI uri;
+
+    public HttpBean(String user, String password, String url) throws URISyntaxException {
+        this.user = user;
+        this.password = password;
+        uri = new URI(url);
+    }
+
+    public HttpBean() {
+
+    }
 
     public String getUser() {
         return user;

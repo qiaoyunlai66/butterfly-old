@@ -42,7 +42,7 @@ tailCut=${headerCut%\/*}
 
 echo "tailCut = $tailCut"
 
-targetPath="/opt/glassfish5/glassfish/domains/domain1/applications/phoenix/phoenix-web-1.0_war/WEB-INF/classes/$tailCut/"
+targetPath="/opt/glassfish8/glassfish/domains/domain1/applications/phoenix/phoenix-web-1.0_war/WEB-INF/classes/$tailCut/"
 
 echo "targetPath = $targetPath"
 

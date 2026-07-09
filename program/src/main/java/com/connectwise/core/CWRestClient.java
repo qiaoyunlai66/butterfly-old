@@ -2,9 +2,9 @@ package com.connectwise.core;
 
 import com.connectwise.bean.CWBean;
 import com.connectwise.global.UrlParameter;
-import com.domain.http.HttpBean;
+import com.domain.http.core.HttpBean;
 import com.domain.http.HttpClientUtil;
-import com.domain.http.JQHttpClient;
+import com.domain.http.CommonHttpClient;
 import org.apache.commons.lang.StringUtils;
 import org.apache.http.*;
 import org.apache.http.auth.AuthenticationException;
@@ -27,7 +27,7 @@ import java.util.List;
  * @Date 12/01/2018.
  */
 public class CWRestClient {
-    private JQHttpClient jqHttpClient;
+    private CommonHttpClient commonHttpClient;
     private CWBean cwBean;
     protected String user = "";
     protected String password = "";
@@ -63,7 +63,7 @@ public class CWRestClient {
     }
 
     public String getRestResultMessage() {
-        return jqHttpClient==null?"":jqHttpClient.getResultMessage();
+        return commonHttpClient ==null?"": commonHttpClient.getResultMessage();
     }
 
     public String getDomain() {
@@ -86,18 +86,18 @@ public class CWRestClient {
         this.ticketJson = ticketJson;
     }
 
-    public int executeGetMethod() throws IOException, URISyntaxException, AuthenticationException {
-        if(jqHttpClient==null) {
+    public void executeGetMethod() throws IOException, URISyntaxException, AuthenticationException {
+        if(commonHttpClient ==null) {
             throw new RuntimeException(NO_CLIENT);
         }
-        return jqHttpClient.executeGetMethod();
+        commonHttpClient.get();
     }
     
     public int executeDeleteMethod() throws IOException,URISyntaxException, AuthenticationException{
-        if(jqHttpClient==null){
+        if(commonHttpClient ==null){
             throw new RuntimeException(NO_CLIENT);
         }
-        return jqHttpClient.executeDeleteMethod();
+        return commonHttpClient.executeDeleteMethod();
     }
 
     public int executeRestGetFilterMethod(String restAction, List<NameValuePair> paramPairs) throws ParseException, IOException {
@@ -182,8 +182,8 @@ public class CWRestClient {
     }
 
     public String getResultMessage() {
-        if(jqHttpClient!=null){
-            return jqHttpClient.getResultMessage();
+        if(commonHttpClient !=null){
+            return commonHttpClient.getResultMessage();
         }
         return null;
     }
@@ -206,8 +206,8 @@ public class CWRestClient {
         } catch (URISyntaxException e) {
             e.printStackTrace();
         }
-        if(jqHttpClient==null){
-            jqHttpClient = new JQHttpClient(httpBean);
+        if(commonHttpClient ==null){
+            commonHttpClient = new CommonHttpClient(httpBean);
         }
     }
     

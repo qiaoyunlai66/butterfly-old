@@ -1,0 +1,170 @@
+#!/bin/bash
+ 
+# Enable script to exit on error
+set -e
+ 
+menu() {
+    echo "Please select the operation to execute:"
+    echo "1. Patch Domain"
+    echo "2. Patch Web"
+    echo "3. Patch EAR"
+    echo "4. Exit"
+ 
+    read -p "Enter your choice (1/2/3/4): " choice
+ 
+    case "$choice" in
+        1) patch_domain ;;
+        2) patch_web ;;
+        3) patch_ear ;;
+        4) exit 0 ;;
+        *) echo "Invalid option, please choose again."; menu ;;
+    esac
+}
+ 
+patch_domain() {
+    read -p "Enter the filename (without extension, case-insensitive): " filename
+    read -p "Enter the target Linux server IP address [default: 172.30.58.75]: " target_ip
+    read -p "Enter the target username [default: root]: " target_user
+    read -p "Enter the target password [default: Fortinet*11]: " target_password
+ 
+    target_ip=${target_ip:-172.30.58.75}
+    target_user=${target_user:-root}
+    target_password=${target_password:-Fortinet*11}
+ 
+    source_dir="/Users/zhangxin/Work/FSIEM/phoenix/src/java/phoenix-domain/target/classes"
+    dest_base_dir="/opt/glassfish5/glassfish/domains/domain1/applications/phoenix/phoenix-domain-1.0_jar"
+ 
+    pscp_command="sshpass -p $target_password scp"
+ 
+    file_found=false
+ 
+    for source_file in $(find "$source_dir" -type f -iname "*$filename.class"); do
+        file_found=true
+        relative_path=${source_file#"$source_dir"}
+        dest_file="${dest_base_dir}${relative_path}"
+        dest_dir=$(dirname "$dest_file")
+ 
+        sshpass -p $target_password ssh $target_user@$target_ip "mkdir -p $dest_dir"
+ 
+        $pscp_command "$source_file" "$target_user@$target_ip:$dest_file"
+        if [[ $? -eq 0 ]]; then
+            echo "Copied $source_file to $dest_file successfully."
+        else
+            echo "Failed to copy $source_file to $dest_file."
+        fi
+    done
+ 
+    for source_file in $(find "$source_dir" -type f -iname "*$filename\$*.class"); do
+        file_found=true
+        relative_path=${source_file#"$source_dir"}
+        dest_file="${dest_base_dir}${relative_path}"
+        dest_dir=$(dirname "$dest_file")
+ 
+        sshpass -p $target_password ssh $target_user@$target_ip "mkdir -p $dest_dir"
+ 
+        $pscp_command "$source_file" "$target_user@$target_ip:$dest_file"
+        if [[ $? -eq 0 ]]; then
+            echo "Copied $source_file to $dest_file successfully."
+        else
+            echo "Failed to copy $source_file to $dest_file."
+        fi
+    done
+ 
+    if [[ "$file_found" == false ]]; then
+        echo "No files found with the specified filename pattern."
+    fi
+ 
+    echo "Domain patching completed."
+    read -p "Press any key to continue..." -n1 -s
+    menu
+}
+ 
+patch_web() {
+    read -p "Enter the filename (without extension, case-insensitive): " filename
+    read -p "Enter the target Linux server IP address [default: 172.30.58.75]: " target_ip
+    read -p "Enter the target username [default: root]: " target_user
+    read -p "Enter the target password [default: Fortinet*11]: " target_password
+ 
+    target_ip=${target_ip:-172.30.58.75}
+    target_user=${target_user:-root}
+    target_password=${target_password:-Fortinet*11}
+ 
+    source_dir="/Users/zhangxin/Work/FSIEM/phoenix/src/java/phoenix-web/target/classes"
+    dest_base_dir="/opt/glassfish5/glassfish/domains/domain1/applications/phoenix/phoenix-web-1.0_war/WEB-INF/classes"
+ 
+    pscp_command="sshpass -p $target_password scp"
+ 
+    file_found=false
+ 
+    for source_file in $(find "$source_dir" -type f -iname "*$filename.class"); do
+        file_found=true
+        relative_path=${source_file#"$source_dir"}
+        dest_file="${dest_base_dir}${relative_path}"
+        dest_dir=$(dirname "$dest_file")
+ 
+        sshpass -p $target_password ssh $target_user@$target_ip "mkdir -p $dest_dir"
+ 
+        $pscp_command "$source_file" "$target_user@$target_ip:$dest_file"
+        if [[ $? -eq 0 ]]; then
+            echo "Copied $source_file to $dest_file successfully."
+        else
+            echo "Failed to copy $source_file to $dest_file."
+        fi
+    done
+ 
+    for source_file in $(find "$source_dir" -type f -iname "*$filename\$*.class"); do
+        file_found=true
+        relative_path=${source_file#"$source_dir"}
+        dest_file="${dest_base_dir}${relative_path}"
+        dest_dir=$(dirname "$dest_file")
+ 
+        sshpass -p $target_password ssh $target_user@$target_ip "mkdir -p $dest_dir"
+ 
+        $pscp_command "$source_file" "$target_user@$target_ip:$dest_file"
+        if [[ $? -eq 0 ]]; then
+            echo "Copied $source_file to $dest_file successfully."
+        else
+            echo "Failed to copy $source_file to $dest_file."
+        fi
+    done
+ 
+    if [[ "$file_found" == false ]]; then
+        echo "No files found with the specified filename pattern."
+    fi
+ 
+    echo "Web patching completed."
+    read -p "Press any key to continue..." -n1 -s
+    menu
+}
+ 
+patch_ear() {
+    read -p "Enter the target Linux server IP address [default: 172.30.58.75]: " target_ip
+    read -p "Enter the target username [default: root]: " target_user
+    read -p "Enter the target password [default: Fortinet*11]: " target_password
+ 
+    target_ip=${target_ip:-172.30.58.75}
+    target_user=${target_user:-root}
+    target_password=${target_password:-Fortinet*11}
+ 
+    ear_file="/Users/joeqiao/Public/project/FSIEM/phoenix/src/java/phoenix-ear/target/phoenix-mgmt-1.0.ear"
+    dest_file="/opt/phoenix/deployment/phoenix-mgmt-1.0.ear"
+ 
+    pscp_command="sshpass -p $target_password scp"
+ 
+    $pscp_command "$ear_file" "$target_user@$target_ip:$dest_file"
+    if [[ $? -eq 0 ]]; then
+        echo "Copied $ear_file to $dest_file successfully."
+    else
+        echo "Failed to copy $ear_file to $dest_file."
+    fi
+ 
+    html_source="/opt/glassfish5/glassfish/domains/domain1/applications/phoenix/phoenix-web-1.0_war/html"
+    html_dest="/opt/htmlCopy"
+ 
+    sshpass -p $target_password ssh $target_user@$target_ip "mkdir -p $html_dest"
+    sshpass -p $target_password ssh $target_user@$target_ip "cp -r $html_source/* $html_dest/"
+ 
+    echo "Ear patching completed."
+    read -p "Press any key to continue..." -n1 -s
+    menu
+}

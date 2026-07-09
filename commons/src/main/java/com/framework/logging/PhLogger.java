@@ -120,10 +120,10 @@ public class PhLogger {
     }
 
     public void info(String message) {
-        if (logger.isInfoEnabled()) {
-            String msg = getMessage(LogMessage.PH_APPSERVER_GENERIC_INFO, message,getParameters());
-            logger.info(msg);
-        }
+//        if (logger.isInfoEnabled()) {
+//            String msg = getMessage(LogMessage.PH_APPSERVER_GENERIC_INFO, message,getParameters());
+//            logger.info(msg);
+//        }
     }
 
     public void info(LogMessage id, Pair<String, String> ... params) {
